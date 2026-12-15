@@ -17,6 +17,7 @@ import json
 import os
 import re
 import sys
+import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 from typing import Any
@@ -34,15 +35,33 @@ MIN_OS = "16.0"
 
 UA = {"User-Agent": "facet-altstore-source-generator/1.0", "Accept": "application/vnd.github+json"}
 
+# CI 里必须带 token：GitHub Actions 是共享出口 IP，未认证请求几乎必被限流（403/429）
+TOKEN = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or ""
+
+
+def _headers(url: str) -> dict:
+    headers = dict(UA)
+    if TOKEN and "api.github.com" in url:
+        headers["Authorization"] = f"Bearer {TOKEN}"
+    return headers
+
 
 def http_get(url: str, timeout: int = 45) -> bytes:
-    req = urllib.request.Request(url, headers=UA)
+    req = urllib.request.Request(url, headers=_headers(url))
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return resp.read()
 
 
 def http_get_json(url: str) -> Any:
-    return json.loads(http_get(url).decode("utf-8"))
+    try:
+        return json.loads(http_get(url).decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        body = exc.read().decode("utf-8", errors="replace")[:300]
+        hint = ""
+        if exc.code in (403, 429):
+            hint = ("\n提示：疑似触发 GitHub API 限流。CI 中请确认已设置 GITHUB_TOKEN 环境变量"
+                    "（Actions 会自动注入）；本地运行请设置 export GITHUB_TOKEN=<你的 token>。")
+        raise SystemExit(f"GitHub API {exc.code}: {body}{hint}") from exc
 
 
 def http_get_text(url: str) -> str:
