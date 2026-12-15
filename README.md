@@ -1,0 +1,112 @@
+# Facet AltStore / LiveContainer 源
+
+[Facet](https://github.com/huami1314/Facet)（iOS 16.0–27.3 RC 系统美化工具）的非官方侧载源。
+直接转发上游 GitHub Releases 的官方 IPA，不做二次打包、不改二进制。
+
+> 本项目与 huami1314 无关，仅做分发聚合。所有代码与 IPA 版权归原作者，遵循 GPL-3.0。
+
+---
+
+## 快速开始
+
+源地址（部署后替换为你的实际地址）：
+
+```
+https://<你的域名或用户名.github.io>/<仓库>/facet.json
+```
+
+三种添加方式，任选其一：
+
+| 方式 | 操作 |
+|---|---|
+| **LiveContainer** | 打开首页 `index.html`，点「一键添加到 LiveContainer」；或手动 设置 → 源 → `+` → 粘贴地址 |
+| **SideStore / AltStore** | Browse → Sources → `+` → 粘贴源地址 |
+| **直接装** | 从 Releases 页面下载 `Facet_<版本>.ipa`，用任意签名工具安装 |
+
+部署到 GitHub Pages 后，以上三种都可用；源里用的是相对路径，`facet.json` 和 `assets/` 放在同一目录即可。
+
+---
+
+## 装完没权限？这步最容易踩
+
+Facet 靠 hotd0g 沙盒逃逸读写系统目录，签名方式和 iCloud 状态都会直接影响权限是否拿到：
+
+1. **签名 Bundle ID 必须与描述文件的 App ID 匹配**
+   LiveContainer 里点 Facet → 右上角修改 → 勾选「使用证书的 Bundle ID」。
+   用通配符证书时保持 `com.huami.facet` 即可；用显式 App ID 证书时则会自动改成证书里的那个 ID。
+2. **iOS 27 上必须开启 iCloud 云盘**
+   设置 → Apple 账户 → iCloud → iCloud 云盘（打开），然后进「文件」App 的 iCloud 云盘里随便新建一个文件夹或文件。
+   hotd0g 用 iCloud 做书签载体，未开启时拿不到访问权限。
+3. **不要用 TrollStore 直接装**
+   实测 TrollStore 签名缺 Siri 相关权限，会报「未连接 / 拿不到访问权限」。
+
+---
+
+## 风险提示
+
+Facet 会修改 `/private/var/mobile/Library` 下的系统文件（钱包卡面、状态栏归档、通话录音提示音等）：
+
+- 已有实测反馈改状态栏后导致 SpringBoard 崩溃、进入恢复模式；
+- hotd0g 是 2026-12-11 才公开的 0day，Apple 修复后工具即失效，iOS 27.3 正式版可能已修；
+- 建议先用备用机验证，操作前备份，**卸载 Facet 前务必先在应用内还原所有修改项**。
+
+本仓库只负责分发 IPA 和整理说明，不对使用后果负责。
+
+---
+
+## 仓库结构
+
+```
+facet-source/
+├── facet.json                 # 源文件（自动生成，勿手改）
+├── index.html                 # 引导页，带 livecontainer:// 一键添加
+├── assets/
+│   ├── icon-1024.png          # 1024×1024 图标
+│   ├── header.png             # 源页面头图
+│   └── shot-*.png             # 截图
+├── scripts/
+│   ├── gen_source.py          # 从 GitHub Releases 生成 facet.json
+│   ├── validate_source.py     # 按 AltStore schema + LC 解析规则自检
+│   └── mock_livecontainer.py  # 复刻 LiveContainer 解码分支做端到端验证
+└── .github/workflows/update.yml
+```
+
+---
+
+## 本地维护
+
+```bash
+# 生成（不带 --base-url 时输出相对 URL，适配任意托管路径）
+python3 scripts/gen_source.py --out facet.json
+
+# 只保留最近 10 个版本
+python3 scripts/gen_source.py --out facet.json --limit 10
+
+# 固定绝对地址（服务端不支持相对 URL 时用）
+python3 scripts/gen_source.py --base-url https://example.com/facet/ --out facet.json
+
+# 自检 + 端到端解析验证
+python3 scripts/validate_source.py --online
+python3 scripts/mock_livecontainer.py
+```
+
+GitHub Actions 每 6 小时自动跑一次，检测到上游新版本会提交更新。作者发版很密集（一天十几个），
+如需更实时可把 `update.yml` 里的 cron 改成每小时。
+
+---
+
+## 实现说明
+
+源的字段结构严格对齐 LiveContainer 的解析实现
+（`LiveContainerSwiftUI/Views/LCAltStoreSourcesView.swift`）：
+
+- `apps[].versions[]` 是主渲染路径，每一项必须有 `version` + `downloadURL`，否则**该版本被静默丢弃**；
+  `buildNumber` 解码自 JSON key `buildNumber`（不是 `buildVersion`）。
+- `date` 先按 ISO8601 解析，失败再按 `yyyy-MM-dd`，两者都不中直接抛错——所以生成时统一输出 ISO8601。
+- 顶层 `version` / `downloadURL` / `versionDate` 保留，作为 `versions` 为空时老客户端的回落路径。
+- 相对 URL 会被 `URL(string:relativeTo: baseURL)` 解析，因此**不能以 `/` 开头**，否则会跳到域名根目录。
+- 安装动作只取 `app.versions[0].downloadURL`，所以 `versions` 必须从新到旧排序。
+
+上游有一个已知的资产命名问题：`v0.1.6` 和 `v0.1.8` 的资产名写成 `Facet_0.1.5.ipa`，
+但解包核对 `Info.plist` 后确认实际版本分别是 0.1.6 和 0.1.8。生成脚本按 tag 取版本号、不信任文件名，
+所以源里这两条记录是正确的。

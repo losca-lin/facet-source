@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Facet 源 · 一键添加到 LiveContainer</title>
+<style>
+  :root {
+    --bg: #f5f6fa;
+    --card: #ffffff;
+    --fg: #11131a;
+    --muted: #5c6474;
+    --line: rgba(17, 19, 26, 0.09);
+    --brand: #5b6cff;
+    --brand-2: #a24bff;
+    --warn-bg: #fff5e6;
+    --warn-line: #f0b45a;
+    --warn-fg: #7a4a00;
+    --ok: #1e9e6a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d0f14;
+      --card: #171a21;
+      --fg: #f2f4f8;
+      --muted: #9aa3b5;
+      --line: rgba(255, 255, 255, 0.1);
+      --warn-bg: #2a2011;
+      --warn-line: #8a6420;
+      --warn-fg: #ffd08a;
+      --ok: #4bd39a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 32px 20px 64px;
+    background: var(--bg);
+    color: var(--fg);
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC",
+          "Helvetica Neue", Arial, sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+  .wrap { max-width: 680px; margin: 0 auto; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; }
+  header img { width: 76px; height: 76px; border-radius: 18px; box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+  h1 { font-size: 26px; line-height: 1.2; margin: 0 0 6px; letter-spacing: -.4px; }
+  .sub { color: var(--muted); font-size: 14px; margin: 0; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 20px 22px;
+    margin-bottom: 16px;
+  }
+  h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .08em;
+       color: var(--muted); margin: 0 0 14px; font-weight: 600; }
+  a.btn {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 15px 20px; border-radius: 12px; text-decoration: none;
+    font-weight: 600; font-size: 16px; color: #fff;
+    background: linear-gradient(135deg, var(--brand), var(--brand-2));
+    box-shadow: 0 6px 18px rgba(91, 108, 255, .32);
+  }
+  a.btn.secondary {
+    background: transparent; color: var(--fg);
+    border: 1px solid var(--line); box-shadow: none; margin-top: 10px;
+  }
+  code.url {
+    display: block; word-break: break-all; font-size: 13px;
+    background: rgba(128, 140, 170, .12); padding: 10px 12px;
+    border-radius: 9px; margin: 12px 0 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  ol, ul { padding-left: 22px; margin: 0; }
+  li { margin-bottom: 9px; }
+  li:last-child { margin-bottom: 0; }
+  .warn {
+    background: var(--warn-bg); border: 1px solid var(--warn-line);
+    color: var(--warn-fg); border-radius: 12px; padding: 14px 16px;
+    font-size: 14px; line-height: 1.6;
+  }
+  .warn strong { display: block; margin-bottom: 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 9px 4px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; width: 34%; }
+  tr:last-child th, tr:last-child td { border-bottom: 0; }
+  .dot { color: var(--ok); font-weight: 700; }
+  footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 28px; }
+  @media (max-width: 420px) {
+    header img { width: 60px; height: 60px; border-radius: 14px; }
+    h1 { font-size: 22px; }
+    body { padding: 24px 16px 48px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img src="assets/icon-1024.png" alt="Facet 图标">
+    <div>
+      <h1>Facet 源</h1>
+      <p class="sub">iOS 16.0–27.3 RC · 适用于 LiveContainer / SideStore / AltStore</p>
+    </div>
+  </header>
+
+  <div class="card">
+    <h2>添加到 LiveContainer</h2>
+    <a class="btn" id="add" href="#">一键添加到 LiveContainer</a>
+    <a class="btn secondary" href="facet.json">查看源 JSON</a>
+    <code class="url" id="urlText">facet.json</code>
+  </div>
+
+  <div class="card">
+    <h2>手动添加</h2>
+    <ol>
+      <li>打开 LiveContainer，「设置 → 源」，点右上角 <strong>+</strong>。</li>
+      <li>粘贴上面那条源地址，保存。</li>
+      <li>进入源页面，点 Facet 右侧的 <strong>安装</strong>，签名后即可装进 LC。</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>装完没权限？先看这两条</h2>
+    <table>
+      <tr>
+        <th>签名 Bundle ID</th>
+        <td>在 LiveContainer 里点 Facet → 右上角修改 → 选<strong>「使用证书的 Bundle ID」</strong>。
+            证书为通配符时保持 <code>com.huami.facet</code> 即可。</td>
+      </tr>
+      <tr>
+        <th>iCloud 同步</th>
+        <td>iOS 27 上 hotd0g 需要 iCloud 云盘做载体：<br>
+            开启「设置 → Apple 账户 → iCloud → iCloud 云盘」，<br>
+            再进「文件」App 的 iCloud 云盘里随便新建一个文件夹或文件。</td>
+      </tr>
+      <tr>
+        <th>巨魔能否直接装</th>
+        <td>不建议。TrollStore 签名缺 Siri 相关权限，实测会报<strong>「未连接 / 拿不到访问权限」</strong>。
+            用 SideStore / AltStore / LiveContainer 签名。</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>风险提示</h2>
+    <div class="warn">
+      <strong>这是改系统文件的工具，不是普通 App。</strong>
+      Facet 依托 hotd0g 沙盒逃逸漏洞直接读写 <code>/private/var/mobile/Library</code> 等目录，
+      存在 SpringBoard 崩溃、卡恢复模式、数据丢失的实测风险。建议备用机先试，动手前做好备份，
+      系统别急着升级（漏洞随时可能被修）。
+    </div>
+  </div>
+
+  <footer>
+    <p>本页为社区维护的非官方源，IPA 直接转发自
+      <a href="https://github.com/huami1314/Facet" style="color:inherit">huami1314/Facet</a> 的 GitHub Releases。<br>
+      版权归原作者，遵循 GPL-3.0。</p>
+  </footer>
+</div>
+
+<script>
+  // 用当前页面地址推导源 JSON 的绝对路径，部署到任意域名/子路径都能用
+  const srcUrl = new URL("facet.json", location.href).href;
+  document.getElementById("urlText").textContent = srcUrl;
+  // LiveContainer 的 scheme 为 livecontainer（见 LiveContainer/Info.plist）
+  document.getElementById("add").href =
+    "livecontainer://source?url=" + encodeURIComponent(srcUrl);
+</script>
+</body>
+</html>

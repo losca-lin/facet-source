@@ -1,0 +1,49 @@
+name: Update Facet Source
+
+on:
+  schedule:
+    # 每 6 小时拉一次上游 release，作者发版很勤（一天能发十几个版本）
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-source
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate source JSON
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/gen_source.py --out facet.json
+
+      - name: Validate
+        run: python3 scripts/validate_source.py && python3 scripts/mock_livecontainer.py
+
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- facet.json; then
+            echo "源无变化，跳过提交"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          VER=$(python3 -c "import json;print(json.load(open('facet.json'))['apps'][0]['version'])")
+          git add facet.json
+          git commit -m "chore: update source to Facet ${VER}"
+          git push
