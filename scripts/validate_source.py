@@ -55,7 +55,8 @@ def check_relative_url(value: str, where: str) -> None:
 
 
 def main() -> int:
-    path = os.path.join(ROOT, "facet.json")
+    target = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("--") else "source.json"
+    path = target if os.path.isabs(target) else os.path.join(ROOT, target)
     if not os.path.isfile(path):
         print(f"[fail] 找不到 {path}")
         return 1

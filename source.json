@@ -1,0 +1,577 @@
+{
+  "name": "iOS 侧载源 · Facet & WQ Files",
+  "identifier": "com.losca.sideload.source",
+  "subtitle": "Facet · WQ Files — 非官方侧载源",
+  "description": "Facet 与 WQ Files 的非官方侧载源，直接转发各自 GitHub Releases 官方产物，不做二次打包、不改二进制。\n\n两个工具都依赖沙盒逃逸（hotd0g / worse_query）读写系统与其它 App 的数据，属于高风险操作：请先用备用机验证，操作前备份，卸载前务必在应用内还原所有修改。",
+  "iconURL": "https://losca-lin.github.io/facet-source/assets/icon-1024.png",
+  "headerURL": "https://losca-lin.github.io/facet-source/assets/header.png",
+  "tintColor": "#5B6CFF",
+  "website": "https://github.com/losca-lin/facet-source",
+  "apps": [
+    {
+      "beta": false,
+      "name": "Facet",
+      "bundleIdentifier": "com.huami.facet",
+      "developerName": "huamidev (huami1314)",
+      "subtitle": "钱包卡面 · 状态栏 · 系统调整 · 相机隐藏开关",
+      "localizedDescription": "iOS 16.0–27.3 的系统美化与隐藏功能工具箱。\n\n**注意**：本应用通过 hotd0g 漏洞直接读写系统目录，属于高风险操作。首次运行请阅读应用内免责声明，并做好设备备份。",
+      "iconURL": "https://losca-lin.github.io/facet-source/assets/icon-1024.png",
+      "tintColor": "#5B6CFF",
+      "category": "utilities",
+      "version": "0.2.3",
+      "versionDate": "2026-12-14T12:46:40Z",
+      "versionDescription": "**新增**\n\n- **适配 iPhone Duo 折叠屏与 iPad 大屏**：支持展开内屏自适应全屏显示与多方向旋转，不再提示「未适配」。\n- **相机新增多项隐藏开关**（按当前机型与系统版本自动过滤，已自带的项目自动隐藏）：\n  - 顶栏常驻参数：常驻显示物理光圈、对焦位置、双摄前置画中画指示器。\n  - 实用开关：倒计时只拍 1 张（关闭 10 连拍）、一键保留全部相机设置、夜景星芒与眩光抑制、C2PA 真实性数字凭证拍摄、方向指示叠加层、录像强制静音、相机备选界面布局。\n  - 进阶特性：个人摄影师模式（iOS 27+），以及旧机型下放的智能构图、电影级混音音频、TrueVideo、超广角与长焦夜景。\n- **系统调整新增四大分组**（全部支持原目录备份与一键还原）：\n  - **显示**：外接 USB-C 显示器高刷与 VRR（可变刷新率）。\n  - **Safari 浏览器**：解除 500 个标签页上限（无限标签页）、网页全局自动深色模式（iOS 27+）。\n  - **剪贴板**：保留接力但单独关闭通用剪贴板、强制提示所有静默粘贴（防后台偷读）、粘贴与读取时播放提示音。\n  - **辅助与触感**：隐藏轻点背面确认横幅、音乐触感增强鼓点与人声、辅助触控气泡模式。\n\n**修复**\n\n- 修复部分 iOS 27 机型上静音通话录音提示音时因缺少结束提示音或残留目录导致报错失败的问题。\n- 修复部分系统下修改系统调整或相机开关时备份权限失败的问题。\n- 修复「前后双摄同时录像」在强制重启后开关自动复位的问题。",
+      "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.2.3/Facet_0.2.3.ipa",
+      "size": 1597951,
+      "versions": [
+        {
+          "version": "0.2.3",
+          "buildNumber": "1",
+          "date": "2026-12-14T12:46:40Z",
+          "localizedDescription": "**新增**\n\n- **适配 iPhone Duo 折叠屏与 iPad 大屏**：支持展开内屏自适应全屏显示与多方向旋转，不再提示「未适配」。\n- **相机新增多项隐藏开关**（按当前机型与系统版本自动过滤，已自带的项目自动隐藏）：\n  - 顶栏常驻参数：常驻显示物理光圈、对焦位置、双摄前置画中画指示器。\n  - 实用开关：倒计时只拍 1 张（关闭 10 连拍）、一键保留全部相机设置、夜景星芒与眩光抑制、C2PA 真实性数字凭证拍摄、方向指示叠加层、录像强制静音、相机备选界面布局。\n  - 进阶特性：个人摄影师模式（iOS 27+），以及旧机型下放的智能构图、电影级混音音频、TrueVideo、超广角与长焦夜景。\n- **系统调整新增四大分组**（全部支持原目录备份与一键还原）：\n  - **显示**：外接 USB-C 显示器高刷与 VRR（可变刷新率）。\n  - **Safari 浏览器**：解除 500 个标签页上限（无限标签页）、网页全局自动深色模式（iOS 27+）。\n  - **剪贴板**：保留接力但单独关闭通用剪贴板、强制提示所有静默粘贴（防后台偷读）、粘贴与读取时播放提示音。\n  - **辅助与触感**：隐藏轻点背面确认横幅、音乐触感增强鼓点与人声、辅助触控气泡模式。\n\n**修复**\n\n- 修复部分 iOS 27 机型上静音通话录音提示音时因缺少结束提示音或残留目录导致报错失败的问题。\n- 修复部分系统下修改系统调整或相机开关时备份权限失败的问题。\n- 修复「前后双摄同时录像」在强制重启后开关自动复位的问题。",
+          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.2.3/Facet_0.2.3.ipa",
+          "size": 1597951,
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "0.2.2",
+          "buildNumber": "1",
+          "date": "2026-12-14T10:12:54Z",
+          "localizedDescription": "**修复**\n\n- 0.2.0 起系统调整等功能操作时报「拿不到访问权限：NSPOSIXErrorDomain 1」无法使用——就地备份目录是隐藏目录，FileProvider 拒绝为其授权；现在授权失败时回退使用 `Library` 整体权限，已恢复正常。",
+          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.2.2/Facet_0.2.2.ipa",
+          "size": 1549340,
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "0.2.1",
+          "buildNumber": "1",
+          "date": "2026-12-14T05:15:38Z",
+          "localizedDescription": "**修复**\n\n- AI 整理桌面严重掉帧、第二次生成卡死无响应——流式输出节流到约 10fps、方案预览布局只算一次并缓存、消息列表改为懒加载、顶部微缩桌面卡片内容不变时跳过重绘。\n- 连接自建 / 明文 HTTP（`http://…`）的 AI 接口时被 App Transport Security 拦截（提示需要安全连接）——已加入 ATS 例外，允许连接非 HTTPS 接口。",
+          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.2.1/Facet_0.2.1.ipa",
+          "size": 1545858,
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "0.2.0",
+          "buildNumber": "1",
+          "date": "2026-12-14T05:00:22Z",
+          "localizedDescription": "**新增**\n\n- **AI 整理桌面**：基于 `hotd0g`，免配对、免电脑、免隧道，直接读写主屏布局并配合 NeoSpring 刷新生效。\n  - 接入 OpenAI 兼容接口做对话式整理（流式输出，兼容 DeepSeek / OpenAI / OpenRouter / Gemini 等），可自定义整理风格；思考过程实时渲染，带「思考 N 秒 / 思考了 N 秒」计时、默认折叠、可展开看完整推理。\n  - 输入框为 iOS 26 原生 Liquid Glass 可交互样式，聚焦展开为大编辑框，底部可切换模型、附带参考图片（需视觉模型），生成时发送键变为停止键。\n  - 应用前先预览：对话内直接渲染整理后的桌面微缩布局与各文件夹明细，确认后才写入。\n  - AI 做不到或有多种做法时会反问并给出可点选项，也可自己输入。\n  - 支持按页数压缩布局：文件夹、散放 App 与桌面小组件按格子整盘重排，页数由内容决定。\n  - 免 API 本地操作：按名称排序（A–Z / Z–A）、解散选中页文件夹、多套桌面布局快照与一键还原。\n  - 写入前强制校验应用与小组件数量守恒、布局结构合法，并自动就地备份、保留 Dock 栏；任一校验不过即中止不写。\n- **就地备份**：钱包卡面、自定义图标、角标、状态栏、系统调整、通话录音等所有模块的备份改到系统原目录存放，卸载重装 Facet 后仍可识别并还原。\n\n**优化**\n\n- 首页工具列表按标题显示宽度从短到长排序。\n\n**修复**\n\n- 未开启 iCloud 云盘的设备上 `hotd0g` 拿不到载体而无法工作——现在自动回退用 App 自身容器作为载体，没有 iCloud 云盘也能正常使用全部功能。\n- 自定义图标：还原时删除 WebClip 失败（提示无访问许可）——删除改走 `hotd0g`，不再使用无权限的普通文件接口。",
+          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.2.0/Facet_0.2.0.ipa",
+          "size": 1544133,
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "0.1.10",
+          "buildNumber": "1",
+          "date": "2026-12-13T14:09:45Z",
+          "localizedDescription": "**新增**\n\n- **适配 `YangJiiii/blobswap` 沙盒 Token**：新增「关于 → 沙盒 Token（blobswap）」，支持一键粘贴导入并消费 `hotd0g` 激活助手导出的沙盒扩展 Token，单显式 App ID 证书下可任意修改 Bundle ID 与其他 `hotd0g` 工具共存，并在鸣谢与 README 中致谢 `YangJiiii/blobswap`。",
+          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.1.10/Facet_0.1.10.ipa",
+          "size": 980404,
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "0.1.9",
+          "buildNumber": "1",
+          "date": "2026-12-13T10:22:09Z",
+          "localizedDescription": "**新增**\n\n- **控制中心小组件（Control Widget）**：新增 iOS 18+ 控制中心「清空角标并注销」、「一键清除全部红点角标」与「刷新 SpringBoard」三个按钮。\n- **快捷指令（App Intents）**：新增「清空角标并注销」、「一键清除全部红点角标」、「清除单个应用红点角标」（可选择指定 App）与「刷新 SpringBoard」动作。\n- **系统调整**：将「系统时间显示秒数（`HH:mm:ss`）」移入独立「日期与时间」分组，并明确标注不含状态栏。",
+          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.1.9/Facet_0.1.9.ipa",
+          "size": 966982,
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "0.1.8",
+          "buildNumber": "1",
+          "date": "2026-12-12T18:50:49Z",
+          "localizedDescription": "**新增**\n\n- **应用红点角标**：支持自定义任意 App 的桌面红点数字/文字，或一键清除全部红点角标。\n- **系统调整**：原「SpringBoard 调整」更名为「系统调整」，新增「系统时间显示秒数（`HH:mm:ss`）」，并优化强制重启提示。\n- **相机**：新增独立「相机」入口，提供已验证的原生相机隐藏开关（实时直方图、长焦画中画小窗、取景框专业参数指示器 / 快门速度 / 白平衡、前后双摄同时录像）。",
+          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.1.8/Facet_0.1.5.ipa",
+          "size": 820975,
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "0.1.7",
+          "buildNumber": "1",
+          "date": "2026-12-12T14:17:08Z",
+          "localizedDescription": "**新增**\n\n- **状态栏网络制式（iOS 27+）**：新增「网络制式」选择（`5G` / `5GA` / `5G+` / `5G UW` / `5G UC` / `5GE` / `4G` / `LTE` / `LTE-A` / `LTE+` / `3G` / `EDGE` / `GPRS` / `1x` / `卫星` / `无`），默认 `5G`，修复修改运营商名称后 5G / 4G 图标消失的问题。\n- **状态栏隐藏蓝牙（iOS 27+）**：新增「隐藏蓝牙图标」开关（精确编码 `STStatusBarDataBluetoothEntry`）。",
+          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.1.7/Facet_0.1.7.ipa",
+          "size": 787925,
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "0.1.6",
+          "buildNumber": "1",
+          "date": "2026-12-12T13:28:20Z",
+          "localizedDescription": "**修复**\n\n- **状态栏彻底还原**：点击「还原原始状态栏」改为直接删除 `StatusBarOverrides.archive` 与 `statusBarOverrides` 并回读校验（不再把重装/换包名后采集到的旧覆盖当成原始备份写回），还原按钮常驻显示。\n- **免责提示**：强化首次启动的风险告知（修改系统文件存在恢复模式/数据丢失风险，请先备份设备、风险自担）。",
+          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.1.6/Facet_0.1.5.ipa",
+          "size": 752452,
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "0.1.5",
+          "buildNumber": "1",
+          "date": "2026-12-12T12:59:42Z",
+          "localizedDescription": "**修复**\n\n- **紧急修复（状态栏隐藏图标）**：为 `locationEntry`、`quietModeEntry`、`ringerSilenceEntry` 使用系统精确子类（`STStatusBarDataLocationEntry` / `STStatusBarDataQuietModeEntry` / `STStatusBarDataBoolEntry`）编码，修复勾选隐藏定位/专注模式/静音铃铛导致 SpringBoard 崩溃循环进恢复模式的严重问题。\n- **备份与还原加固**：合入 #3（还原前校验备份完整性、按原值保留偏好）与 #4（关闭最后一个隐藏图标时自动恢复原归档）。",
+          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.1.5/Facet_0.1.5.ipa",
+          "size": 752203,
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "0.1.3",
+          "buildNumber": "1",
+          "date": "2026-12-12T12:37:44Z",
+          "localizedDescription": "**修复**\n\n- **状态栏覆盖**：支持在诊断中解析二进制归档的运营商名称，并允许升级后直接重新应用已保存的配置（#2）。\n- **钱包卡面**：窗口尺寸变化时保持裁剪中心点不偏移，并优化进度浮层边距（#1）。",
+          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.1.3/Facet_0.1.3.ipa",
+          "size": 731738,
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "0.1.2",
+          "buildNumber": "1",
+          "date": "2026-12-12T12:30:43Z",
+          "localizedDescription": "**修复**\n\n- **状态栏覆盖（iOS 27+）**：修复 `StatusBarOverrides.archive` 中整数字段编码类型错误导致运营商名、电量、Wi-Fi 覆盖不生效的问题。",
+          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.1.2/Facet_0.1.2.ipa",
+          "size": 728075,
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "0.1.1",
+          "buildNumber": "1",
+          "date": "2026-12-12T12:23:34Z",
+          "localizedDescription": "**新增**\n\n- **修改桌面应用图标**：支持选择桌面应用、正方形拖动缩放裁剪、自动隐藏原图标并原地替换，以及单条或一键还原原始布局。",
+          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.1.1/Facet_0.1.1.ipa",
+          "size": 728084,
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "0.1.0",
+          "buildNumber": "1",
+          "date": "2026-12-12T11:38:23Z",
+          "localizedDescription": "**Facet** 首个正式版本发布。\n\n**新增**\n\n- **钱包卡面**：扫描 `.pkpass` 卡面，点击进入二级详情页支持一键还原原始卡面与历史备份管理；选图支持交互式单指拖动、双指缩放裁剪（`1536×969`），写入前自动备份并失效钱包缓存。\n- **状态栏覆盖**：支持主/副卡运营商名称、蜂窝信号格数、时钟文字、电量百分比、Wi-Fi 格数；iOS 27+ 走二进制 `StatusBarOverrides.archive` 归档，还原时强制提示立刻重启避免 `systemstatusd` 回写。\n- **系统偏好开关**：支持 `.GlobalPreferences.plist` 下的状态栏构建号、冻结时钟秒针、Metal 性能 HUD、配件开发者模式，应用/还原后可通过 NeoSpring 刷新生效；iOS 27+ 自动隐藏不可写的 `com.apple.springboard` 开关。\n- **通话录音提示音**：一键静音通话录音开始/结束提示音，首次修改前自动备份、随时还原。\n- **NeoSpring**：内置基于 WebKit 的 SpringBoard 刷新。\n- **多语言与诊断**：支持英文、简体中文、繁体中文，内置运行日志与签名诊断页。",
+          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.1.0/Facet_0.1.0.ipa",
+          "size": 605387,
+          "minOSVersion": "16.0"
+        }
+      ],
+      "screenshotURLs": [
+        "https://losca-lin.github.io/facet-source/assets/shot-tools.png",
+        "https://losca-lin.github.io/facet-source/assets/shot-statusbar.png",
+        "https://losca-lin.github.io/facet-source/assets/shot-about.png"
+      ]
+    },
+    {
+      "beta": false,
+      "name": "WQ Files",
+      "bundleIdentifier": "cz.kolbi.wqfiles",
+      "developerName": "kolbicz",
+      "subtitle": "文件浏览器 · 应用数据管理 · 缓存清理",
+      "localizedDescription": "iOS 15.0–27 的文件浏览器、应用数据管理与缓存清理工具。\n\n可浏览各 App 容器、备份与恢复应用数据、清理缓存与临时文件，支持 plist / SQLite 查看编辑、十六进制查看、内置 Web 服务。基于 worse_query 与 hotd0g 沙盒逃逸，无需越狱。\n\n**注意**：可直接读写其它 App 的数据容器，误删会造成应用数据丢失，操作前请先备份。",
+      "iconURL": "https://losca-lin.github.io/facet-source/assets/wqfiles-1024.png",
+      "tintColor": "#1E8FC7",
+      "category": "utilities",
+      "version": "0.9.72",
+      "versionDate": "2026-12-14T12:59:46Z",
+      "versionDescription": "Cache Cleaner works on iOS 15 again, a Home button on every folder screen, Go to Path remembers your paths and jumps to the escapes' roots, Exclude takes effect on the first tap, more texts translated. New installations start with Flow.",
+      "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.72/WQFiles.ipa",
+      "size": 3983302,
+      "versions": [
+        {
+          "version": "0.9.72",
+          "buildNumber": "138",
+          "date": "2026-12-14T12:59:46Z",
+          "localizedDescription": "Cache Cleaner works on iOS 15 again, a Home button on every folder screen, Go to Path remembers your paths and jumps to the escapes' roots, Exclude takes effect on the first tap, more texts translated. New installations start with Flow.",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.72/WQFiles.ipa",
+          "size": 3983302,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.9.71",
+          "buildNumber": "137",
+          "date": "2026-12-13T16:35:50Z",
+          "localizedDescription": "Fixes hotd0g on iOS 15, which 0.9.70 broke: every folder was refused, sideloaded and with TrollStore.",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.71/WQFiles.ipa",
+          "size": 3893984,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.9.70",
+          "buildNumber": "136",
+          "date": "2026-12-13T15:33:27Z",
+          "localizedDescription": "hotd0g no longer wears out the Siri Shortcuts service, a build for TrollStore and TrollStore Lite (WQFiles-trollstore.tipa), app names on iOS 16.4, 17.3, 17.7 and 18, the Spectrum theme and Home layouts, Favorites and Exclude by long press, and hints that name the real cause when hotd0g is cut off.",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.70/WQFiles.ipa",
+          "size": 3890990,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.9.63",
+          "buildNumber": "135",
+          "date": "2026-12-12T20:11:37Z",
+          "localizedDescription": "Clearer help when the Siri Shortcuts service behind hotd0g stops working (restart, or kill siriactionsd when jailbroken), a selection toolbar with icons, Choose Icon without the keyboard in the way, Favorites at the top, and many fixes to restores, moves, cache cleaning, the editors and Wi-Fi Sharing.",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.63/WQFiles.ipa",
+          "size": 3775340,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.9.62",
+          "buildNumber": "133",
+          "date": "2026-12-12T16:02:27Z",
+          "localizedDescription": "iOS 15 support (hotd0g), Crash Logs cleaned from both folders, a restart hint when the Siri Shortcuts service stops answering, and progress shown while apps and container lists load.",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.62/WQFiles.ipa",
+          "size": 3755035,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.9.61",
+          "buildNumber": "132",
+          "date": "2026-12-12T14:41:36Z",
+          "localizedDescription": "hotd0g with a development signature (no Siri entitlement needed), hotd0g when the signature has no App Group, Choose Icon from Photos or Files with a Search button, and chosen icons that show at once.",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.61/WQFiles.ipa",
+          "size": 3725934,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.9.60",
+          "buildNumber": "1",
+          "date": "2026-12-12T13:55:46Z",
+          "localizedDescription": "> **Requires:** iOS 16.0 or later. iOS 26 and iOS 27 up to 27.3 beta 1 use worse_query (or hotd0g with **Prefer hotd0g**); iOS 16/17/18 and iOS 27.3 beta 2+ use hotd0g. Tested through hotd0g on iOS 16 and 18.5.\n> **hotd0g needs:** a signature and provisioning profile with `com.apple.developer.siri`. On iOS 18 and iOS 27 it also needs a FileProvider carrier bookmark; iOS 16/17 reach the folders without one. Where worse_query works (iOS 26/27), the carrier is optional and only speeds up listing. Without Siri the app still opens its own folders and says why other apps' data stays closed; see [Signing: hotd0g](https://github.com/kolbicz/WQFiles#signing-hotd0g-ios-161718).\n\n# Worse Query Files 0.9.60\n\nWQ Files now runs on iOS 16, 17 and 18, and keeps working on iOS 27.3 beta 2 and later, through a second sandbox escape: hotd0g. It lists app folders directly, so the hours-long \"Scan all files?\" pass isn't needed where it works. This release also adds a Shortcuts action to clear every app's caches at once.\n\n## New\n\n- **hotd0g on iOS 16, 17 and 18:** the sandbox escape from [lostfnm/hotd0g](https://github.com/lostfnm/hotd0g) reaches everything under `/var/mobile`: App Data, App Groups, Extension Data, Internal Daemons, Media and Library. It takes over on iOS 27.3 beta 2+, where Apple patched worse_query. worse_query is never used before iOS 26, and a saved **worse_query only** setting is treated as Automatic there.\n- **No full-file scan with hotd0g:** the app, extension and daemon folders are listed directly. If hotd0g can't reach them, WQ Files says why (missing Siri entitlement, missing carrier bookmark) instead of offering a scan that couldn't open what it found.\n- **Prefer hotd0g on iOS 26/27:** in **Settings → Troubleshooting → Access Route**, **Prefer hotd0g** now also lists the app, extension and daemon folders through hotd0g, so they load in seconds without a scan. If hotd0g can't, WQ Files falls back to worse_query's listing. **Automatic** is unchanged.\n- **hotd0g Local Setup:** **Settings → Troubleshooting → hotd0g Local Setup** shows whether the build is signed for hotd0g and saves a FileProvider bookmark from any folder under **On My iPhone** (the folder is not read), with iCloud Drive off too. Saving it, or choosing **Prefer hotd0g**, runs a real test and reports the result or the exact error.\n- **Signing for hotd0g:** `entitlements-hotd0g.plist` and `WQ_ENTITLEMENTS=` in `build.sh`. The Log and Settings say when the signature lacks `com.apple.developer.siri` (XPC `4097`).\n- **Clean All App Caches (Shortcuts):** a new action clears `Library/Caches` and `tmp` of every app and extension (not WQ Files), skips the ones it can't clean and returns the bytes freed, instead of cleaning one bundle ID at a time (#93).\n\n## Changed\n\n- **Only what can be reached is shown.** hotd0g can't reach `/var/containers`, so where it is the only route **System Data** and **System Groups** are hidden, and the Containers note says what hotd0g covers. iOS 27.3 beta 2+ used to show both and then fail to open them.\n- **App Group not required with hotd0g:** on iOS 16/17/18 and 27.3 beta 2+ a missing App Group no longer fails the startup check or blocks the app lists. worse_query still needs it on iOS 26/27.\n- **Reset Access Cache** is hidden where worse_query doesn't exist; it only repairs worse_query's cache.\n- **No carrier prompt where worse_query works:** on iOS 26/27, **Prefer hotd0g** is only a speed-up, so choosing it tests silently and — with no carrier — keeps worse_query's listing instead of showing the folder picker. The picker appears only where hotd0g is the only route. hotd0g Local Setup still offers it for the faster listing.\n- **Silent success:** choosing **Prefer hotd0g**, or saving a folder in hotd0g Local Setup, no longer shows a confirmation popup; the filling folder lists and the **Ready** row are the confirmation. Only failures, which are actionable, still alert.\n- **iOS 16.0 is the minimum**; iOS 15 and older still show the noti…",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.60/WQFiles.ipa",
+          "size": 3719354,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.9.51",
+          "buildNumber": "125",
+          "date": "2026-12-10T17:56:22Z",
+          "localizedDescription": "Choose Icon for sideloaded apps, a Replace Existing Files switch for Wi-Fi Sharing uploads, App Store icons from your language's store, and fixes for SQLite databases, Wi-Fi Sharing and unsaved edits.",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.51/WQFiles.ipa",
+          "size": 3678660,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.9.50",
+          "buildNumber": "124",
+          "date": "2026-12-07T19:05:23Z",
+          "localizedDescription": "Folder sizes are back where 0.9.40 showed \"size unavailable\", 30 new languages, a separate switch for Shortcuts that read files (shortcuts that list folders or get files need it turned on), and restores that go through when you chose Restore Anyway.",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.50/WQFiles.ipa",
+          "size": 3618141,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.9.40",
+          "buildNumber": "122",
+          "date": "2026-12-04T19:39:34Z",
+          "localizedDescription": "See what a restore would change before you run it, restores that ask instead of failing when the app keeps writing, App Group backups that move between devices, three more Shortcuts actions, a crash report in the Log, and faster size measuring.",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.40/WQFiles.ipa",
+          "size": 2411848,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.9.32",
+          "buildNumber": "117",
+          "date": "2026-11-30T11:23:15Z",
+          "localizedDescription": "Back up an app's App Groups (where WhatsApp and others keep most of their data), release notes in the app, file actions that work while searching, and the picked language now applies inside LiveContainer.",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.32/WQFiles.ipa",
+          "size": 2368670,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.9.31",
+          "buildNumber": "116",
+          "date": "2026-11-28T15:25:42Z",
+          "localizedDescription": "Change a file's or folder's permissions in Get Info, Import as Backup of Apps Manager backups works on iOS 27.2.1, and \"Backup was edited\" names the files that changed.",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.31/WQFiles.ipa",
+          "size": 2291693,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.9.30",
+          "buildNumber": "115",
+          "date": "2026-11-26T11:23:07Z",
+          "localizedDescription": "Shortcuts actions for files and apps (list, get, save, copy, move, rename, delete, clean caches, back up), a working update check, and many fixes from a full code review: safer restores and imports, fewer hangs, faster lists.",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.30/WQFiles.ipa",
+          "size": 2268148,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.9.20",
+          "buildNumber": "114",
+          "date": "2026-11-21T21:41:37Z",
+          "localizedDescription": "Imports Apps Manager backups (.adbk), says when another app is using a file instead of showing errno 35, and keeps an app's database and its -wal/-shm files together.",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.20/WQFiles.ipa",
+          "size": 2199929,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.9.19",
+          "buildNumber": "113",
+          "date": "2026-11-20T01:16:50Z",
+          "localizedDescription": "Optional App Store icons for other apps (Settings → App Store Icons), fixes apps with one-word bundle ids (like Pinterest) and the empty gap above the Apps list on iOS 27, and keeps the Backups tab working on iOS 27 beta 5.",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.19/WQFiles.ipa",
+          "size": 2182170,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.9.18",
+          "buildNumber": "106",
+          "date": "2026-11-17T15:21:21Z",
+          "localizedDescription": "Custom inspectors (read-only JavaScript, install from a .zip), your own folders and files in the Cache Cleaner, and Japanese.",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.18/WQFiles.ipa",
+          "size": 2171189,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.9.17",
+          "buildNumber": "105",
+          "date": "2026-11-17T12:17:07Z",
+          "localizedDescription": "Fixes LiveContainer setups where every folder was refused, SQLite restore with -wal files, lossless SQLite and plist edits, and backups listed newest first.",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.17/WQFiles.ipa",
+          "size": 2089006,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.9.16",
+          "buildNumber": "101",
+          "date": "2026-11-16T22:54:40Z",
+          "localizedDescription": "Works inside LiveContainer again. Cache Cleaner: Clean is ready after a scan, plus Invert Selection. Wi-Fi uploads stop with sharing.",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.16/WQFiles.ipa",
+          "size": 2078252,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.9.15",
+          "buildNumber": "100",
+          "date": "2026-11-16T19:28:26Z",
+          "localizedDescription": "Recognizes iOS 27.3 beta 2+, where Apple patched worse_query. The access cache repairs itself when another app in the App Group broke it.",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.15/WQFiles.ipa",
+          "size": 2076710,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.9.14",
+          "buildNumber": "99",
+          "date": "2026-11-16T17:50:45Z",
+          "localizedDescription": "Show Folder Sizes, empty folder hints, Colored Cards with a pickable color, themed tiles; WQ Files is back in the Files app; fixes wrong app names on iOS 26.5 and the Crash Logs note.",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.14/WQFiles.ipa",
+          "size": 2071017,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.9.13",
+          "buildNumber": "96",
+          "date": "2026-11-16T12:15:18Z",
+          "localizedDescription": "Apps and Cache Cleaner scans are fast again (more than twice as fast as 0.9.11 and 0.9.12).",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.13/WQFiles.ipa",
+          "size": 2053060,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.9.12",
+          "buildNumber": "94",
+          "date": "2026-11-16T11:46:27Z",
+          "localizedDescription": "Wi-Fi Sharing: browse, download and upload files from any browser on the same Wi-Fi. Themes with importable .wqtheme files, Recent folders and files, progress bars, and a fix for a frozen screen.",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.12/WQFiles.ipa",
+          "size": 2053202,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.9.11",
+          "buildNumber": "92",
+          "date": "2026-11-15T22:14:34Z",
+          "localizedDescription": "Vietnamese translation. Apps and Clean scans keep running across tabs and app restarts, with Pause/Resume and a spinner or clock in the tab bar.",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.11/WQFiles.ipa",
+          "size": 1969224,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.9.10",
+          "buildNumber": "90",
+          "date": "2026-11-15T17:14:15Z",
+          "localizedDescription": "Fixes installed apps missing from Apps, App Data and Extension Data (e.g. on iOS 26.5).",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.10/WQFiles.ipa",
+          "size": 1918805,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.9.9",
+          "buildNumber": "89",
+          "date": "2026-11-15T14:08:50Z",
+          "localizedDescription": "App Groups now show their names on iOS 27.2+. Plain Background option, dark and tinted app icon, files you can't open are dimmed, and a clear notice on iOS 18 and older.",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.9/WQFiles.ipa",
+          "size": 1918433,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.9.8",
+          "buildNumber": "88",
+          "date": "2026-11-14T18:14:23Z",
+          "localizedDescription": "Reset Access Cache is now in Settings → Troubleshooting (both designs). The Log explains why access is blocked and logs a repeated failure only once.",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.8/WQFiles.ipa",
+          "size": 817121,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.9.7",
+          "buildNumber": "87",
+          "date": "2026-11-14T14:17:48Z",
+          "localizedDescription": "New design: Home with container cards, tabs for Apps, Clean and Backups, Settings behind the gear. The previous design stays available (Settings → New Design). New screens translated into every language.",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.7/WQFiles.ipa",
+          "size": 814659,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.9.6",
+          "buildNumber": "81",
+          "date": "2026-11-13T12:49:20Z",
+          "localizedDescription": "New: Search Inside Folders, Largest Files, Get Info, Duplicate, Copy to Folder, Favorites, Reopen Last Folder, update notice, Extract and Open for ZIPs, Thai. Safer SQLite save and app restore. Fixed: app backups could come out empty; app names and missing app folders on iOS versions with an unknown app database layout.",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.6/WQFiles.ipa",
+          "size": 780279,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.9.5",
+          "buildNumber": "73",
+          "date": "2026-11-12T19:33:26Z",
+          "localizedDescription": "New: iOS 27.3 beta, Turkish, flags in the language list, Replace All when importing several files, Rename in Select, restore edited backups. Many safety fixes from a code review (folder delete, SQLite backups, ZIP, hex and plist editors, media).",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.5/WQFiles.ipa",
+          "size": 715465,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.9.4",
+          "buildNumber": "69",
+          "date": "2026-11-12T15:44:05Z",
+          "localizedDescription": "New: delete folders with everything in them (backed up, restorable), Polish and Russian, filters in App Data, version in the device strip, Reset Access Cache. Fixed: backups with sockets, Share as ZIP of app folders, app names.",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.4/WQFiles.ipa",
+          "size": 647595,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.9.3",
+          "buildNumber": "59",
+          "date": "2026-11-11T18:18:51Z",
+          "localizedDescription": "New: startup check (stops with what failed instead of empty lists when access breaks), Recently Deleted under Backups. Cache Cleaner progress bar.",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.3/WQFiles.ipa",
+          "size": 559984,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.9.2",
+          "buildNumber": "52",
+          "date": "2026-11-11T17:16:06Z",
+          "localizedDescription": "New: edit SQLite databases (Edit, then Save writes back with a backup and integrity check). Korean translation. Fixed: Arabic corrections, empty app lists after an iOS update.",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.2/WQFiles.ipa",
+          "size": 535984,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.9.1",
+          "buildNumber": "50",
+          "date": "2026-11-11T15:41:56Z",
+          "localizedDescription": "Now in Simplified Chinese, Arabic, German, Italian and Spanish, with a Language setting. New: Import as Backup, Keep Data Before Restore, media streams instead of copying, offloaded apps and App Bundles (iOS 27). Apps and the Cache Cleaner reopen instantly.",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.1/WQFiles.ipa",
+          "size": 493734,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.9",
+          "buildNumber": "38",
+          "date": "2026-11-11T11:47:24Z",
+          "localizedDescription": "Select, move across apps, compress and extract ZIPs; import several files or whole folders. New: syntax highlighting, media player, Apps filter, bundle IDs and Copy Bundle ID, restore from App Backups, Allow Deleting and Show Item Counts settings. Fixed: iOS 26.5 app list, deleting locked files. Signing: use AltStore, SideStore or Impactor (Sideloadly drops the App Group).",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9/WQFiles.ipa",
+          "size": 359440,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.8",
+          "buildNumber": "34",
+          "date": "2026-11-10T12:32:38Z",
+          "localizedDescription": "Apps show up in seconds on every iOS version (no more long first scan); full scans only when needed and after you agree. New: sorting, A–Z sidebar, read-only SQLite viewer, swipe to delete, signing check at launch. Preliminary iOS 26 support.",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.8/WQFiles.ipa",
+          "size": 320067,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.7",
+          "buildNumber": "26",
+          "date": "2026-11-10T01:02:13Z",
+          "localizedDescription": "iOS 27.2: app names are back. iOS 26 (26.0 – 26.7.2) is supported. Faster scans that are remembered, swipe to delete in the file browser, and a more detailed Log.",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.7/WQFiles.ipa",
+          "size": 295895,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.6",
+          "buildNumber": "6",
+          "date": "2026-11-09T21:54:54Z",
+          "localizedDescription": "Cooler, faster scans (one shared pass, fewer cores); manage and delete backups, stop a cache clean, cancel ZIP exports; checked backups and restores; signing help in the README. Requires iOS 27.",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.6/WQFiles.ipa",
+          "size": 274646,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.5",
+          "buildNumber": "5",
+          "date": "2026-11-09T19:25:06Z",
+          "localizedDescription": "AltStore/SideStore source; safer saves and restores (rollback, interrupted-restore recovery, no overwriting changed files); Log shows version, device and iOS.",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.5/WQFiles.ipa",
+          "size": 220846,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.4",
+          "buildNumber": "4",
+          "date": "2026-11-09T16:33:09Z",
+          "localizedDescription": "Plist editor, hex viewer/editor, Open As, search bar, Home button, readable paths.",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.4/WQFiles.ipa",
+          "size": 208625,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.3",
+          "buildNumber": "3",
+          "date": "2026-11-09T15:46:35Z",
+          "localizedDescription": "Safer backups and restores; large files are streamed.",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.3/WQFiles.ipa",
+          "size": 178674,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.2",
+          "buildNumber": "2",
+          "date": "2026-11-09T15:27:02Z",
+          "localizedDescription": "Fixed: apps you installed were missing.",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.2/WQFiles.ipa",
+          "size": 173725,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.1",
+          "buildNumber": "1",
+          "date": "2026-11-09T13:45:35Z",
+          "localizedDescription": "First release.",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.1/WQFiles.ipa",
+          "size": 173183,
+          "minOSVersion": "15.0"
+        }
+      ]
+    }
+  ],
+  "news": [
+    {
+      "title": "Facet 0.2.3 已发布",
+      "identifier": "facet-0.2.3",
+      "caption": "点击查看更新内容",
+      "date": "2026-12-14T12:46:40Z",
+      "tintColor": "#5B6CFF",
+      "notify": true,
+      "url": "https://github.com/huami1314/Facet/releases/tag/v0.2.3"
+    },
+    {
+      "title": "WQ Files 0.9.72 已发布",
+      "identifier": "wqfiles-0.9.72",
+      "caption": "点击查看更新内容",
+      "date": "2026-12-14T12:59:46Z",
+      "tintColor": "#1E8FC7",
+      "notify": true,
+      "url": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.72"
+    }
+  ]
+}

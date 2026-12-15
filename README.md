@@ -1,9 +1,14 @@
-# Facet AltStore / LiveContainer 源
+# iOS 侧载源 · Facet & WQ Files
 
-[Facet](https://github.com/huami1314/Facet)（iOS 16.0–27.3 RC 系统美化工具）的非官方侧载源。
-直接转发上游 GitHub Releases 的官方 IPA，不做二次打包、不改二进制。
+两个 iOS 工具的非官方 AltStore / SideStore / LiveContainer 源，直接转发上游 GitHub Releases
+的官方 IPA，不做二次打包、不改二进制。
 
-> 本项目与 huami1314 无关，仅做分发聚合。所有代码与 IPA 版权归原作者，遵循 GPL-3.0。
+| App | 版本 | 系统要求 | 上游 |
+|---|---|---|---|
+| **Facet** | 0.2.3 | iOS 16.0–27.3 RC | [huami1314/Facet](https://github.com/huami1314/Facet) |
+| **WQ Files** | 0.9.72 | iOS 15.0–27 | [kolbicz/WQFiles](https://github.com/kolbicz/WQFiles) |
+
+> 本项目与两位作者无关，仅做分发聚合。所有代码与 IPA 版权归原作者，均遵循 GPL-3.0。
 
 ---
 
@@ -12,7 +17,7 @@
 **源地址（已上线）：**
 
 ```
-https://losca-lin.github.io/facet-source/facet.json
+https://losca-lin.github.io/facet-source/source.json
 ```
 
 引导页：<https://losca-lin.github.io/facet-source/>
@@ -23,17 +28,18 @@ https://losca-lin.github.io/facet-source/facet.json
 |---|---|
 | **LiveContainer** | 打开引导页点「一键添加到 LiveContainer」；或手动 设置 → 源 → `+` → 粘贴源地址 |
 | **SideStore / AltStore** | Browse → Sources → `+` → 粘贴源地址 |
-| **直接装** | 从 Releases 页面下载 `Facet_<版本>.ipa`，用任意签名工具安装 |
+| **直接装** | 从各自 Releases 页面下载 `.ipa`，用任意签名工具安装 |
 
 ---
 
 ## 装完没权限？这步最容易踩
 
-Facet 靠 hotd0g 沙盒逃逸读写系统目录，签名方式和 iCloud 状态都会直接影响权限是否拿到：
+两个工具都靠沙盒逃逸读写系统目录，签名方式和 iCloud 状态都会直接影响权限是否拿到：
 
 1. **签名 Bundle ID 必须与描述文件的 App ID 匹配**
-   LiveContainer 里点 Facet → 右上角修改 → 勾选「使用证书的 Bundle ID」。
-   用通配符证书时保持 `com.huami.facet` 即可；用显式 App ID 证书时则会自动改成证书里的那个 ID。
+   LiveContainer 里点对应 App → 右上角修改 → 勾选「使用证书的 Bundle ID」。
+   用通配符证书时保持原值即可（Facet `com.huami.facet` / WQ Files `cz.kolbi.wqfiles`）；
+   用显式 App ID 证书时会自动改成证书里的那个 ID。
 2. **iOS 27 上必须开启 iCloud 云盘**
    设置 → Apple 账户 → iCloud → iCloud 云盘（打开），然后进「文件」App 的 iCloud 云盘里随便新建一个文件夹或文件。
    hotd0g 用 iCloud 做书签载体，未开启时拿不到访问权限。
@@ -58,14 +64,15 @@ Facet 会修改 `/private/var/mobile/Library` 下的系统文件（钱包卡面�
 
 ```
 facet-source/
-├── facet.json                 # 源文件（自动生成，勿手改）
+├── source.json                # 源文件，含 Facet 与 WQ Files（自动生成，勿手改）
 ├── index.html                 # 引导页，带 livecontainer:// 一键添加
 ├── assets/
-│   ├── icon-1024.png          # 1024×1024 图标
+│   ├── icon-1024.png          # Facet 图标（兼源图标）
+│   ├── wqfiles-1024.png       # WQ Files 图标
 │   ├── header.png             # 源页面头图
-│   └── shot-*.png             # 截图
+│   └── shot-*.png             # Facet 截图
 ├── scripts/
-│   ├── gen_source.py          # 从 GitHub Releases 生成 facet.json
+│   ├── gen_source.py          # 从 GitHub Releases 生成 source.json（APPS 配置驱动）
 │   ├── validate_source.py     # 按 AltStore schema + LC 解析规则自检
 │   └── mock_livecontainer.py  # 复刻 LiveContainer 解码分支做端到端验证
 └── .github/workflows/update.yml
@@ -76,20 +83,22 @@ facet-source/
 ## 本地维护
 
 ```bash
-# 正常生成：必须带 --base-url，静态资源才会输出绝对地址
-python3 scripts/gen_source.py --base-url https://losca-lin.github.io/facet-source/ --out facet.json
+# 生成全部 App（必须带 --base-url，静态资源才会输出绝对地址）
+python3 scripts/gen_source.py --base-url https://losca-lin.github.io/facet-source/ --out source.json
 
-# 只保留最近 10 个版本
-python3 scripts/gen_source.py --base-url https://losca-lin.github.io/facet-source/ --limit 10 --out facet.json
+# 只生成某一个 App
+python3 scripts/gen_source.py --base-url https://losca-lin.github.io/facet-source/ --app wqfiles --out wq.json
 
-# 不带 --base-url 会输出相对 URL。注意：SideStore 不解相对 URL，图标/截图会加载失败，
-# 仅当你确认客户端能解析相对路径时才这么用。
-python3 scripts/gen_source.py --out facet.json
+# 每个 App 只保留最近 10 个版本
+python3 scripts/gen_source.py --base-url https://losca-lin.github.io/facet-source/ --limit 10 --out source.json
 
 # 自检 + 端到端解析验证
-python3 scripts/validate_source.py --online
-python3 scripts/mock_livecontainer.py
+python3 scripts/validate_source.py source.json --online
+python3 scripts/mock_livecontainer.py source.json
 ```
+
+新增 App：在 `scripts/gen_source.py` 的 `APPS` 字典里加一条配置（owner/repo/bundle_id/icon
+以及更新说明来源），无需改其它代码。
 
 GitHub Actions 每 6 小时自动跑一次，检测到上游新版本会提交更新。作者发版很密集（一天十几个），
 如需更实时可把 `update.yml` 里的 cron 改成每小时。

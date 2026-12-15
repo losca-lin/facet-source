@@ -1,13 +1,21 @@
 #!/usr/bin/env python3
 """
-生成 Facet 的 AltStore / SideStore / LiveContainer 通用源 JSON。
+生成多个 App 的 AltStore / SideStore / LiveContainer 通用源 JSON。
 
-数据全部来自 GitHub Releases API 与仓库内的 CHANGELOG_ZH-CN.md，
-不依赖第三方服务，只使用 Python 标准库。
+设计要点
+--------
+1. 版本与资产以 GitHub Releases API 为权威来源（不信任文件名，见 Facet 的资产命名 bug）。
+2. 更新说明优先取"上游自带的作者原文"：
+   - Facet   ：仓库 CHANGELOG_ZH-CN.md 按版本切段
+   - WQFiles ：仓库自带 source.json 里作者手写的 localizedDescription
+   取不到再回落到 release body。
+3. 静态资源输出绝对 URL。原因：SideStore 的 JSONDecoder 对 URL 字段直接 baseline
+   解码、没有 baseURL 可拼，相对路径会导致图标/头图/截图加载失败。
 
-用法：
-  python3 scripts/gen_source.py --base-url https://<user>.github.io/<repo>/
-  python3 scripts/gen_source.py --base-url https://raw.githubusercontent.com/<user>/<repo>/main
+用法
+----
+  python3 scripts/gen_source.py --base-url https://<user>.github.io/<repo>/ --out source.json
+  python3 scripts/gen_source.py --base-url ... --out facet.json --app facet
 """
 
 from __future__ import annotations
@@ -16,28 +24,24 @@ import argparse
 import json
 import os
 import re
-import sys
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 from typing import Any
 
-OWNER = "huami1314"
-REPO = "Facet"
-API = f"https://api.github.com/repos/{OWNER}/{REPO}"
-RAW = f"https://raw.githubusercontent.com/{OWNER}/{REPO}"
-
-SOURCE_NAME = "Facet 源"
-IDENTIFIER = "com.huami.facet.source"
-TINT = "#5B6CFF"
-BUNDLE_ID = "com.huami.facet"
-MIN_OS = "16.0"
-
-UA = {"User-Agent": "facet-altstore-source-generator/1.0", "Accept": "application/vnd.github+json"}
+UA = {"User-Agent": "altstore-source-generator/2.0", "Accept": "application/vnd.github+json"}
 
 # CI 里必须带 token：GitHub Actions 是共享出口 IP，未认证请求几乎必被限流（403/429）
 TOKEN = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or ""
 
+SOURCE_NAME = "iOS 侧载源 · Facet & WQ Files"
+IDENTIFIER = "com.losca.sideload.source"
+TINT = "#5B6CFF"
+
+
+# ---------------------------------------------------------------------------
+# HTTP
+# ---------------------------------------------------------------------------
 
 def _headers(url: str) -> dict:
     headers = dict(UA)
@@ -59,17 +63,22 @@ def http_get_json(url: str) -> Any:
         body = exc.read().decode("utf-8", errors="replace")[:300]
         hint = ""
         if exc.code in (403, 429):
-            hint = ("\n提示：疑似触发 GitHub API 限流。CI 中请确认已设置 GITHUB_TOKEN 环境变量"
-                    "（Actions 会自动注入）；本地运行请设置 export GITHUB_TOKEN=<你的 token>。")
-        raise SystemExit(f"GitHub API {exc.code}: {body}{hint}") from exc
+            hint = ("\n提示：疑似触发 GitHub API 限流。CI 中请确认已设置 GITHUB_TOKEN；"
+                    "本地运行请 export GITHUB_TOKEN=<你的 token>。")
+        raise SystemExit(f"GitHub API {exc.code}: {url}\n{body}{hint}") from exc
 
 
 def http_get_text(url: str) -> str:
+    """取不到就返回空串（更新说明属可降级内容，不该让整个生成失败）。"""
     try:
         return http_get(url).decode("utf-8", errors="replace")
     except Exception:
         return ""
 
+
+# ---------------------------------------------------------------------------
+# 通用工具
+# ---------------------------------------------------------------------------
 
 def parse_version(ver: str) -> tuple[int, ...]:
     """把 0.2.3 之类的版本号转成可比较的元组。"""
@@ -82,56 +91,17 @@ def semver_from_tag(tag: str) -> str:
     return m.group(1) if m else tag.lstrip("vV")
 
 
-def pick_ipa(assets: list[dict]) -> dict | None:
-    """
-    选择用于侧载的 IPA。
-
-    仓库里存在历史资产命名错误（v0.1.6 / v0.1.8 的资产名写成 Facet_0.1.5.ipa），
-    因此这里不按名字里的版本号筛选，只排除 TrollStore 专用与 unsigned 变体。
-    """
-    ipas = [a for a in assets if a["name"].lower().endswith(".ipa")]
-    if not ipas:
-        return None
-    preferred = [
-        a for a in ipas
-        if "unsigned" not in a["name"].lower() and "trollstore" not in a["name"].lower()
-    ]
-    pool = preferred or ipas
-    # 稳定排序：优先带版本号命名的资产，其次体积最大的
-    pool.sort(key=lambda a: (bool(re.search(r"\d+\.\d+", a["name"])), a["size"]), reverse=True)
-    return pool[0]
-
-
-def parse_changelog_sections(text: str) -> dict[str, str]:
-    """从 CHANGELOG_ZH-CN.md 中切出 {版本号: 该版本的中文正文}。"""
-    sections: dict[str, str] = {}
-    current: str | None = None
-    buf: list[str] = []
-    for line in text.splitlines():
-        m = re.match(r"^##\s+\[?(\d+(?:\.\d+)*)\]?", line.strip())
-        if m:
-            if current is not None:
-                sections[current] = "\n".join(buf).strip()
-            current = m.group(1)
-            buf = []
-        elif current is not None:
-            buf.append(line)
-    if current is not None:
-        sections[current] = "\n".join(buf).strip()
-    return sections
-
-
 def iso_date(value: str) -> str:
-    """GitHub 给的是 ISO8601，AltStore 只认 yyyy-MM-dd 或完整 ISO8601。这里统一成 ISO8601。"""
+    """GitHub 给的是 ISO8601，侧载客户端只认 yyyy-MM-dd 或完整 ISO8601。统一输出后者。"""
     try:
         dt = datetime.strptime(value, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
         return dt.strftime("%Y-%m-%dT%H:%M:%SZ")
-    except ValueError:
-        return value
+    except (ValueError, TypeError):
+        return value or ""
 
 
 def truncate(text: str, limit: int = 4000) -> str:
-    text = text.strip()
+    text = (text or "").strip()
     return text if len(text) <= limit else text[: limit - 1] + "…"
 
 
@@ -142,160 +112,272 @@ def clean_markdown(text: str) -> str:
     - 把 ### / #### 标题降级成加粗（源页面里大标题会显得突兀）
     - 压缩连续空行
     """
-    lines = text.strip().splitlines()
-    if lines and ("English" in lines[0] and "简体中文" in lines[0]):
+    lines = (text or "").strip().splitlines()
+    if lines and "English" in lines[0] and "简体中文" in lines[0]:
         lines = lines[1:]
     out: list[str] = []
     for line in lines:
         m = re.match(r"^#{3,6}\s+(.*)$", line.strip())
         out.append(f"**{m.group(1).strip()}**" if m else line)
-    text = "\n".join(out)
-    text = re.sub(r"\n{3,}", "\n\n", text).strip()
-    return text
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(out)).strip()
 
 
-def build(base_url: str, out_path: str, limit_versions: int) -> dict:
+def parse_changelog_sections(text: str) -> dict[str, str]:
+    """从 CHANGELOG.md 中切出 {版本号: 该版本正文}。"""
+    sections: dict[str, str] = {}
+    current: str | None = None
+    buf: list[str] = []
+    for line in (text or "").splitlines():
+        m = re.match(r"^##\s+\[?(\d+(?:\.\d+)*)\]?", line.strip())
+        if m:
+            if current is not None:
+                sections[current] = "\n".join(buf).strip()
+            current, buf = m.group(1), []
+        elif current is not None:
+            buf.append(line)
+    if current is not None:
+        sections[current] = "\n".join(buf).strip()
+    return sections
+
+
+def pick_ipa(assets: list[dict], prefer: str = "") -> dict | None:
     """
-    生成源 JSON。
+    选择用于侧载的 IPA。
 
-    base_url 建议显式指定（如 https://<user>.github.io/<repo>/），此时静态资源输出绝对 URL。
-    原因：LiveContainer 会用 URL(string:relativeTo:) 拼接相对路径，但 SideStore 的
-    JSONDecoder 对 URL 字段直接做 baseline 解码，没有 base 可拼，相对路径会导致
-    图标/头图/截图无法加载。因此部署场景下统一用绝对 URL 更稳妥。
-
-    base_url 为空时输出相对 URL（仅适用于能正确解析相对路径的客户端）。
+    Facet 存在历史资产命名错误（v0.1.6 / v0.1.8 的资产名写成 Facet_0.1.5.ipa），
+    所以不按文件名里的版本号筛选，只排除 TrollStore 专用(.tipa)与 unsigned 变体。
     """
-    base_url = (base_url.rstrip("/") + "/") if base_url else ""
-    releases = http_get_json(f"{API}/releases?per_page=100")
+    ipas = [a for a in assets if a["name"].lower().endswith(".ipa")]
+    if not ipas:
+        ipas = [a for a in assets if a["name"].lower().endswith(".tipa")]
+        if not ipas:
+            return None
 
-    # 中文 changelog（每页都取一份并合并，保证历史版本也有中文说明）
-    zh_sections: dict[str, str] = {}
-    changelog_zh = http_get_text(f"{RAW}/main/CHANGELOG_ZH-CN.md")
-    zh_sections.update(parse_changelog_sections(changelog_zh))
+    def score(a: dict) -> tuple:
+        name = a["name"].lower()
+        bad = "unsigned" in name or "trollstore" in name or name.endswith(".tipa")
+        exact = bool(prefer) and a["name"] == prefer
+        return (not bad, exact, a["size"])
+
+    return max(ipas, key=score)
+
+
+# ---------------------------------------------------------------------------
+# App 配置
+# ---------------------------------------------------------------------------
+
+APPS: dict[str, dict] = {
+    "facet": {
+        "owner": "huami1314",
+        "repo": "Facet",
+        "name": "Facet",
+        "bundle_id": "com.huami.facet",
+        "developer": "huamidev (huami1314)",
+        "subtitle": "钱包卡面 · 状态栏 · 系统调整 · 相机隐藏开关",
+        "description": (
+            "iOS 16.0–27.3 的系统美化与隐藏功能工具箱。\n\n"
+            "**注意**：本应用通过 hotd0g 漏洞直接读写系统目录，属于高风险操作。"
+            "首次运行请阅读应用内免责声明，并做好设备备份。"
+        ),
+        "category": "utilities",
+        "min_os": "16.0",
+        "tint": "#5B6CFF",
+        "icon": "assets/icon-1024.png",
+        "screenshots": ["assets/shot-tools.png", "assets/shot-statusbar.png", "assets/shot-about.png"],
+        # 更新说明来源：仓库中文 changelog，按版本标题切段
+        "notes": {"type": "changelog", "path": "CHANGELOG_ZH-CN.md"},
+    },
+    "wqfiles": {
+        "owner": "kolbicz",
+        "repo": "WQFiles",
+        "name": "WQ Files",
+        "bundle_id": "cz.kolbi.wqfiles",
+        "developer": "kolbicz",
+        "subtitle": "文件浏览器 · 应用数据管理 · 缓存清理",
+        "description": (
+            "iOS 15.0–27 的文件浏览器、应用数据管理与缓存清理工具。\n\n"
+            "可浏览各 App 容器、备份与恢复应用数据、清理缓存与临时文件，"
+            "支持 plist / SQLite 查看编辑、十六进制查看、内置 Web 服务。"
+            "基于 worse_query 与 hotd0g 沙盒逃逸，无需越狱。\n\n"
+            "**注意**：可直接读写其它 App 的数据容器，误删会造成应用数据丢失，操作前请先备份。"
+        ),
+        "category": "utilities",
+        "min_os": "15.0",
+        "tint": "#1E8FC7",
+        "icon": "assets/wqfiles-1024.png",
+        "screenshots": [],
+        # 更新说明来源：作者在仓库 source.json 里手写的原文（比 release body 更完整）
+        "notes": {"type": "upstream_source", "path": "source.json"},
+        # 资产优先级：普通 IPA 优先，避免拿到 TrollStore 专用包
+        "prefer_asset": "WQFiles.ipa",
+    },
+}
+
+
+def upstream_notes(conf: dict) -> dict[str, tuple[str, str]]:
+    """
+    返回 {版本号: (说明正文, buildNumber)}。
+
+      changelog        —— 仓库 CHANGELOG.md 按版本标题切段
+      upstream_source  —— 仓库自带 AltStore source.json，取作者手写的版本说明
+    """
+    spec = conf.get("notes") or {}
+    kind, path = spec.get("type"), spec.get("path")
+    if not kind or not path:
+        return {}
+    raw = f"https://raw.githubusercontent.com/{conf['owner']}/{conf['repo']}/main/{path}"
+    text = http_get_text(raw)
+    if not text:
+        return {}
+
+    result: dict[str, tuple[str, str]] = {}
+    if kind == "changelog":
+        for ver, body in parse_changelog_sections(text).items():
+            result[ver] = (clean_markdown(body), "")
+    elif kind == "upstream_source":
+        try:
+            data = json.loads(text)
+        except json.JSONDecodeError:
+            return result
+        for app in data.get("apps", []):
+            if app.get("bundleIdentifier") != conf["bundle_id"]:
+                continue
+            for v in app.get("versions", []):
+                ver = semver_from_tag(str(v.get("version", "")))
+                if not ver:
+                    continue
+                result[ver] = (
+                    (v.get("localizedDescription") or "").strip(),
+                    str(v.get("buildVersion") or ""),
+                )
+    return result
+
+
+def build_app(conf: dict, base_url: str, limit: int) -> tuple[dict, list[dict]]:
+    releases = http_get_json(
+        f"https://api.github.com/repos/{conf['owner']}/{conf['repo']}/releases?per_page=100"
+    )
+    notes = upstream_notes(conf)
 
     versions: list[dict] = []
     seen: set[str] = set()
-
     for rel in releases:
-        if rel.get("draft"):
+        if rel.get("draft") or rel.get("prerelease"):
             continue
         ver = semver_from_tag(rel.get("tag_name", ""))
         if not ver or ver in seen:
             continue
-        ipa = pick_ipa(rel.get("assets", []))
+        ipa = pick_ipa(rel.get("assets", []), conf.get("prefer_asset", ""))
         if not ipa:
             continue
         seen.add(ver)
 
-        body_zh = zh_sections.get(ver, "").strip()
-        notes = body_zh or rel.get("body", "").strip()
-
-        # 历史版本的中文 changelog 若缺失，单独从该 tag 拉一次
-        if not body_zh:
-            extra = http_get_text(f"{RAW}/v{ver}/CHANGELOG_ZH-CN.md")
-            body_zh = parse_changelog_sections(extra).get(ver, "").strip()
-            notes = body_zh or notes
+        body, build = notes.get(ver, ("", ""))
+        if not body:
+            body = clean_markdown(rel.get("body", ""))
+        if not build:
+            build = "1"
 
         versions.append({
             "version": ver,
-            "buildNumber": "",
+            "buildNumber": build,
             "date": iso_date(rel.get("published_at") or rel.get("created_at") or ""),
-            "localizedDescription": truncate(clean_markdown(notes)),
+            "localizedDescription": truncate(body),
             "downloadURL": ipa["browser_download_url"],
             "size": ipa["size"],
-            "minOSVersion": MIN_OS,
+            "minOSVersion": conf["min_os"],
         })
 
     versions.sort(key=lambda v: parse_version(v["version"]), reverse=True)
-    if limit_versions > 0:
-        versions = versions[:limit_versions]
+    if limit > 0:
+        versions = versions[:limit]
     if not versions:
-        raise SystemExit("未解析到任何可用版本，请检查 GitHub API 返回")
-    for v in versions:
-        v["buildNumber"] = "1"
+        raise SystemExit(f"{conf['name']} 未解析到任何可用版本，请检查 GitHub API 返回")
 
     latest = versions[0]
+    app = {
+        "beta": False,
+        "name": conf["name"],
+        "bundleIdentifier": conf["bundle_id"],
+        "developerName": conf["developer"],
+        "subtitle": conf["subtitle"],
+        "localizedDescription": conf["description"],
+        "iconURL": base_url + conf["icon"],
+        "tintColor": conf["tint"],
+        "category": conf["category"],
+        # 兼容旧客户端（versions 为空时才用得上）
+        "version": latest["version"],
+        "versionDate": latest["date"],
+        "versionDescription": latest["localizedDescription"],
+        "downloadURL": latest["downloadURL"],
+        "size": latest["size"],
+        "versions": versions,
+    }
+    if conf["screenshots"]:
+        app["screenshotURLs"] = [base_url + s for s in conf["screenshots"]]
+    return app, versions
+
+
+def build(base_url: str, out_path: str, limit: int, app_keys: list[str]) -> dict:
+    base_url = (base_url.rstrip("/") + "/") if base_url else ""
+    if not base_url:
+        raise SystemExit("必须提供 --base-url：SideStore 不解相对 URL，静态资源会加载失败")
+
+    apps, news = [], []
+    for key in app_keys:
+        conf = APPS[key]
+        app, versions = build_app(conf, base_url, limit)
+        apps.append(app)
+        latest = versions[0]
+        print(f"[ok] {app['name']}: {len(versions)} 个版本，最新 {latest['version']} ({latest['date']})")
+        news.append({
+            "title": f"{app['name']} {latest['version']} 已发布",
+            "identifier": f"{key}-{latest['version']}",
+            "caption": "点击查看更新内容",
+            "date": latest["date"],
+            "tintColor": conf["tint"],
+            "notify": True,
+            "url": f"https://github.com/{conf['owner']}/{conf['repo']}/releases/tag/v{latest['version']}",
+        })
+
     source = {
         "name": SOURCE_NAME,
         "identifier": IDENTIFIER,
-        "subtitle": "Facet — iOS 系统美化与隐藏开关工具箱",
+        "subtitle": "Facet · WQ Files — 非官方侧载源",
         "description": (
-            "Facet 的非官方侧载源，由社区自动构建，直接转发 GitHub Releases 官方产物。\n\n"
-            "Facet 支持钱包卡面、自定义图标、角标、状态栏覆盖、相机隐藏开关、系统调整、"
-            "通话录音提示音、快捷指令与 iOS 18+ 控制中心小组件，兼容 iOS 16.0–27.3 RC。\n\n"
-            "安装前请确认：使用通配符证书（Wildcard）或与 com.huami.facet 匹配的 App ID；"
-            "侧载后需在 Facet 内按提示授权。本应用会修改系统级文件，操作前务必备份设备。"
+            "Facet 与 WQ Files 的非官方侧载源，直接转发各自 GitHub Releases 官方产物，"
+            "不做二次打包、不改二进制。\n\n"
+            "两个工具都依赖沙盒逃逸（hotd0g / worse_query）读写系统与其它 App 的数据，"
+            "属于高风险操作：请先用备用机验证，操作前备份，卸载前务必在应用内还原所有修改。"
         ),
-        "iconURL": f"{base_url}assets/icon-1024.png",
-        "headerURL": f"{base_url}assets/header.png",
+        "iconURL": base_url + "assets/icon-1024.png",
+        "headerURL": base_url + "assets/header.png",
         "tintColor": TINT,
-        "website": f"https://github.com/{OWNER}/{REPO}",
-        "apps": [
-            {
-                "beta": False,
-                "name": "Facet",
-                "bundleIdentifier": BUNDLE_ID,
-                "developerName": "huamidev (huami1314)",
-                "subtitle": "钱包卡面 · 状态栏 · 系统调整 · 相机隐藏开关",
-                "localizedDescription": (
-                    "iOS 16.0–27.3 的系统美化与隐藏功能工具箱。\n\n"
-                    "**注意**：本应用通过 hotd0g 漏洞直接读写系统目录，属于高风险操作。"
-                    "首次运行请阅读应用内免责声明，并做好设备备份。"
-                ),
-                "iconURL": f"{base_url}assets/icon-1024.png",
-                "tintColor": TINT,
-                "category": "utilities",
-                "screenshotURLs": [
-                    f"{base_url}assets/shot-tools.png",
-                    f"{base_url}assets/shot-statusbar.png",
-                    f"{base_url}assets/shot-about.png",
-                ],
-                "version": latest["version"],
-                "versionDate": latest["date"],
-                "versionDescription": latest["localizedDescription"],
-                "downloadURL": latest["downloadURL"],
-                "size": latest["size"],
-                "versions": versions,
-            }
-        ],
-        "news": [
-            {
-                "title": f"Facet {latest['version']} 已发布",
-                "identifier": f"facet-{latest['version']}",
-                "caption": "点击查看更新内容",
-                "date": latest["date"],
-                "tintColor": TINT,
-                "notify": True,
-                "url": f"https://github.com/{OWNER}/{REPO}/releases/tag/v{latest['version']}",
-            }
-        ],
+        "website": "https://github.com/losca-lin/facet-source",
+        "apps": apps,
+        "news": news,
     }
 
     payload = json.dumps(source, ensure_ascii=False, indent=2)
-    os.makedirs(os.path.dirname(os.path.abspath(out_path)) or ".", exist_ok=True)
+    outdir = os.path.dirname(os.path.abspath(out_path))
+    os.makedirs(outdir, exist_ok=True)
     with open(out_path, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(payload + "\n")
-
-    print(f"[ok] 写入 {out_path}")
-    print(f"[ok] 版本数 {len(versions)}，最新 {latest['version']} ({latest['date']})")
-    print(f"[ok] 大小 {os.path.getsize(out_path)} 字节")
+    print(f"[ok] 写入 {out_path}（{os.path.getsize(out_path)} 字节）")
     return source
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--base-url", default="", help="源 JSON 与静态资源的公网根地址")
-    ap.add_argument("--out", default="facet.json", help="输出路径")
-    ap.add_argument("--limit", type=int, default=0, help="最多保留多少个历史版本（0 表示全部）")
+    ap.add_argument("--base-url", default="", help="静态资源公网根地址（必填）")
+    ap.add_argument("--out", default="source.json", help="输出路径")
+    ap.add_argument("--limit", type=int, default=0, help="每个 App 最多保留多少个历史版本（0=全部）")
+    ap.add_argument("--app", action="append", choices=sorted(APPS),
+                    help="只生成指定 App，可重复；默认全部")
     args = ap.parse_args()
 
-    base = args.base_url or os.environ.get("SOURCE_BASE_URL", "")
-    if base:
-        base = base.rstrip("/") + "/"
-    else:
-        print("[info] 未指定 --base-url，输出相对 URL（随 facet.json 位置解析）", file=sys.stderr)
-
-    build(base, args.out, args.limit)
+    keys = args.app or list(APPS.keys())
+    build(args.base_url or os.environ.get("SOURCE_BASE_URL", ""), args.out, args.limit, keys)
     return 0
 
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Facet 源 · 一键添加到 LiveContainer</title>
+<title>侧载源 · Facet &amp; WQ Files</title>
 <style>
   :root {
     --bg: #f5f6fa;
@@ -100,16 +100,16 @@
   <header>
     <img src="assets/icon-1024.png" alt="Facet 图标">
     <div>
-      <h1>Facet 源</h1>
-      <p class="sub">iOS 16.0–27.3 RC · 适用于 LiveContainer / SideStore / AltStore</p>
+      <h1>Facet &amp; WQ Files</h1>
+      <p class="sub">iOS 15.0–27.3 · 适用于 LiveContainer / SideStore / AltStore</p>
     </div>
   </header>
 
   <div class="card">
     <h2>添加到 LiveContainer</h2>
     <a class="btn" id="add" href="#">一键添加到 LiveContainer</a>
-    <a class="btn secondary" href="facet.json">查看源 JSON</a>
-    <code class="url" id="urlText">facet.json</code>
+    <a class="btn secondary" href="source.json">查看源 JSON</a>
+    <code class="url" id="urlText">source.json</code>
   </div>
 
   <div class="card">
@@ -117,7 +117,7 @@
     <ol>
       <li>打开 LiveContainer，「设置 → 源」，点右上角 <strong>+</strong>。</li>
       <li>粘贴上面那条源地址，保存。</li>
-      <li>进入源页面，点 Facet 右侧的 <strong>安装</strong>，签名后即可装进 LC。</li>
+      <li>进入源页面，分别点 <strong>Facet</strong> 或 <strong>WQ Files</strong> 右侧的安装按钮，签名后即装进 LC。</li>
     </ol>
   </div>
 
@@ -126,8 +126,9 @@
     <table>
       <tr>
         <th>签名 Bundle ID</th>
-        <td>在 LiveContainer 里点 Facet → 右上角修改 → 选<strong>「使用证书的 Bundle ID」</strong>。
-            证书为通配符时保持 <code>com.huami.facet</code> 即可。</td>
+        <td>在 LiveContainer 里点对应 App → 右上角修改 → 选<strong>「使用证书的 Bundle ID」</strong>。<br>
+            Facet 为 <code>com.huami.facet</code>，WQ Files 为 <code>cz.kolbi.wqfiles</code>；
+            证书为通配符时保持原值即可。</td>
       </tr>
       <tr>
         <th>iCloud 同步</th>
@@ -147,7 +148,7 @@
     <h2>风险提示</h2>
     <div class="warn">
       <strong>这是改系统文件的工具，不是普通 App。</strong>
-      Facet 依托 hotd0g 沙盒逃逸漏洞直接读写 <code>/private/var/mobile/Library</code> 等目录，
+      Facet 与 WQ Files 都依托沙盒逃逸（hotd0g / worse_query）直接读写系统目录与其它 App 的数据容器，
       存在 SpringBoard 崩溃、卡恢复模式、数据丢失的实测风险。建议备用机先试，动手前做好备份，
       系统别急着升级（漏洞随时可能被修）。
     </div>
@@ -162,7 +163,7 @@
 
 <script>
   // 用当前页面地址推导源 JSON 的绝对路径，部署到任意域名/子路径都能用
-  const srcUrl = new URL("facet.json", location.href).href;
+  const srcUrl = new URL("source.json", location.href).href;
   document.getElementById("urlText").textContent = srcUrl;
   // LiveContainer 的 scheme 为 livecontainer（见 LiveContainer/Info.plist）
   document.getElementById("add").href =

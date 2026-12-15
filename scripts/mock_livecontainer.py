@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-用 Python 复刻 LiveContainer 的源解析分支，验证 facet.json 在客户端不会丢数据。
+用 Python 复刻 LiveContainer 的源解析分支，验证生成的源 JSON 在客户端不会丢数据。
 
 复刻依据（LiveContainerSwiftUI/Views/LCAltStoreSourcesView.swift）：
 - buildApp(from:)      要求 name 与 bundleIdentifier 同时存在，否则整条 app 丢弃。
@@ -75,7 +75,8 @@ def build_legacy(app, base):
 
 
 def main() -> int:
-    path = os.path.join(ROOT, "facet.json")
+    target = sys.argv[1] if len(sys.argv) > 1 else "source.json"
+    path = target if os.path.isabs(target) else os.path.join(ROOT, target)
     src = json.load(open(path, encoding="utf-8"))
     base = BASE
     src_url = urljoin(base, ".")
@@ -116,8 +117,14 @@ def main() -> int:
             print("  [fail] 没有可安装版本，客户端无下载按钮")
             return 1
         print(f"  安装按钮 -> {latest['downloadURL']}")
-        print(f"  源内最新 {a['versions'][0]['version']} 与顶层 version 一致？ "
-              f"{a['versions'][0]['version'] == src['apps'][0].get('version')}")
+        raw_app = next((x for x in src.get("apps", [])
+                        if x.get("bundleIdentifier") == a["bundleIdentifier"]), {})
+        top_ver = raw_app.get("version")
+        ok = a["versions"][0]["version"] == top_ver
+        print(f"  源内最新 {a['versions'][0]['version']} 与顶层 version({top_ver}) 一致？ {ok}")
+        if not ok:
+            print("  [fail] 顶层遗留字段与 versions[0] 不一致，老客户端会装到旧版")
+            return 1
 
     # 相对资源应解析到源所在目录，且不丢层级；绝对 URL 则原样保留
     expect_prefix = base.rsplit("/", 1)[0] + "/"
