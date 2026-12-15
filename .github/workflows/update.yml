@@ -30,7 +30,10 @@ jobs:
       - name: Generate source JSON
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 scripts/gen_source.py --out facet.json
+        run: |
+          python3 scripts/gen_source.py \
+            --base-url "https://${{ github.repository_owner }}.github.io/${GITHUB_REPOSITORY#*/}/" \
+            --out facet.json
 
       - name: Validate
         run: python3 scripts/validate_source.py && python3 scripts/mock_livecontainer.py

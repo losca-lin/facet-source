@@ -9,21 +9,21 @@
 
 ## 快速开始
 
-源地址（部署后替换为你的实际地址）：
+**源地址（已上线）：**
 
 ```
-https://<你的域名或用户名.github.io>/<仓库>/facet.json
+https://losca-lin.github.io/facet-source/facet.json
 ```
+
+引导页：<https://losca-lin.github.io/facet-source/>
 
 三种添加方式，任选其一：
 
 | 方式 | 操作 |
 |---|---|
-| **LiveContainer** | 打开首页 `index.html`，点「一键添加到 LiveContainer」；或手动 设置 → 源 → `+` → 粘贴地址 |
+| **LiveContainer** | 打开引导页点「一键添加到 LiveContainer」；或手动 设置 → 源 → `+` → 粘贴源地址 |
 | **SideStore / AltStore** | Browse → Sources → `+` → 粘贴源地址 |
 | **直接装** | 从 Releases 页面下载 `Facet_<版本>.ipa`，用任意签名工具安装 |
-
-部署到 GitHub Pages 后，以上三种都可用；源里用的是相对路径，`facet.json` 和 `assets/` 放在同一目录即可。
 
 ---
 
@@ -76,14 +76,15 @@ facet-source/
 ## 本地维护
 
 ```bash
-# 生成（不带 --base-url 时输出相对 URL，适配任意托管路径）
-python3 scripts/gen_source.py --out facet.json
+# 正常生成：必须带 --base-url，静态资源才会输出绝对地址
+python3 scripts/gen_source.py --base-url https://losca-lin.github.io/facet-source/ --out facet.json
 
 # 只保留最近 10 个版本
-python3 scripts/gen_source.py --out facet.json --limit 10
+python3 scripts/gen_source.py --base-url https://losca-lin.github.io/facet-source/ --limit 10 --out facet.json
 
-# 固定绝对地址（服务端不支持相对 URL 时用）
-python3 scripts/gen_source.py --base-url https://example.com/facet/ --out facet.json
+# 不带 --base-url 会输出相对 URL。注意：SideStore 不解相对 URL，图标/截图会加载失败，
+# 仅当你确认客户端能解析相对路径时才这么用。
+python3 scripts/gen_source.py --out facet.json
 
 # 自检 + 端到端解析验证
 python3 scripts/validate_source.py --online
@@ -105,6 +106,8 @@ GitHub Actions 每 6 小时自动跑一次，检测到上游新版本会提交�
 - `date` 先按 ISO8601 解析，失败再按 `yyyy-MM-dd`，两者都不中直接抛错——所以生成时统一输出 ISO8601。
 - 顶层 `version` / `downloadURL` / `versionDate` 保留，作为 `versions` 为空时老客户端的回落路径。
 - 相对 URL 会被 `URL(string:relativeTo: baseURL)` 解析，因此**不能以 `/` 开头**，否则会跳到域名根目录。
+- 但 SideStore 的 `JSONDecoder` 对 URL 字段直接做 baseline 解码、没有 base 可拼，相对路径会导致
+  图标/截图加载失败。所以线上源统一使用 `--base-url` 输出绝对地址。
 - 安装动作只取 `app.versions[0].downloadURL`，所以 `versions` 必须从新到旧排序。
 
 上游有一个已知的资产命名问题：`v0.1.6` 和 `v0.1.8` 的资产名写成 `Facet_0.1.5.ipa`，
