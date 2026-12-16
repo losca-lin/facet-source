@@ -18,12 +18,30 @@
       "iconURL": "https://losca-lin.github.io/facet-source/assets/icon-1024.png",
       "tintColor": "#5B6CFF",
       "category": "utilities",
-      "version": "0.2.3",
-      "versionDate": "2026-12-14T12:46:40Z",
-      "versionDescription": "**新增**\n\n- **适配 iPhone Duo 折叠屏与 iPad 大屏**：支持展开内屏自适应全屏显示与多方向旋转，不再提示「未适配」。\n- **相机新增多项隐藏开关**（按当前机型与系统版本自动过滤，已自带的项目自动隐藏）：\n  - 顶栏常驻参数：常驻显示物理光圈、对焦位置、双摄前置画中画指示器。\n  - 实用开关：倒计时只拍 1 张（关闭 10 连拍）、一键保留全部相机设置、夜景星芒与眩光抑制、C2PA 真实性数字凭证拍摄、方向指示叠加层、录像强制静音、相机备选界面布局。\n  - 进阶特性：个人摄影师模式（iOS 27+），以及旧机型下放的智能构图、电影级混音音频、TrueVideo、超广角与长焦夜景。\n- **系统调整新增四大分组**（全部支持原目录备份与一键还原）：\n  - **显示**：外接 USB-C 显示器高刷与 VRR（可变刷新率）。\n  - **Safari 浏览器**：解除 500 个标签页上限（无限标签页）、网页全局自动深色模式（iOS 27+）。\n  - **剪贴板**：保留接力但单独关闭通用剪贴板、强制提示所有静默粘贴（防后台偷读）、粘贴与读取时播放提示音。\n  - **辅助与触感**：隐藏轻点背面确认横幅、音乐触感增强鼓点与人声、辅助触控气泡模式。\n\n**修复**\n\n- 修复部分 iOS 27 机型上静音通话录音提示音时因缺少结束提示音或残留目录导致报错失败的问题。\n- 修复部分系统下修改系统调整或相机开关时备份权限失败的问题。\n- 修复「前后双摄同时录像」在强制重启后开关自动复位的问题。",
-      "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.2.3/Facet_0.2.3.ipa",
-      "size": 1597951,
+      "version": "0.2.5",
+      "versionDate": "2026-12-16T08:44:08Z",
+      "versionDescription": "**优化**\n\n- **沙盒 Token 自动激活**：进入 **关于 → 沙盒 Token（blobswap）** 时自动在后台静默完成激活并刷新可用 Token（不弹窗打扰、不覆盖剪贴板），再次进入页面无需每次手动点击激活。",
+      "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.2.5/Facet_0.2.5.ipa",
+      "size": 1621341,
       "versions": [
+        {
+          "version": "0.2.5",
+          "buildNumber": "1",
+          "date": "2026-12-16T08:44:08Z",
+          "localizedDescription": "**优化**\n\n- **沙盒 Token 自动激活**：进入 **关于 → 沙盒 Token（blobswap）** 时自动在后台静默完成激活并刷新可用 Token（不弹窗打扰、不覆盖剪贴板），再次进入页面无需每次手动点击激活。",
+          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.2.5/Facet_0.2.5.ipa",
+          "size": 1621341,
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "0.2.4",
+          "buildNumber": "1",
+          "date": "2026-12-16T08:26:25Z",
+          "localizedDescription": "**新增**\n\n- **内置激活助手（生成并复制沙盒 Token）**：现在可在 **关于 → 沙盒 Token（blobswap）** 中直接通过 hotd0g 权限生成并一键复制可跨 Bundle ID 传递的读写沙盒扩展 Token（覆盖 `Containers/Data/Application`、`Media`、`Library`），方便其他 Bundle ID（另一份 Facet 或其他 hotd0g 工具）粘贴后直接运行。\n\n**优化与修复**\n\n- 优化 XPC 连接被拒绝 / 中断时的报错提示，明确指引签名时将 Bundle ID 修改为与证书一致的 App ID，或使用 SideStore / AltStore / LiveContainer / 通配符证书重新签名。\n- 修复导入 `/private/var/mobile/Media` 沙盒 Token 后可能误判为巨魔无沙盒环境的问题。",
+          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.2.4/Facet_0.2.4.ipa",
+          "size": 1620319,
+          "minOSVersion": "16.0"
+        },
         {
           "version": "0.2.3",
           "buildNumber": "1",
@@ -167,12 +185,21 @@
       "iconURL": "https://losca-lin.github.io/facet-source/assets/wqfiles-1024.png",
       "tintColor": "#1E8FC7",
       "category": "utilities",
-      "version": "0.9.72",
-      "versionDate": "2026-12-14T12:59:46Z",
-      "versionDescription": "Cache Cleaner works on iOS 15 again, a Home button on every folder screen, Go to Path remembers your paths and jumps to the escapes' roots, Exclude takes effect on the first tap, more texts translated. New installations start with Flow.",
-      "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.72/WQFiles.ipa",
-      "size": 3983302,
+      "version": "0.9.73",
+      "versionDate": "2026-12-16T11:50:24Z",
+      "versionDescription": "Folders as icons, thumbnails for pictures and videos, file kinds in the list, select search results to move or delete them. Files iOS won't let you save open read-only; hotd0g setup opens by itself when it's all that's missing.",
+      "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.73/WQFiles.ipa",
+      "size": 4009125,
       "versions": [
+        {
+          "version": "0.9.73",
+          "buildNumber": "139",
+          "date": "2026-12-16T11:50:24Z",
+          "localizedDescription": "Folders as icons, thumbnails for pictures and videos, file kinds in the list, select search results to move or delete them. Files iOS won't let you save open read-only; hotd0g setup opens by itself when it's all that's missing.",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.73/WQFiles.ipa",
+          "size": 4009125,
+          "minOSVersion": "15.0"
+        },
         {
           "version": "0.9.72",
           "buildNumber": "138",
@@ -556,22 +583,22 @@
   ],
   "news": [
     {
-      "title": "Facet 0.2.3 已发布",
-      "identifier": "facet-0.2.3",
+      "title": "Facet 0.2.5 已发布",
+      "identifier": "facet-0.2.5",
       "caption": "点击查看更新内容",
-      "date": "2026-12-14T12:46:40Z",
+      "date": "2026-12-16T08:44:08Z",
       "tintColor": "#5B6CFF",
       "notify": true,
-      "url": "https://github.com/huami1314/Facet/releases/tag/v0.2.3"
+      "url": "https://github.com/huami1314/Facet/releases/tag/v0.2.5"
     },
     {
-      "title": "WQ Files 0.9.72 已发布",
-      "identifier": "wqfiles-0.9.72",
+      "title": "WQ Files 0.9.73 已发布",
+      "identifier": "wqfiles-0.9.73",
       "caption": "点击查看更新内容",
-      "date": "2026-12-14T12:59:46Z",
+      "date": "2026-12-16T11:50:24Z",
       "tintColor": "#1E8FC7",
       "notify": true,
-      "url": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.72"
+      "url": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.73"
     }
   ]
 }
