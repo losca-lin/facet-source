@@ -185,12 +185,21 @@
       "iconURL": "https://losca-lin.github.io/facet-source/assets/wqfiles-1024.png",
       "tintColor": "#1E8FC7",
       "category": "utilities",
-      "version": "0.9.73",
-      "versionDate": "2026-12-16T11:50:24Z",
-      "versionDescription": "Folders as icons, thumbnails for pictures and videos, file kinds in the list, select search results to move or delete them. Files iOS won't let you save open read-only; hotd0g setup opens by itself when it's all that's missing.",
-      "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.73/WQFiles.ipa",
-      "size": 4009125,
+      "version": "0.9.74",
+      "versionDate": "2026-12-17T12:20:40Z",
+      "versionDescription": "Search results like a folder (details, sorting, icons), search subfolders from the search field, path suggestions in Go to Path, copy several items at once. Sizes count space on disk; full screen on the iPhone Duo; media controls no longer open WQ Files.",
+      "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.74/WQFiles.ipa",
+      "size": 4032978,
       "versions": [
+        {
+          "version": "0.9.74",
+          "buildNumber": "140",
+          "date": "2026-12-17T12:20:40Z",
+          "localizedDescription": "Search results like a folder (details, sorting, icons), search subfolders from the search field, path suggestions in Go to Path, copy several items at once. Sizes count space on disk; full screen on the iPhone Duo; media controls no longer open WQ Files.",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.74/WQFiles.ipa",
+          "size": 4032978,
+          "minOSVersion": "15.0"
+        },
         {
           "version": "0.9.73",
           "buildNumber": "139",
@@ -592,13 +601,13 @@
       "url": "https://github.com/huami1314/Facet/releases/tag/v0.2.5"
     },
     {
-      "title": "WQ Files 0.9.73 已发布",
-      "identifier": "wqfiles-0.9.73",
+      "title": "WQ Files 0.9.74 已发布",
+      "identifier": "wqfiles-0.9.74",
       "caption": "点击查看更新内容",
-      "date": "2026-12-16T11:50:24Z",
+      "date": "2026-12-17T12:20:40Z",
       "tintColor": "#1E8FC7",
       "notify": true,
-      "url": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.73"
+      "url": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.74"
     }
   ]
 }
