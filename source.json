@@ -185,12 +185,21 @@
       "iconURL": "https://losca-lin.github.io/facet-source/assets/wqfiles-1024.png",
       "tintColor": "#1E8FC7",
       "category": "utilities",
-      "version": "0.9.74",
-      "versionDate": "2026-12-17T12:20:40Z",
-      "versionDescription": "Search results like a folder (details, sorting, icons), search subfolders from the search field, path suggestions in Go to Path, copy several items at once. Sizes count space on disk; full screen on the iPhone Duo; media controls no longer open WQ Files.",
-      "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.74/WQFiles.ipa",
-      "size": 4032978,
+      "version": "0.9.75",
+      "versionDate": "2026-12-18T17:00:09Z",
+      "versionDescription": "App names and icons now work on the iOS 27.3 release. Choose the Search Limit, including No Limit, and Show in Folder from a search result. Delete works where only Rename did; icons stay in the app switcher; TrollStore users can update from the banner.",
+      "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.75/WQFiles.ipa",
+      "size": 4056626,
       "versions": [
+        {
+          "version": "0.9.75",
+          "buildNumber": "141",
+          "date": "2026-12-18T17:00:09Z",
+          "localizedDescription": "App names and icons now work on the iOS 27.3 release. Choose the Search Limit, including No Limit, and Show in Folder from a search result. Delete works where only Rename did; icons stay in the app switcher; TrollStore users can update from the banner.",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.75/WQFiles.ipa",
+          "size": 4056626,
+          "minOSVersion": "15.0"
+        },
         {
           "version": "0.9.74",
           "buildNumber": "140",
@@ -601,13 +610,13 @@
       "url": "https://github.com/huami1314/Facet/releases/tag/v0.2.5"
     },
     {
-      "title": "WQ Files 0.9.74 已发布",
-      "identifier": "wqfiles-0.9.74",
+      "title": "WQ Files 0.9.75 已发布",
+      "identifier": "wqfiles-0.9.75",
       "caption": "点击查看更新内容",
-      "date": "2026-12-17T12:20:40Z",
+      "date": "2026-12-18T17:00:09Z",
       "tintColor": "#1E8FC7",
       "notify": true,
-      "url": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.74"
+      "url": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.75"
     }
   ]
 }
