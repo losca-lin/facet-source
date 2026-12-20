@@ -18,12 +18,21 @@
       "iconURL": "https://losca-lin.github.io/facet-source/assets/icon-1024.png",
       "tintColor": "#5B6CFF",
       "category": "utilities",
-      "version": "0.2.5",
-      "versionDate": "2026-12-16T08:44:08Z",
-      "versionDescription": "**优化**\n\n- **沙盒 Token 自动激活**：进入 **关于 → 沙盒 Token（blobswap）** 时自动在后台静默完成激活并刷新可用 Token（不弹窗打扰、不覆盖剪贴板），再次进入页面无需每次手动点击激活。",
-      "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.2.5/Facet_0.2.5.ipa",
-      "size": 1621341,
+      "version": "0.2.6",
+      "versionDate": "2026-12-20T17:15:54Z",
+      "versionDescription": "**新增**\n\n- **隔空投送（AirDrop）永久「对所有人」**（首页 → 隔空投送）：解除 10 分钟后自动退回「仅限联系人」的限制（国行与外版机型通用），点击应用即刻生效，无需重启或注销，支持同步切换接收模式与一键还原。\n- **Apple Watch 手表跨版本配对**（首页 → 手表跨版配对）：解除 `NanoRegistry` 配对版本上下限与停更芯片限制，支持低系统 iPhone 免升级配对新款高版本 watchOS 手表，或在高系统 iOS 上配对旧款手表（不影响已配对手表数据）。\n- **液态玻璃定制**（首页 → 液态玻璃定制）：支持实时预览，刷新 SpringBoard 即生效：\n  - **隐藏 iOS 27 透明液态玻璃底层黑色阴影**：移除透明液态玻璃控件与底栏下方的黑色投影，恢复干净通透观感。\n  - **按区域独立去除边缘反光亮边**：可单独去除 Dock 栏、桌面文件夹、桌面小组件或全局界面的高亮反光白边，同时保留玻璃折射质感。\n  - **材质与第三方应用兼容**：支持关闭 Dock 栏液态玻璃、开启桌面扁平图标、为未适配的旧版 SDK 应用启用液态玻璃、覆盖应用 `Info.plist` 的液态玻璃禁用声明，以及调节浮层高光与边框不透明度。\n- **CarPlay 车载壁纸替换**（首页 → CarPlay 壁纸）：支持深色与浅色壁纸预览、单槽位或一键批量替换、按原槽位分辨率写入及自动备份还原，重连 CarPlay 即生效。\n- **系统调整新增多项开关**（刷新 SpringBoard 即生效）：**状态栏显示数字信号强度 RSSI（`dBm`）**、**单击状态栏打开控制中心**、**无卡设备屏蔽「未安装 SIM 卡」弹窗**、**允许所有应用在多任务下小窗自由缩放**、跳过解锁桌面图标飞入动画、关闭退后台多任务截屏快照、关闭桌面壁纸视差、录屏与投屏时允许显示通知横幅、抬腕唤醒触感反馈、显示系统内部诊断小组件。\n- **锁屏密码主题**（#23）：支持导入包含 `0–9` 按键图案的 `.passthm` 或 ZIP 主题包、十键网格预览、按原生尺寸写入校验、本机主题保存及原始图案一键还原。\n- **钱包卡面画廊、文字叠加、批量替换与皮肤包**（#41）：内置 8 个分类 50+ 款卡面模板、裁剪页支持添加自定义文字叠加、一键将同一张图批量应用到全部卡片，以及 `.json` 皮肤包导入导出。\n- **图标批量导入、状态栏 SIM 徽章与预设、配置迁移**（#5、#30、#76、#82）：支持按 `BundleID.png` 批量匹配导入自定义图标、自定义或隐藏状态栏主/副卡 SIM 徽章文字（#68）、状态栏多套命名预设、全局配置与预设导入导出、AI 整理桌面高级接口参数及备份页卡面缩略图与大图预览。\n\n**优化与修复**\n\n- **系统文件写入安全加固**：状态栏 `StatusBarOverrides.archive` 写入前新增全部字段子类校验与系统 `SystemStatus.framework` 解码校验；底层写入取消提前清空文件，统一增加写后逐字节回读核验与异常自动回滚。\n- **优化各模块生效提示与热加载**：写入偏好后自动发送对应系统通知——隔空投送即时生效，相机与 Safari 开关仅需重开对应应用，液态玻璃与系统调整应用后可直接点击刷新 SpringBoard。\n- **修复 iOS 17 / 18 授权 Library 报 `NSFileProviderErrorDomain -1005` 的问题**（#66、#69、#81）。\n- **修复自定义图标打开浏览器或内置浏览器应用时跳转 `facet.local` 的问题**（#64、#70、#78）。\n- **修复 iOS 16 钱包选图不弹出裁剪页（#73）、AI 整理桌面遗漏文件夹内应用及备份页重复刷新的问题（#50、#72）**，并更新支持范围说明至 iOS 27.3（#55、#59）。",
+      "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.2.6/Facet_0.2.6.ipa",
+      "size": 2607200,
       "versions": [
+        {
+          "version": "0.2.6",
+          "buildNumber": "1",
+          "date": "2026-12-20T17:15:54Z",
+          "localizedDescription": "**新增**\n\n- **隔空投送（AirDrop）永久「对所有人」**（首页 → 隔空投送）：解除 10 分钟后自动退回「仅限联系人」的限制（国行与外版机型通用），点击应用即刻生效，无需重启或注销，支持同步切换接收模式与一键还原。\n- **Apple Watch 手表跨版本配对**（首页 → 手表跨版配对）：解除 `NanoRegistry` 配对版本上下限与停更芯片限制，支持低系统 iPhone 免升级配对新款高版本 watchOS 手表，或在高系统 iOS 上配对旧款手表（不影响已配对手表数据）。\n- **液态玻璃定制**（首页 → 液态玻璃定制）：支持实时预览，刷新 SpringBoard 即生效：\n  - **隐藏 iOS 27 透明液态玻璃底层黑色阴影**：移除透明液态玻璃控件与底栏下方的黑色投影，恢复干净通透观感。\n  - **按区域独立去除边缘反光亮边**：可单独去除 Dock 栏、桌面文件夹、桌面小组件或全局界面的高亮反光白边，同时保留玻璃折射质感。\n  - **材质与第三方应用兼容**：支持关闭 Dock 栏液态玻璃、开启桌面扁平图标、为未适配的旧版 SDK 应用启用液态玻璃、覆盖应用 `Info.plist` 的液态玻璃禁用声明，以及调节浮层高光与边框不透明度。\n- **CarPlay 车载壁纸替换**（首页 → CarPlay 壁纸）：支持深色与浅色壁纸预览、单槽位或一键批量替换、按原槽位分辨率写入及自动备份还原，重连 CarPlay 即生效。\n- **系统调整新增多项开关**（刷新 SpringBoard 即生效）：**状态栏显示数字信号强度 RSSI（`dBm`）**、**单击状态栏打开控制中心**、**无卡设备屏蔽「未安装 SIM 卡」弹窗**、**允许所有应用在多任务下小窗自由缩放**、跳过解锁桌面图标飞入动画、关闭退后台多任务截屏快照、关闭桌面壁纸视差、录屏与投屏时允许显示通知横幅、抬腕唤醒触感反馈、显示系统内部诊断小组件。\n- **锁屏密码主题**（#23）：支持导入包含 `0–9` 按键图案的 `.passthm` 或 ZIP 主题包、十键网格预览、按原生尺寸写入校验、本机主题保存及原始图案一键还原。\n- **钱包卡面画廊、文字叠加、批量替换与皮肤包**（#41）：内置 8 个分类 50+ 款卡面模板、裁剪页支持添加自定义文字叠加、一键将同一张图批量应用到全部卡片，以及 `.json` 皮肤包导入导出。\n- **图标批量导入、状态栏 SIM 徽章与预设、配置迁移**（#5、#30、#76、#82）：支持按 `BundleID.png` 批量匹配导入自定义图标、自定义或隐藏状态栏主/副卡 SIM 徽章文字（#68）、状态栏多套命名预设、全局配置与预设导入导出、AI 整理桌面高级接口参数及备份页卡面缩略图与大图预览。\n\n**优化与修复**\n\n- **系统文件写入安全加固**：状态栏 `StatusBarOverrides.archive` 写入前新增全部字段子类校验与系统 `SystemStatus.framework` 解码校验；底层写入取消提前清空文件，统一增加写后逐字节回读核验与异常自动回滚。\n- **优化各模块生效提示与热加载**：写入偏好后自动发送对应系统通知——隔空投送即时生效，相机与 Safari 开关仅需重开对应应用，液态玻璃与系统调整应用后可直接点击刷新 SpringBoard。\n- **修复 iOS 17 / 18 授权 Library 报 `NSFileProviderErrorDomain -1005` 的问题**（#66、#69、#81）。\n- **修复自定义图标打开浏览器或内置浏览器应用时跳转 `facet.local` 的问题**（#64、#70、#78）。\n- **修复 iOS 16 钱包选图不弹出裁剪页（#73）、AI 整理桌面遗漏文件夹内应用及备份页重复刷新的问题（#50、#72）**，并更新支持范围说明至 iOS 27.3（#55、#59）。",
+          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.2.6/Facet_0.2.6.ipa",
+          "size": 2607200,
+          "minOSVersion": "16.0"
+        },
         {
           "version": "0.2.5",
           "buildNumber": "1",
@@ -185,12 +194,21 @@
       "iconURL": "https://losca-lin.github.io/facet-source/assets/wqfiles-1024.png",
       "tintColor": "#1E8FC7",
       "category": "utilities",
-      "version": "0.9.75",
-      "versionDate": "2026-12-18T17:00:09Z",
-      "versionDescription": "App names and icons now work on the iOS 27.3 release. Choose the Search Limit, including No Limit, and Show in Folder from a search result. Delete works where only Rename did; icons stay in the app switcher; TrollStore users can update from the banner.",
-      "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.75/WQFiles.ipa",
-      "size": 4056626,
+      "version": "0.9.80",
+      "versionDate": "2026-12-20T15:32:46Z",
+      "versionDescription": "Windows keep several places open at once, each with its own tabs. Favorites can be reordered, thumbnails load more reliably, and SQLite databases keep their -wal through copy, delete, import and restore. Many smaller fixes from a full code review.",
+      "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.80/WQFiles.ipa",
+      "size": 4250537,
       "versions": [
+        {
+          "version": "0.9.80",
+          "buildNumber": "143",
+          "date": "2026-12-20T15:32:46Z",
+          "localizedDescription": "Windows keep several places open at once, each with its own tabs. Favorites can be reordered, thumbnails load more reliably, and SQLite databases keep their -wal through copy, delete, import and restore. Many smaller fixes from a full code review.",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.80/WQFiles.ipa",
+          "size": 4250537,
+          "minOSVersion": "15.0"
+        },
         {
           "version": "0.9.75",
           "buildNumber": "141",
@@ -601,22 +619,22 @@
   ],
   "news": [
     {
-      "title": "Facet 0.2.5 已发布",
-      "identifier": "facet-0.2.5",
+      "title": "Facet 0.2.6 已发布",
+      "identifier": "facet-0.2.6",
       "caption": "点击查看更新内容",
-      "date": "2026-12-16T08:44:08Z",
+      "date": "2026-12-20T17:15:54Z",
       "tintColor": "#5B6CFF",
       "notify": true,
-      "url": "https://github.com/huami1314/Facet/releases/tag/v0.2.5"
+      "url": "https://github.com/huami1314/Facet/releases/tag/v0.2.6"
     },
     {
-      "title": "WQ Files 0.9.75 已发布",
-      "identifier": "wqfiles-0.9.75",
+      "title": "WQ Files 0.9.80 已发布",
+      "identifier": "wqfiles-0.9.80",
       "caption": "点击查看更新内容",
-      "date": "2026-12-18T17:00:09Z",
+      "date": "2026-12-20T15:32:46Z",
       "tintColor": "#1E8FC7",
       "notify": true,
-      "url": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.75"
+      "url": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.80"
     }
   ]
 }
