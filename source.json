@@ -194,12 +194,21 @@
       "iconURL": "https://losca-lin.github.io/facet-source/assets/wqfiles-1024.png",
       "tintColor": "#1E8FC7",
       "category": "utilities",
-      "version": "0.9.80",
-      "versionDate": "2026-12-20T15:32:46Z",
-      "versionDescription": "Windows keep several places open at once, each with its own tabs. Favorites can be reordered, thumbnails load more reliably, and SQLite databases keep their -wal through copy, delete, import and restore. Many smaller fixes from a full code review.",
-      "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.80/WQFiles.ipa",
-      "size": 4250537,
+      "version": "0.9.90",
+      "versionDate": "2026-12-22T12:24:13Z",
+      "versionDescription": "A pie chart shows what takes up space in a folder. Importing a folder can merge into an existing one. Search in text files, a compact list with one line per item, WebP pictures and animated GIFs. Library/Caches and Preferences open again on iOS 27.2 and later.",
+      "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.90/WQFiles.ipa",
+      "size": 4304521,
       "versions": [
+        {
+          "version": "0.9.90",
+          "buildNumber": "144",
+          "date": "2026-12-22T12:24:13Z",
+          "localizedDescription": "A pie chart shows what takes up space in a folder. Importing a folder can merge into an existing one. Search in text files, a compact list with one line per item, WebP pictures and animated GIFs. Library/Caches and Preferences open again on iOS 27.2 and later.",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.90/WQFiles.ipa",
+          "size": 4304521,
+          "minOSVersion": "15.0"
+        },
         {
           "version": "0.9.80",
           "buildNumber": "143",
@@ -628,13 +637,13 @@
       "url": "https://github.com/huami1314/Facet/releases/tag/v0.2.6"
     },
     {
-      "title": "WQ Files 0.9.80 已发布",
-      "identifier": "wqfiles-0.9.80",
+      "title": "WQ Files 0.9.90 已发布",
+      "identifier": "wqfiles-0.9.90",
       "caption": "点击查看更新内容",
-      "date": "2026-12-20T15:32:46Z",
+      "date": "2026-12-22T12:24:13Z",
       "tintColor": "#1E8FC7",
       "notify": true,
-      "url": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.80"
+      "url": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.90"
     }
   ]
 }
