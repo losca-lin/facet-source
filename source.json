@@ -194,12 +194,21 @@
       "iconURL": "https://losca-lin.github.io/facet-source/assets/wqfiles-1024.png",
       "tintColor": "#1E8FC7",
       "category": "utilities",
-      "version": "0.9.91",
-      "versionDate": "2026-12-23T14:59:39Z",
-      "versionDescription": "ZIPs and shared backups can be larger than 4 GB. Moving a folder can merge it into one with the same name. Lock a file so nothing changes it, delete without keeping a copy, search in plist files, and give backups and Favorites your own names.",
-      "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.91/WQFiles.ipa",
-      "size": 4370774,
+      "version": "0.9.92",
+      "versionDate": "2026-12-24T13:22:11Z",
+      "versionDescription": "Pictures and videos open in full screen, and you can zoom into pictures. Save files and whole folders to the Files app without a ZIP. The Apps list no longer flickers during a scan, and Cancel stays within reach when you move a file with a very long name.",
+      "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.92/WQFiles.ipa",
+      "size": 4390961,
       "versions": [
+        {
+          "version": "0.9.92",
+          "buildNumber": "161",
+          "date": "2026-12-24T13:22:11Z",
+          "localizedDescription": "Pictures and videos open in full screen, and you can zoom into pictures. Save files and whole folders to the Files app without a ZIP. The Apps list no longer flickers during a scan, and Cancel stays within reach when you move a file with a very long name.",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.92/WQFiles.ipa",
+          "size": 4390961,
+          "minOSVersion": "15.0"
+        },
         {
           "version": "0.9.91",
           "buildNumber": "160",
@@ -646,13 +655,13 @@
       "url": "https://github.com/huami1314/Facet/releases/tag/v0.2.6"
     },
     {
-      "title": "WQ Files 0.9.91 已发布",
-      "identifier": "wqfiles-0.9.91",
+      "title": "WQ Files 0.9.92 已发布",
+      "identifier": "wqfiles-0.9.92",
       "caption": "点击查看更新内容",
-      "date": "2026-12-23T14:59:39Z",
+      "date": "2026-12-24T13:22:11Z",
       "tintColor": "#1E8FC7",
       "notify": true,
-      "url": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.91"
+      "url": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.92"
     }
   ]
 }
