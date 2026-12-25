@@ -194,12 +194,21 @@
       "iconURL": "https://losca-lin.github.io/facet-source/assets/wqfiles-1024.png",
       "tintColor": "#1E8FC7",
       "category": "utilities",
-      "version": "0.9.92",
-      "versionDate": "2026-12-24T13:22:11Z",
-      "versionDescription": "Pictures and videos open in full screen, and you can zoom into pictures. Save files and whole folders to the Files app without a ZIP. The Apps list no longer flickers during a scan, and Cancel stays within reach when you move a file with a very long name.",
-      "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.92/WQFiles.ipa",
-      "size": 4390961,
+      "version": "0.9.93",
+      "versionDate": "2026-12-25T22:20:46Z",
+      "versionDescription": "Line numbers in the text editor, and New File in every folder. hotd0g no longer needs you to choose a folder in most cases. WQ Files recognizes almost all app extensions on iOS 26. Nothing covers full-screen pictures any more, Rename is on the left swipe, and the photo and music library folders are protected from deleting.",
+      "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.93/WQFiles.ipa",
+      "size": 4409193,
       "versions": [
+        {
+          "version": "0.9.93",
+          "buildNumber": "162",
+          "date": "2026-12-25T22:20:46Z",
+          "localizedDescription": "Line numbers in the text editor, and New File in every folder. hotd0g no longer needs you to choose a folder in most cases. WQ Files recognizes almost all app extensions on iOS 26. Nothing covers full-screen pictures any more, Rename is on the left swipe, and the photo and music library folders are protected from deleting.",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.93/WQFiles.ipa",
+          "size": 4409193,
+          "minOSVersion": "15.0"
+        },
         {
           "version": "0.9.92",
           "buildNumber": "161",
@@ -655,13 +664,13 @@
       "url": "https://github.com/huami1314/Facet/releases/tag/v0.2.6"
     },
     {
-      "title": "WQ Files 0.9.92 已发布",
-      "identifier": "wqfiles-0.9.92",
+      "title": "WQ Files 0.9.93 已发布",
+      "identifier": "wqfiles-0.9.93",
       "caption": "点击查看更新内容",
-      "date": "2026-12-24T13:22:11Z",
+      "date": "2026-12-25T22:20:46Z",
       "tintColor": "#1E8FC7",
       "notify": true,
-      "url": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.92"
+      "url": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.93"
     }
   ]
 }
