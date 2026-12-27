@@ -1094,66 +1094,12 @@
       "iconURL": "https://raw.githubusercontent.com/SoftFever/OrcaSlicer/main/resources/images/OrcaSlicer_192px.png",
       "tintColor": "#0A84FF",
       "category": "utilities",
-      "version": "7",
-      "versionDate": "2026-08-04T17:53:09Z",
-      "versionDescription": "Unsigned iPad/iPhone IPA for testing the native Bambu LAN backend — with FTPS upload + print.\n\nPut the printer in **LAN Only** mode, then enter its IP, the 8-character access code and the serial number, and press Connect. Buttons: push-all status, get version, home, jog X/Y/Z, extrude/retract, unload, nozzle/bed temperature, part and aux fans, chamber light, print speed, pause/resume/stop, raw gcode, raw JSON, and SSDP scan. Everything it receives is printed in the log.\n\nThe first connection triggers iOS's local-network permission prompt — allow it, or nothing will reach the printer.\n\nInstall with SideStore/AltStore (re-signs with your Apple ID) or TrollStore. See docs/SIDELOADING.md.",
-      "downloadURL": "https://github.com/Toemeler/Orca-iOS-ipa/releases/download/bambulan-test-run7/BambuLAN.ipa",
-      "size": 1894653,
+      "version": "1.0.206",
+      "versionDate": "2026-08-19T10:09:35Z",
+      "versionDescription": "**And the rest of the rotation path must not assume either**\n\n| | |\n|---|---|\n| Build | 206 (`1.0.206`) |\n| Commit | `8739429` on `main` |\n| IPA | 146830994 bytes, sha256 `d58505fc46757fe2a292ac8022e10a061d5b772e17ef4b4e6bd64f75bd371440` |\n| Run | https://github.com/Toemeler/Orca-iOS-ipa/actions/runs/32233288271 |\n\nUnsigned — SideStore signs it on the device. Install: `sidestore://install?url=https://github.com/Toemeler/Orca-iOS-ipa/releases/download/orcaslicer-ipa-run206/OrcaSlicer-iPad.ipa`",
+      "downloadURL": "https://github.com/Toemeler/Orca-iOS-ipa/releases/download/orcaslicer-ipa-run206/OrcaSlicer-iPad.ipa",
+      "size": 146830994,
       "versions": [
-        {
-          "version": "7",
-          "buildNumber": "1",
-          "date": "2026-08-04T17:53:09Z",
-          "localizedDescription": "Unsigned iPad/iPhone IPA for testing the native Bambu LAN backend — with FTPS upload + print.\n\nPut the printer in **LAN Only** mode, then enter its IP, the 8-character access code and the serial number, and press Connect. Buttons: push-all status, get version, home, jog X/Y/Z, extrude/retract, unload, nozzle/bed temperature, part and aux fans, chamber light, print speed, pause/resume/stop, raw gcode, raw JSON, and SSDP scan. Everything it receives is printed in the log.\n\nThe first connection triggers iOS's local-network permission prompt — allow it, or nothing will reach the printer.\n\nInstall with SideStore/AltStore (re-signs with your Apple ID) or TrollStore. See docs/SIDELOADING.md.",
-          "downloadURL": "https://github.com/Toemeler/Orca-iOS-ipa/releases/download/bambulan-test-run7/BambuLAN.ipa",
-          "size": 1894653,
-          "minOSVersion": "17.0"
-        },
-        {
-          "version": "6",
-          "buildNumber": "1",
-          "date": "2026-08-04T17:47:55Z",
-          "localizedDescription": "Unsigned iPad/iPhone IPA for testing the native Bambu LAN backend — with FTPS upload + print.\n\nPut the printer in **LAN Only** mode, then enter its IP, the 8-character access code and the serial number, and press Connect. Buttons: push-all status, get version, home, jog X/Y/Z, extrude/retract, unload, nozzle/bed temperature, part and aux fans, chamber light, print speed, pause/resume/stop, raw gcode, raw JSON, and SSDP scan. Everything it receives is printed in the log.\n\nThe first connection triggers iOS's local-network permission prompt — allow it, or nothing will reach the printer.\n\nInstall with SideStore/AltStore (re-signs with your Apple ID) or TrollStore. See docs/SIDELOADING.md.",
-          "downloadURL": "https://github.com/Toemeler/Orca-iOS-ipa/releases/download/bambulan-test-run6/BambuLAN.ipa",
-          "size": 1892535,
-          "minOSVersion": "17.0"
-        },
-        {
-          "version": "5",
-          "buildNumber": "1",
-          "date": "2026-08-04T17:41:07Z",
-          "localizedDescription": "Unsigned iPad/iPhone IPA for testing the native Bambu LAN backend — with FTPS upload + print.\n\nPut the printer in **LAN Only** mode, then enter its IP, the 8-character access code and the serial number, and press Connect. Buttons: push-all status, get version, home, jog X/Y/Z, extrude/retract, unload, nozzle/bed temperature, part and aux fans, chamber light, print speed, pause/resume/stop, raw gcode, raw JSON, and SSDP scan. Everything it receives is printed in the log.\n\nThe first connection triggers iOS's local-network permission prompt — allow it, or nothing will reach the printer.\n\nInstall with SideStore/AltStore (re-signs with your Apple ID) or TrollStore. See docs/SIDELOADING.md.",
-          "downloadURL": "https://github.com/Toemeler/Orca-iOS-ipa/releases/download/bambulan-test-run5/BambuLAN.ipa",
-          "size": 2869686,
-          "minOSVersion": "17.0"
-        },
-        {
-          "version": "4",
-          "buildNumber": "1",
-          "date": "2026-08-04T17:38:52Z",
-          "localizedDescription": "Unsigned iPad/iPhone IPA for testing the native Bambu LAN backend — with FTPS upload + print.\n\nPut the printer in **LAN Only** mode, then enter its IP, the 8-character access code and the serial number, and press Connect. Buttons: push-all status, get version, home, jog X/Y/Z, extrude/retract, unload, nozzle/bed temperature, part and aux fans, chamber light, print speed, pause/resume/stop, raw gcode, raw JSON, and SSDP scan. Everything it receives is printed in the log.\n\nThe first connection triggers iOS's local-network permission prompt — allow it, or nothing will reach the printer.\n\nInstall with SideStore/AltStore (re-signs with your Apple ID) or TrollStore. See docs/SIDELOADING.md.",
-          "downloadURL": "https://github.com/Toemeler/Orca-iOS-ipa/releases/download/bambulan-test-run4/BambuLAN.ipa",
-          "size": 2869684,
-          "minOSVersion": "17.0"
-        },
-        {
-          "version": "3",
-          "buildNumber": "1",
-          "date": "2026-08-04T17:36:09Z",
-          "localizedDescription": "Unsigned iPad/iPhone IPA for testing the native Bambu LAN backend — with FTPS upload + print.\n\nPut the printer in **LAN Only** mode, then enter its IP, the 8-character access code and the serial number, and press Connect. Buttons: push-all status, get version, home, jog X/Y/Z, extrude/retract, unload, nozzle/bed temperature, part and aux fans, chamber light, print speed, pause/resume/stop, raw gcode, raw JSON, and SSDP scan. Everything it receives is printed in the log.\n\nThe first connection triggers iOS's local-network permission prompt — allow it, or nothing will reach the printer.\n\nInstall with SideStore/AltStore (re-signs with your Apple ID) or TrollStore. See docs/SIDELOADING.md.",
-          "downloadURL": "https://github.com/Toemeler/Orca-iOS-ipa/releases/download/bambulan-test-run3/BambuLAN.ipa",
-          "size": 2870588,
-          "minOSVersion": "17.0"
-        },
-        {
-          "version": "2",
-          "buildNumber": "1",
-          "date": "2026-08-04T17:34:43Z",
-          "localizedDescription": "Unsigned iPad/iPhone IPA for testing the native Bambu LAN backend — with FTPS upload + print.\n\nPut the printer in **LAN Only** mode, then enter its IP, the 8-character access code and the serial number, and press Connect. Buttons: push-all status, get version, home, jog X/Y/Z, extrude/retract, unload, nozzle/bed temperature, part and aux fans, chamber light, print speed, pause/resume/stop, raw gcode, raw JSON, and SSDP scan. Everything it receives is printed in the log.\n\nThe first connection triggers iOS's local-network permission prompt — allow it, or nothing will reach the printer.\n\nInstall with SideStore/AltStore (re-signs with your Apple ID) or TrollStore. See docs/SIDELOADING.md.",
-          "downloadURL": "https://github.com/Toemeler/Orca-iOS-ipa/releases/download/bambulan-test-run2/BambuLAN.ipa",
-          "size": 2870583,
-          "minOSVersion": "17.0"
-        },
         {
           "version": "1.0.206",
           "buildNumber": "206",
@@ -1288,15 +1234,6 @@
           "downloadURL": "https://github.com/Toemeler/Orca-iOS-ipa/releases/download/orcaslicer-ipa-run184/OrcaSlicer-iPad.ipa",
           "size": 146773018,
           "minOSVersion": "17.0"
-        },
-        {
-          "version": "1",
-          "buildNumber": "1",
-          "date": "2026-08-03T13:12:15Z",
-          "localizedDescription": "Unsigned IPA of the wxWidgets iPad smoke app (window + button + live OpenGL ES canvas), built for the iphoneos SDK, arm64, min iOS 17.0.\n\nInstall with SideStore/AltStore (re-signs with your Apple ID) or TrollStore. See docs/SIDELOADING.md.",
-          "downloadURL": "https://github.com/Toemeler/Orca-iOS-ipa/releases/download/smoke-ipa-run1/OrcaSmoke-iPad.ipa",
-          "size": 2162611,
-          "minOSVersion": "17.0"
         }
       ]
     }
@@ -1357,13 +1294,13 @@
       "url": "https://github.com/ccch1mneyyy/dsh-Go/releases/tag/v2.3.0"
     },
     {
-      "title": "Orca iOS 7 已发布",
-      "identifier": "orca-7",
+      "title": "Orca iOS 1.0.206 已发布",
+      "identifier": "orca-1.0.206",
       "caption": "点击查看更新内容",
-      "date": "2026-08-04T17:53:09Z",
+      "date": "2026-08-19T10:09:35Z",
       "tintColor": "#0A84FF",
       "notify": true,
-      "url": "https://github.com/Toemeler/Orca-iOS-ipa/releases/tag/bambulan-test-run7"
+      "url": "https://github.com/Toemeler/Orca-iOS-ipa/releases/tag/orcaslicer-ipa-run206"
     }
   ]
 }
