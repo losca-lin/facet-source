@@ -147,6 +147,7 @@ GitHub Actions 每小时自动跑一次，检测到上游新版本会提交更�
 |---|---|
 | `notes` | 更新说明来源：`changelog`（仓库 CHANGELOG 按版本切段）或 `upstream_source`（上游自带 source.json） |
 | `prefer_asset` | 同版本多个 IPA 时优先选中的资产名（如 Orca 取 `OrcaSlicer-iPad.ipa`） |
+| `tag_prefix` | 只收录指定前缀的 release tag（如 Orca 只取 `orcaslicer-ipa-run*`，跳过 `bambulan-test-*` 等测试 App） |
 | `meta_asset` | tag 不含语义化版本号时，从 release 附带的 JSON 资产（如 Orca 的 `latest.json`）读取真实版本号与 build |
 | `skip_asset_version_mismatch` | 资产文件名里的版本号与 tag 不一致时跳过该版本（GestaltX v1.2.0 资产误传为 1.2.4） |
 

@@ -315,6 +315,8 @@ APPS: dict[str, dict] = {
         "screenshots": [],
         # 资产优先级：取标准 iPad 包，避免选到体积略大的 -both 变体
         "prefer_asset": "OrcaSlicer-iPad.ipa",
+        # 只收录 OrcaSlicer 的构建；仓库里还有 bambulan-test / smoke-ipa 等测试 App
+        "tag_prefix": "orcaslicer-ipa-run",
         # 上游 tag 形如 orcaslicer-ipa-run206，真实版本号在 release 的 latest.json 里
         "meta_asset": "latest.json",
     },
@@ -376,6 +378,9 @@ def build_app(conf: dict, base_url: str, limit: int) -> tuple[dict, list[dict], 
     seen: set[str] = set()
     for rel in releases:
         if rel.get("draft") or rel.get("prerelease"):
+            continue
+        tag_prefix = conf.get("tag_prefix")
+        if tag_prefix and not rel.get("tag_name", "").startswith(tag_prefix):
             continue
         ipa = pick_ipa(rel.get("assets", []), conf.get("prefer_asset", ""))
         if not ipa:
