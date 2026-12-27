@@ -34,7 +34,7 @@ UA = {"User-Agent": "altstore-source-generator/2.0", "Accept": "application/vnd.
 # CI 里必须带 token：GitHub Actions 是共享出口 IP，未认证请求几乎必被限流（403/429）
 TOKEN = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or ""
 
-SOURCE_NAME = "iOS 侧载源 · Facet & WQ Files"
+SOURCE_NAME = "iOS 源"
 IDENTIFIER = "com.losca.sideload.source"
 TINT = "#5B6CFF"
 
@@ -211,6 +211,113 @@ APPS: dict[str, dict] = {
         # 资产优先级：普通 IPA 优先，避免拿到 TrollStore 专用包
         "prefer_asset": "WQFiles.ipa",
     },
+    "gestaltx": {
+        "owner": "huami1314",
+        "repo": "GestaltX",
+        "name": "GestaltX",
+        "bundle_id": "com.huami.gestultx",
+        "developer": "huamidev (huami1314)",
+        "subtitle": "MobileGestalt 编辑 · 地区代码 · 设备预设 · 备份（iPhone / iPad）",
+        "description": (
+            "适用于 iPhone 与 iPad 的 MobileGestalt 编辑器（iOS / iPadOS 26.0 – 27.4 Beta）。\n\n"
+            "可修改地区代码、灵动岛、全天候显示、Apple 智能、Apple Pencil、台前调度等系统功能标记，"
+            "支持 CacheExtra 字段编辑、本机备份与逐项还原；iPad 上额外提供 Apple Pencil 与台前调度相关选项。\n\n"
+            "**注意**：依赖 worse_query / hotd0g 沙盒逃逸读写系统缓存，修改前请先备份；"
+            "重签时需保留主应用与分享扩展共同的 App Group。"
+        ),
+        "category": "utilities",
+        "min_os": "26.0",
+        "tint": "#FF9F0A",
+        "icon": "https://raw.githubusercontent.com/huami1314/GestaltX/main/GestaltX/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+        "screenshots": [],
+        # 上游更新说明：仓库中文 changelog，按版本标题切段
+        "notes": {"type": "changelog", "path": "CHANGELOG_ZH-CN.md"},
+        # 上游 v1.2.0 的资产误传成 1.2.4 的包，跳过文件名版本号与 tag 不一致的版本
+        "skip_asset_version_mismatch": True,
+    },
+    "wclab": {
+        "owner": "huami1314",
+        "repo": "WCLab",
+        "name": "WCLab",
+        "bundle_id": "com.huami.wclab",
+        "developer": "huamidev (huami1314)",
+        "subtitle": "微信实验室 · 灰度实验开关 · 备份还原（iPhone）",
+        "description": (
+            "在 iPhone 上直接开关微信灰度实验（液态玻璃、首页搜索、双击未读、半屏相册等），"
+            "不注入、不重签微信，也不需要越狱。\n\n"
+            "支持远程实验清单、灰度配置导入、键值查看编辑、自动备份、热更新、多开与多账号；"
+            "提供 hotd0g（默认）与 worse_query 两条逃逸通道。\n\n"
+            "**注意**：写入前请彻底退出微信；依赖 iCloud 云盘与沙盒逃逸，操作前建议先备份。"
+        ),
+        "category": "utilities",
+        "min_os": "16.0",
+        "tint": "#07C160",
+        "icon": "https://raw.githubusercontent.com/huami1314/WCLab/main/Sources/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+        "screenshots": [],
+        # 上游更新说明：仓库 CHANGELOG.md 按版本标题切段
+        "notes": {"type": "changelog", "path": "CHANGELOG.md"},
+    },
+    "redglass": {
+        "owner": "anothermio-pixel",
+        "repo": "RedGlassSwitch-build-116",
+        "name": "RedGlass",
+        "bundle_id": "dev.redglass.switch",
+        "developer": "anothermio-pixel",
+        "subtitle": "小红书液态玻璃 · 实验配置开关（iPhone）",
+        "description": (
+            "为官方小红书开启液态玻璃（Liquid Glass）界面的独立工具，基于小红书 9.58 / 9580842 配置分析。\n\n"
+            "通过调整小红书本地实验配置，尝试启用首页、底栏、消息、个人页、小程序、直播页等已有的玻璃路径，"
+            "并提供备份、恢复与只读核对；不修改小红书安装包，不注入代码。\n\n"
+            "**注意**：仅适配直板 iPhone；小红书其他版本仅供实验；配置写入成功不代表界面已正确适配，"
+            "应用前请先备份，异常时用首次备份恢复。"
+        ),
+        "category": "utilities",
+        "min_os": "26.0",
+        "tint": "#FF2442",
+        "icon": "https://raw.githubusercontent.com/anothermio-pixel/RedGlassSwitch-build-116/main/native/RedGlassSwitch/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+        "screenshots": [],
+    },
+    "dshgo": {
+        "owner": "ccch1mneyyy",
+        "repo": "dsh-Go",
+        "name": "DSH Go",
+        "bundle_id": "io.github.ccch1mneyyy.dshgo",
+        "developer": "ccch1mneyyy",
+        "subtitle": "DeepSeek Harness · 本机 Agent · 远程控制（iPhone / iPad）",
+        "description": (
+            "把 DeepSeek Harness / Claude Code / Codex 等 Agent 装进口袋的客户端，支持 iPhone 与 iPad（iOS 15.0+）。\n\n"
+            "可在本机运行 Agent，也可以远程控制电脑上的会话；内置终端、技能、浏览器、Siri 快捷指令与手机操控等能力。\n\n"
+            "**注意**：上游只提供未签名 IPA（约 160–170 MB），需自行重签；包体较大，安装前请留足空间。"
+        ),
+        "category": "developer",
+        "min_os": "15.0",
+        "tint": "#4D6BFE",
+        "icon": "https://raw.githubusercontent.com/ccch1mneyyy/dsh-Go/main/app/ios/Runner/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
+        "screenshots": [],
+    },
+    "orca": {
+        "owner": "Toemeler",
+        "repo": "Orca-iOS-ipa",
+        "name": "Orca iOS",
+        "bundle_id": "org.orca-ios.orcaslicer",
+        "developer": "Toemeler",
+        "subtitle": "OrcaSlicer iPad 移植 · 3D 打印切片（仅 iPad）",
+        "description": (
+            "OrcaSlicer 的原生 iPad 移植版，用于在 iPad 上完成 3D 打印切片与局域网发送任务。\n\n"
+            "上游 CI 持续产出未签名安装包（约 140 MB），本源直接转发官方 Releases 产物，"
+            "安装时由 SideStore / AltStore / LiveContainer 重新签名。\n\n"
+            "**注意**：仅支持 iPad（iPadOS 17.0+），不支持 iPhone。"
+        ),
+        "category": "utilities",
+        "min_os": "17.0",
+        "tint": "#0A84FF",
+        "icon": "https://raw.githubusercontent.com/SoftFever/OrcaSlicer/main/resources/images/OrcaSlicer_192px.png",
+        "screenshots": [],
+        # 资产优先级：取标准 iPad 包，避免选到体积略大的 -both 变体
+        "prefer_asset": "OrcaSlicer-iPad.ipa",
+        # 上游 tag 形如 orcaslicer-ipa-run206，真实版本号在 release 的 latest.json 里
+        "meta_asset": "latest.json",
+    },
 }
 
 
@@ -253,26 +360,57 @@ def upstream_notes(conf: dict) -> dict[str, tuple[str, str]]:
     return result
 
 
-def build_app(conf: dict, base_url: str, limit: int) -> tuple[dict, list[dict]]:
+def icon_url(base_url: str, icon: str) -> str:
+    """图标既可以是仓库内静态资源（相对路径），也可以直接引用上游 raw 绝对地址。"""
+    return icon if icon.startswith(("http://", "https://")) else base_url + icon
+
+
+def build_app(conf: dict, base_url: str, limit: int) -> tuple[dict, list[dict], str]:
     releases = http_get_json(
         f"https://api.github.com/repos/{conf['owner']}/{conf['repo']}/releases?per_page=100"
     )
     notes = upstream_notes(conf)
 
     versions: list[dict] = []
+    release_urls: dict[str, str] = {}
     seen: set[str] = set()
     for rel in releases:
         if rel.get("draft") or rel.get("prerelease"):
             continue
-        ver = semver_from_tag(rel.get("tag_name", ""))
-        if not ver or ver in seen:
-            continue
         ipa = pick_ipa(rel.get("assets", []), conf.get("prefer_asset", ""))
         if not ipa:
             continue
+
+        ver = semver_from_tag(rel.get("tag_name", ""))
+        meta: dict = {}
+        meta_name = conf.get("meta_asset")
+        if meta_name:
+            # 上游 tag 不含语义化版本号时（如 Orca 的 orcaslicer-ipa-run206），
+            # 从 release 附带的元数据资产（latest.json）读取真实版本号与 build。
+            meta_asset = next((a for a in rel.get("assets", []) if a["name"] == meta_name), None)
+            if meta_asset:
+                try:
+                    meta = json.loads(http_get(meta_asset["browser_download_url"]).decode("utf-8"))
+                except Exception:
+                    meta = {}
+            if meta.get("version"):
+                ver = semver_from_tag(str(meta["version"]))
+
+        if not ver or ver in seen:
+            continue
+        if conf.get("skip_asset_version_mismatch"):
+            m = re.search(r"\d+(?:\.\d+)+", ipa["name"])
+            if m and semver_from_tag(m.group(0)) != ver:
+                print(f"[warn] {conf['name']} {ver} 资产文件名版本不一致，跳过: {ipa['name']}")
+                continue
         seen.add(ver)
+        release_urls[ver] = rel.get("html_url") or (
+            f"https://github.com/{conf['owner']}/{conf['repo']}/releases/tag/v{ver}"
+        )
 
         body, build = notes.get(ver, ("", ""))
+        if meta.get("build"):
+            build = str(meta["build"])
         if not body:
             body = clean_markdown(rel.get("body", ""))
         if not build:
@@ -302,7 +440,7 @@ def build_app(conf: dict, base_url: str, limit: int) -> tuple[dict, list[dict]]:
         "developerName": conf["developer"],
         "subtitle": conf["subtitle"],
         "localizedDescription": conf["description"],
-        "iconURL": base_url + conf["icon"],
+        "iconURL": icon_url(base_url, conf["icon"]),
         "tintColor": conf["tint"],
         "category": conf["category"],
         # 兼容旧客户端（versions 为空时才用得上）
@@ -315,7 +453,7 @@ def build_app(conf: dict, base_url: str, limit: int) -> tuple[dict, list[dict]]:
     }
     if conf["screenshots"]:
         app["screenshotURLs"] = [base_url + s for s in conf["screenshots"]]
-    return app, versions
+    return app, versions, release_urls.get(latest["version"], "")
 
 
 def build(base_url: str, out_path: str, limit: int, app_keys: list[str]) -> dict:
@@ -326,7 +464,7 @@ def build(base_url: str, out_path: str, limit: int, app_keys: list[str]) -> dict
     apps, news = [], []
     for key in app_keys:
         conf = APPS[key]
-        app, versions = build_app(conf, base_url, limit)
+        app, versions, latest_url = build_app(conf, base_url, limit)
         apps.append(app)
         latest = versions[0]
         print(f"[ok] {app['name']}: {len(versions)} 个版本，最新 {latest['version']} ({latest['date']})")
@@ -337,18 +475,21 @@ def build(base_url: str, out_path: str, limit: int, app_keys: list[str]) -> dict
             "date": latest["date"],
             "tintColor": conf["tint"],
             "notify": True,
-            "url": f"https://github.com/{conf['owner']}/{conf['repo']}/releases/tag/v{latest['version']}",
+            "url": latest_url,
         })
 
     source = {
         "name": SOURCE_NAME,
         "identifier": IDENTIFIER,
-        "subtitle": "Facet · WQ Files — 非官方侧载源",
+        "subtitle": "iPhone / iPad 非官方侧载源 · 7 款工具",
         "description": (
-            "Facet 与 WQ Files 的非官方侧载源，直接转发各自 GitHub Releases 官方产物，"
-            "不做二次打包、不改二进制。\n\n"
-            "两个工具都依赖沙盒逃逸（hotd0g / worse_query）读写系统与其它 App 的数据，"
-            "属于高风险操作：请先用备用机验证，操作前备份，卸载前务必在应用内还原所有修改。"
+            "面向 iPhone 与 iPad 的非官方侧载源，聚合 Facet、GestaltX、WCLab、RedGlass、"
+            "DSH Go、Orca iOS（OrcaSlicer iPad 版）与 WQ Files。\n"
+            "所有 IPA 直接转发各自 GitHub Releases 的官方产物，不做二次打包、不改二进制。\n\n"
+            "其中多数工具依赖沙盒逃逸（hotd0g / worse_query）读写系统与其它 App 的数据，"
+            "属于高风险操作：请先用备用机验证，操作前备份，卸载前务必在应用内还原所有修改。\n"
+            "iPad 设备与 iPhone 使用同一个源地址：GestaltX、Facet、WQ Files、DSH Go 原生支持 iPad，"
+            "Orca iOS 仅支持 iPad；WCLab 与 RedGlass 仅声明支持 iPhone（iPad 上以兼容模式运行，未验证）。"
         ),
         "iconURL": base_url + "assets/icon-1024.png",
         "headerURL": base_url + "assets/header.png",

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>侧载源 · Facet &amp; WQ Files</title>
+<title>iOS 源 · iPhone / iPad 侧载源</title>
 <style>
   :root {
     --bg: #f5f6fa;
@@ -17,6 +17,7 @@
     --warn-line: #f0b45a;
     --warn-fg: #7a4a00;
     --ok: #1e9e6a;
+    --chip: rgba(128, 140, 170, .12);
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -29,6 +30,7 @@
       --warn-line: #8a6420;
       --warn-fg: #ffd08a;
       --ok: #4bd39a;
+      --chip: rgba(255, 255, 255, .08);
     }
   }
   * { box-sizing: border-box; }
@@ -68,7 +70,7 @@
   }
   code.url {
     display: block; word-break: break-all; font-size: 13px;
-    background: rgba(128, 140, 170, .12); padding: 10px 12px;
+    background: var(--chip); padding: 10px 12px;
     border-radius: 9px; margin: 12px 0 0;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   }
@@ -85,6 +87,10 @@
   th, td { text-align: left; padding: 9px 4px; border-bottom: 1px solid var(--line); vertical-align: top; }
   th { color: var(--muted); font-weight: 600; width: 34%; }
   tr:last-child th, tr:last-child td { border-bottom: 0; }
+  .apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .app { background: var(--chip); border-radius: 12px; padding: 10px 12px; font-size: 13px; line-height: 1.45; }
+  .app b { display: block; font-size: 14px; }
+  .app span { color: var(--muted); }
   .dot { color: var(--ok); font-weight: 700; }
   footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 28px; }
   @media (max-width: 420px) {
@@ -98,10 +104,10 @@
 <div class="wrap">
 
   <header>
-    <img src="assets/icon-1024.png" alt="Facet 图标">
+    <img src="assets/icon-1024.png" alt="iOS 源图标">
     <div>
-      <h1>Facet &amp; WQ Files</h1>
-      <p class="sub">iOS 15.0–27.3 · 适用于 LiveContainer / SideStore / AltStore</p>
+      <h1>iOS 源</h1>
+      <p class="sub">iPhone / iPad 通用 · 7 款工具 · 适用于 LiveContainer / SideStore / AltStore</p>
     </div>
   </header>
 
@@ -113,12 +119,52 @@
   </div>
 
   <div class="card">
+    <h2>源内 App（7 个）</h2>
+    <div class="apps">
+      <div class="app"><b>Facet</b><span>iPhone / iPad · 系统美化</span></div>
+      <div class="app"><b>GestaltX</b><span>iPhone / iPad · MobileGestalt</span></div>
+      <div class="app"><b>WCLab</b><span>iPhone · 微信实验室</span></div>
+      <div class="app"><b>RedGlass</b><span>iPhone · 小红书液态玻璃</span></div>
+      <div class="app"><b>DSH Go</b><span>iPhone / iPad · AI Agent</span></div>
+      <div class="app"><b>Orca iOS</b><span>仅 iPad · 3D 打印切片</span></div>
+      <div class="app"><b>WQ Files</b><span>iPhone / iPad · 文件管理</span></div>
+    </div>
+  </div>
+
+  <div class="card">
     <h2>手动添加</h2>
     <ol>
       <li>打开 LiveContainer，「设置 → 源」，点右上角 <strong>+</strong>。</li>
       <li>粘贴上面那条源地址，保存。</li>
-      <li>进入源页面，分别点 <strong>Facet</strong> 或 <strong>WQ Files</strong> 右侧的安装按钮，签名后即装进 LC。</li>
+      <li>进入源页面，点对应 App 右侧的安装按钮，签名后即装进 LC。</li>
     </ol>
+  </div>
+
+  <div class="card">
+    <h2>iPad 支持</h2>
+    <table>
+      <tr>
+        <th>源地址是否通用</th>
+        <td><strong>完全通用</strong>。iPad 上用 LiveContainer / SideStore / AltStore 添加<strong>同一个源地址</strong>即可，无需单独配置。</td>
+      </tr>
+      <tr>
+        <th>原生支持 iPad</th>
+        <td><strong>GestaltX</strong>、<strong>Facet</strong>、<strong>WQ Files</strong>、<strong>DSH Go</strong>（<code>TARGETED_DEVICE_FAMILY = 1,2</code>）。</td>
+      </tr>
+      <tr>
+        <th>仅 iPad</th>
+        <td><strong>Orca iOS</strong>（OrcaSlicer 原生 iPad 移植，iPadOS 17.0+，iPhone 装不上）。</td>
+      </tr>
+      <tr>
+        <th>仅 iPhone</th>
+        <td><strong>WCLab</strong>、<strong>RedGlass</strong>。iPad 上可能以兼容模式运行，功能未验证；RedGlass 上游明确仅支持直板 iPhone。</td>
+      </tr>
+      <tr>
+        <th>iPad 签名要点</th>
+        <td>GestaltX 需保留主应用与分享扩展共同的 App Group；LiveContainer 内使用时保留一个额外的非活动空 App Group。
+            DSH Go 带分享扩展 / 小组件，重签时不要只签主应用。</td>
+      </tr>
+    </table>
   </div>
 
   <div class="card">
@@ -127,19 +173,25 @@
       <tr>
         <th>签名 Bundle ID</th>
         <td>在 LiveContainer 里点对应 App → 右上角修改 → 选<strong>「使用证书的 Bundle ID」</strong>。<br>
-            Facet 为 <code>com.huami.facet</code>，WQ Files 为 <code>cz.kolbi.wqfiles</code>；
+            <code>com.huami.facet</code> · <code>com.huami.gestultx</code> · <code>com.huami.wclab</code> ·
+            <code>dev.redglass.switch</code> · <code>io.github.ccch1mneyyy.dshgo</code> ·
+            <code>org.orca-ios.orcaslicer</code> · <code>cz.kolbi.wqfiles</code>；<br>
             证书为通配符时保持原值即可。</td>
       </tr>
       <tr>
         <th>iCloud 同步</th>
-        <td>iOS 27 上 hotd0g 需要 iCloud 云盘做载体：<br>
+        <td>iOS / iPadOS 27 上 hotd0g 需要 iCloud 云盘做载体：<br>
             开启「设置 → Apple 账户 → iCloud → iCloud 云盘」，<br>
             再进「文件」App 的 iCloud 云盘里随便新建一个文件夹或文件。</td>
       </tr>
       <tr>
         <th>巨魔能否直接装</th>
-        <td>不建议。TrollStore 签名缺 Siri 相关权限，实测会报<strong>「未连接 / 拿不到访问权限」</strong>。
+        <td>不建议（WCLab 的 <code>.tipa</code> 除外）。TrollStore 签名缺 Siri 相关权限，实测会报<strong>「未连接 / 拿不到访问权限」</strong>。
             用 SideStore / AltStore / LiveContainer 签名。</td>
+      </tr>
+      <tr>
+        <th>未签名包</th>
+        <td>DSH Go、Orca iOS、RedGlass 上游只发布未签名 IPA，由侧载客户端重签后安装；包体较大（DSH Go 约 160–170 MB，Orca iOS 约 140 MB）。</td>
       </tr>
     </table>
   </div>
@@ -147,17 +199,17 @@
   <div class="card">
     <h2>风险提示</h2>
     <div class="warn">
-      <strong>这是改系统文件的工具，不是普通 App。</strong>
-      Facet 与 WQ Files 都依托沙盒逃逸（hotd0g / worse_query）直接读写系统目录与其它 App 的数据容器，
-      存在 SpringBoard 崩溃、卡恢复模式、数据丢失的实测风险。建议备用机先试，动手前做好备份，
-      系统别急着升级（漏洞随时可能被修）。
+      <strong>这些是改系统或其它 App 数据的工具，不是普通 App。</strong>
+      Facet、GestaltX、WCLab、RedGlass、WQ Files 都依托沙盒逃逸（hotd0g / worse_query）读写系统目录或其它 App 的数据容器，
+      存在 SpringBoard 崩溃、卡恢复模式、白苹果、数据丢失的实测风险。建议备用机先试，动手前做好备份，
+      卸载前先在应用内还原所有修改；系统别急着升级（漏洞随时可能被修）。
     </div>
   </div>
 
   <footer>
-    <p>本页为社区维护的非官方源，IPA 直接转发自
-      <a href="https://github.com/huami1314/Facet" style="color:inherit">huami1314/Facet</a> 的 GitHub Releases。<br>
-      版权归原作者，遵循 GPL-3.0。</p>
+    <p>本页为社区维护的非官方源，IPA 直接转发自各上游项目的 GitHub Releases
+      （Facet、GestaltX、WCLab、RedGlass、DSH Go、Orca iOS、WQ Files）。<br>
+      版权归原作者，遵循 GPL-3.0 等各自许可证。</p>
   </footer>
 </div>
 

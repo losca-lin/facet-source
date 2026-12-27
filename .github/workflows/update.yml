@@ -1,8 +1,8 @@
-name: Update Facet Source
+name: Update iOS Source
 
 on:
   schedule:
-    # 每小时拉一次上游 release。两位作者发版都很密（Facet 一天十几个版本）
+    # 每小时拉一次上游 release。多个上游作者发版都很密（Facet / WCLab / DSH Go / GestaltX）
     - cron: "17 * * * *"
   workflow_dispatch:
   push:
