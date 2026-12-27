@@ -320,6 +320,30 @@ APPS: dict[str, dict] = {
         # 上游 tag 形如 orcaslicer-ipa-run206，真实版本号在 release 的 latest.json 里
         "meta_asset": "latest.json",
     },
+    "ipadn": {
+        "owner": "mengangs",
+        "repo": "ipadn",
+        "name": "iPadn",
+        "bundle_id": "app.local.iPadn",
+        "developer": "mengangs",
+        "subtitle": "App Store IPA 下载器 · 历史版本 · 原生安装（iPhone / iPad）",
+        "description": (
+            "在 iPhone 与 iPad 上搜索、下载、安装你拥有的 App（iOS / iPadOS 16+），"
+            "支持历史版本、已下架应用、多地区比价与可选的 TestFlight 下载。\n\n"
+            "需要登录自己的 Apple ID 与双重验证；标准版含实时活动与小组件扩展（需 2 个 App ID），"
+            "精简版去扩展（只需 1 个 App ID，功能一致）。\n\n"
+            "**注意**：公开仓库已归档在 v2.3.5，v2.3.6+ 仅通过作者爱发电 / Telegram 分发；"
+            "作者声明没有独立官网，ipadn.cn 为仿冒站点，切勿在非官方渠道输入 Apple 账号密码或验证码。"
+            "使用本工具存在 Apple 账号风控风险，建议先用备用账号。"
+        ),
+        "category": "utilities",
+        "min_os": "16.0",
+        "tint": "#3A6EA5",
+        "icon": "https://raw.githubusercontent.com/mengangs/ipadn/main/docs/images/icon.png",
+        "screenshots": [],
+        # 更新说明来源：作者在仓库 altstore-source.json 里手写的版本说明
+        "notes": {"type": "upstream_source", "path": "altstore-source.json"},
+    },
 }
 
 
@@ -486,14 +510,14 @@ def build(base_url: str, out_path: str, limit: int, app_keys: list[str]) -> dict
     source = {
         "name": SOURCE_NAME,
         "identifier": IDENTIFIER,
-        "subtitle": "iPhone / iPad 非官方侧载源 · 7 款工具",
+        "subtitle": "iPhone / iPad 非官方侧载源 · 8 款工具",
         "description": (
             "面向 iPhone 与 iPad 的非官方侧载源，聚合 Facet、GestaltX、WCLab、RedGlass、"
-            "DSH Go、Orca iOS（OrcaSlicer iPad 版）与 WQ Files。\n"
+            "DSH Go、Orca iOS（OrcaSlicer iPad 版）、iPadn 与 WQ Files。\n"
             "所有 IPA 直接转发各自 GitHub Releases 的官方产物，不做二次打包、不改二进制。\n\n"
             "其中多数工具依赖沙盒逃逸（hotd0g / worse_query）读写系统与其它 App 的数据，"
             "属于高风险操作：请先用备用机验证，操作前备份，卸载前务必在应用内还原所有修改。\n"
-            "iPad 设备与 iPhone 使用同一个源地址：GestaltX、Facet、WQ Files、DSH Go 原生支持 iPad，"
+            "iPad 设备与 iPhone 使用同一个源地址：GestaltX、Facet、WQ Files、DSH Go、iPadn 原生支持 iPad，"
             "Orca iOS 仅支持 iPad；WCLab 与 RedGlass 仅声明支持 iPhone（iPad 上以兼容模式运行，未验证）。"
         ),
         "iconURL": base_url + "assets/icon-1024.png",

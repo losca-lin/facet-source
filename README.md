@@ -1,6 +1,6 @@
 # iOS 源 · 多工具侧载源
 
-面向 **iPhone 与 iPad** 的非官方 AltStore / SideStore / LiveContainer 源，聚合常用侧载工具，
+面向 **iPhone 与 iPad** 的非官方 AltStore / SideStore / LiveContainer 源，聚合 8 款常用侧载工具，
 直接转发上游 GitHub Releases 的官方 IPA，**不做二次打包、不改二进制**。
 
 | App | Bundle ID | 支持设备 | 系统要求 | 上游 |
@@ -11,10 +11,12 @@
 | **RedGlass** | `dev.redglass.switch` | iPhone（iPad 兼容模式） | iOS 26.0+ | [anothermio-pixel/RedGlassSwitch-build-116](https://github.com/anothermio-pixel/RedGlassSwitch-build-116) |
 | **DSH Go** | `io.github.ccch1mneyyy.dshgo` | iPhone / iPad | iOS 15.0+ | [ccch1mneyyy/dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) |
 | **Orca iOS** | `org.orca-ios.orcaslicer` | 仅 iPad | iPadOS 17.0+ | [Toemeler/Orca-iOS-ipa](https://github.com/Toemeler/Orca-iOS-ipa) |
+| **iPadn** | `app.local.iPadn` | iPhone / iPad | iOS / iPadOS 16.0+ | [mengangs/ipadn](https://github.com/mengangs/ipadn) |
 | **WQ Files** | `cz.kolbi.wqfiles` | iPhone / iPad | iOS 15.0–27 | [kolbicz/WQFiles](https://github.com/kolbicz/WQFiles) |
 
 > 版本号、下载地址与更新说明以自动生成的 `source.json` 为准。
-> 列表按 LiveContainer 截图里能找到的 7 款工具收录；闲鱼为 App Store 官方应用，没有可侧载的 IPA，未收录。
+> iPadn 公开仓库停留在 v2.3.5 归档，v2.3.6+ 仅通过作者爱发电 / Telegram 分发；作者声明没有独立官网，`ipadn.cn` 是仿冒站点。
+> 列表收录了截图里的 7 款工具（闲鱼为 App Store 官方应用，没有可侧载 IPA，未收录）以及 iPadn，共 8 款。
 > 本项目与各作者无关，仅做分发聚合。所有代码与 IPA 版权归原作者（GPL-3.0 等）。
 
 ---
@@ -49,6 +51,7 @@ https://losca-lin.github.io/facet-source/source.json
 | **Facet** | 原生支持 iPad（`TARGETED_DEVICE_FAMILY = 1,2`） |
 | **WQ Files** | 原生支持 iPad（`UIDeviceFamily = 1,2`） |
 | **DSH Go** | 原生支持 iPad（`TARGETED_DEVICE_FAMILY = 1,2`） |
+| **iPadn** | 原生支持 iPad（`TARGETED_DEVICE_FAMILY = 1,2`，应用本身就叫 iPadn，支持搜索/下载/安装 iPhone 与 iPad 应用） |
 | **WCLab** | 仅声明 iPhone；在 iPad 上以兼容模式运行，未验证 |
 | **RedGlass** | 仅声明 iPhone；上游 README 明确「仅直板 iPhone」，iPad 上不受支持 |
 
@@ -90,6 +93,7 @@ iPad 上同样要注意：
 - **GestaltX** 直接写 MobileGestalt 缓存，错误字段可能导致白苹果，务必先备份；
 - **RedGlass / WCLab** 会改写小红书 / 微信的本地配置，配置写入成功不代表界面或功能已正确适配；
 - **Orca iOS / DSH Go** 本身不做系统修改，但体积大、未签名，需自行承担重签风险；
+- **iPadn** 需要登录自己的 Apple ID（含双重验证），存在账号风控风险，建议先用备用账号；只从 GitHub 官方仓库 / 作者爱发电 / Telegram 获取安装包，切勿在 `ipadn.cn` 等仿冒站点输入账号密码或验证码；
 - hotd0g 是 2026-12-11 才公开的 0day，Apple 修复后工具即失效，iOS 27.3 正式版可能已修；
 - 建议先用备用机验证，操作前备份，**卸载前务必先在应用内还原所有修改**。
 
@@ -108,7 +112,7 @@ facet-source/
 │   ├── header.png             # 源页面头图
 │   ├── wqfiles-1024.png       # WQ Files 图标
 │   └── shot-*.png             # Facet 截图
-│   （GestaltX / WCLab / RedGlass / DSH Go / Orca iOS 图标直接引用上游 raw 地址）
+│   （GestaltX / WCLab / RedGlass / DSH Go / Orca iOS / iPadn 图标直接引用上游 raw 地址）
 ├── scripts/
 │   ├── gen_source.py          # 从 GitHub Releases 生成 source.json（APPS 配置驱动）
 │   ├── validate_source.py     # 按 AltStore schema + LC 解析规则自检
