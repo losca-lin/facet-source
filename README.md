@@ -37,6 +37,10 @@ https://losca-lin.github.io/facet-source/source.json
 | **SideStore / AltStore** | Browse → Sources → `+` → 粘贴源地址 |
 | **直接装** | 从各自 Releases 页面下载 `.ipa`，用任意签名工具安装 |
 
+> **一键添加没反应？** `livecontainer://source?url=...` 只能由 Safari 唤起。在微信 / 应用内嵌浏览器里打开本页时自定义 scheme 会被拦截，
+> 请改用 Safari 打开引导页再点，或直接复制源地址，到 LiveContainer 底部「源」页右上角 `+` 手动粘贴添加（3.8.17+ 的源管理器在「源」标签页）。
+> 手动添加后，源分组默认是折叠的，点一下「iOS 源」标题即可展开 8 个 App。
+
 ---
 
 ## iPad 支持

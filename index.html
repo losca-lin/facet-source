@@ -64,10 +64,17 @@
     background: linear-gradient(135deg, var(--brand), var(--brand-2));
     box-shadow: 0 6px 18px rgba(91, 108, 255, .32);
   }
-  a.btn.secondary {
+  a.btn.secondary, button.btn {
     background: transparent; color: var(--fg);
     border: 1px solid var(--line); box-shadow: none; margin-top: 10px;
   }
+  button.btn {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; padding: 15px 20px; border-radius: 12px;
+    font-weight: 600; font-size: 16px; cursor: pointer;
+    font-family: inherit;
+  }
+  .hint { color: var(--muted); font-size: 12.5px; line-height: 1.55; margin: 10px 0 0; }
   code.url {
     display: block; word-break: break-all; font-size: 13px;
     background: var(--chip); padding: 10px 12px;
@@ -113,9 +120,11 @@
 
   <div class="card">
     <h2>添加到 LiveContainer</h2>
-    <a class="btn" id="add" href="#">一键添加到 LiveContainer</a>
+    <a class="btn" id="add" href="livecontainer://source?url=https%3A%2F%2Flosca-lin.github.io%2Ffacet-source%2Fsource.json">一键添加到 LiveContainer</a>
     <a class="btn secondary" href="source.json">查看源 JSON</a>
     <code class="url" id="urlText">source.json</code>
+    <button class="btn secondary" id="copy" type="button">复制源地址</button>
+    <p class="hint" id="addHint">点上面按钮没反应？如果你是在微信 / 应用内嵌浏览器里打开的，请改用 <strong>Safari</strong> 打开本页再点；或直接复制源地址，到 LiveContainer「源」右上角 <strong>+</strong> 手动添加。</p>
   </div>
 
   <div class="card">
@@ -135,7 +144,7 @@
   <div class="card">
     <h2>手动添加</h2>
     <ol>
-      <li>打开 LiveContainer，「设置 → 源」，点右上角 <strong>+</strong>。</li>
+      <li>打开 LiveContainer，切到「源」标签页，点右上角 <strong>+</strong>（3.8.17+ 的源管理器在底部「源」页）。</li>
       <li>粘贴上面那条源地址，保存。</li>
       <li>进入源页面，点对应 App 右侧的安装按钮，签名后即装进 LC。</li>
     </ol>
@@ -219,9 +228,34 @@
   // 用当前页面地址推导源 JSON 的绝对路径，部署到任意域名/子路径都能用
   const srcUrl = new URL("source.json", location.href).href;
   document.getElementById("urlText").textContent = srcUrl;
-  // LiveContainer 的 scheme 为 livecontainer（见 LiveContainer/Info.plist）
+  // LiveContainer 3.8.17+ 的源管理器注册的 scheme/host 为 livecontainer://source
   document.getElementById("add").href =
     "livecontainer://source?url=" + encodeURIComponent(srcUrl);
+
+  // 复制源地址，方便在「源」页右上角 + 里手动粘贴
+  const copyBtn = document.getElementById("copy");
+  copyBtn.addEventListener("click", async () => {
+    let ok = false;
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(srcUrl);
+        ok = true;
+      }
+    } catch (e) {}
+    if (!ok) {
+      const ta = document.createElement("textarea");
+      ta.value = srcUrl;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try { ok = document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+    copyBtn.textContent = ok ? "已复制 ✓" : "复制失败，请长按上方地址手动复制";
+    setTimeout(() => { copyBtn.textContent = "复制源地址"; }, 2200);
+  });
 </script>
 </body>
 </html>
