@@ -1,8 +1,8 @@
 {
-  "name": "iOS 侧载源 · Facet & WQ Files",
+  "name": "iOS 源",
   "identifier": "com.losca.sideload.source",
-  "subtitle": "Facet · WQ Files — 非官方侧载源",
-  "description": "Facet 与 WQ Files 的非官方侧载源，直接转发各自 GitHub Releases 官方产物，不做二次打包、不改二进制。\n\n两个工具都依赖沙盒逃逸（hotd0g / worse_query）读写系统与其它 App 的数据，属于高风险操作：请先用备用机验证，操作前备份，卸载前务必在应用内还原所有修改。",
+  "subtitle": "iPhone / iPad 非官方侧载源 · 7 款工具",
+  "description": "面向 iPhone 与 iPad 的非官方侧载源，聚合 Facet、GestaltX、WCLab、RedGlass、DSH Go、Orca iOS（OrcaSlicer iPad 版）与 WQ Files。\n所有 IPA 直接转发各自 GitHub Releases 的官方产物，不做二次打包、不改二进制。\n\n其中多数工具依赖沙盒逃逸（hotd0g / worse_query）读写系统与其它 App 的数据，属于高风险操作：请先用备用机验证，操作前备份，卸载前务必在应用内还原所有修改。\niPad 设备与 iPhone 使用同一个源地址：GestaltX、Facet、WQ Files、DSH Go 原生支持 iPad，Orca iOS 仅支持 iPad；WCLab 与 RedGlass 仅声明支持 iPhone（iPad 上以兼容模式运行，未验证）。",
   "iconURL": "https://losca-lin.github.io/facet-source/assets/icon-1024.png",
   "headerURL": "https://losca-lin.github.io/facet-source/assets/header.png",
   "tintColor": "#5B6CFF",
@@ -651,6 +651,654 @@
           "minOSVersion": "15.0"
         }
       ]
+    },
+    {
+      "beta": false,
+      "name": "GestaltX",
+      "bundleIdentifier": "com.huami.gestultx",
+      "developerName": "huamidev (huami1314)",
+      "subtitle": "MobileGestalt 编辑 · 地区代码 · 设备预设 · 备份（iPhone / iPad）",
+      "localizedDescription": "适用于 iPhone 与 iPad 的 MobileGestalt 编辑器（iOS / iPadOS 26.0 – 27.4 Beta）。\n\n可修改地区代码、灵动岛、全天候显示、Apple 智能、Apple Pencil、台前调度等系统功能标记，支持 CacheExtra 字段编辑、本机备份与逐项还原；iPad 上额外提供 Apple Pencil 与台前调度相关选项。\n\n**注意**：依赖 worse_query / hotd0g 沙盒逃逸读写系统缓存，修改前请先备份；重签时需保留主应用与分享扩展共同的 App Group。",
+      "iconURL": "https://raw.githubusercontent.com/huami1314/GestaltX/main/GestaltX/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+      "tintColor": "#FF9F0A",
+      "category": "utilities",
+      "version": "1.2.4",
+      "versionDate": "2026-12-22T17:32:00Z",
+      "versionDescription": "构建号 `12230121`。\n\n**修复**\n\n- 修复 iOS 27.3.1 上 App Group 容器路径切换到其他 UUID 后 MobileGestalt token 获取失败的问题。\n- 改进 LiveContainer 处理：iOS 27.3+ 可安全使用额外的空 App Group，活动容器和受保护容器仍会被拦截。\n- 移除 iOS 27.3+ 竞态失败后无效的 legacy 兜底流程。",
+      "downloadURL": "https://github.com/huami1314/GestaltX/releases/download/v1.2.4/GestaltX_1.2.4.ipa",
+      "size": 7142403,
+      "versions": [
+        {
+          "version": "1.2.4",
+          "buildNumber": "1",
+          "date": "2026-12-22T17:32:00Z",
+          "localizedDescription": "构建号 `12230121`。\n\n**修复**\n\n- 修复 iOS 27.3.1 上 App Group 容器路径切换到其他 UUID 后 MobileGestalt token 获取失败的问题。\n- 改进 LiveContainer 处理：iOS 27.3+ 可安全使用额外的空 App Group，活动容器和受保护容器仍会被拦截。\n- 移除 iOS 27.3+ 竞态失败后无效的 legacy 兜底流程。",
+          "downloadURL": "https://github.com/huami1314/GestaltX/releases/download/v1.2.4/GestaltX_1.2.4.ipa",
+          "size": 7142403,
+          "minOSVersion": "26.0"
+        },
+        {
+          "version": "1.2.3",
+          "buildNumber": "1",
+          "date": "2026-12-22T16:22:43Z",
+          "localizedDescription": "构建号 `12230022`。\n\n**修复**\n\n- 修复 LiveContainer 上的一些问题。",
+          "downloadURL": "https://github.com/huami1314/GestaltX/releases/download/v1.2.3/GestaltX_1.2.3.ipa",
+          "size": 7141221,
+          "minOSVersion": "26.0"
+        },
+        {
+          "version": "1.1.1",
+          "buildNumber": "1",
+          "date": "2026-11-13T16:46:05Z",
+          "localizedDescription": "构建号 `11140102`。\n\n**新增**\n\n- 应用音频库：支持替换通知铃声为自定义音频，在列表内未显示的应用需根据指引采集通知铃声路径。\n- 配对与设备连接：用于获取一些必要的路径。\n\n**调整**\n\n- 缓存 UUID 大小写比较（#131）\n- 日期字段尾部文本校验（#132）\n- 分享收件箱回退（#133）\n- 备份元数据文件名校验（#134）\n- 缓存描述符字符串扫描优化（#135）\n- 字段搜索复用预览快照（#136）\n- 字段编辑优先于布局预设（#137）\n- 编辑字段时保留已有键（#138）\n- plist 精确比较减少分配（#139）\n- 单次文档差异遍历（#140）\n- 修复开启 Apple Intelligence 后 Face ID 失效的问题（#128）\n- 补齐 #128 缺失的本地化字符串（#146）\n- 重装导致数据容器变化时，自动迁移配对文件路径。\n\n**修复**\n\n- 修复侧载发布包无法配对的问题。\n- 补齐 Face ID 恢复功能缺失的本地化字符串。\n- 修复侧载版本无法选择音频文件的问题。\n- 捕获后立即刷新采集结果，并缓存 App 音频列表。\n- 采集连接中显示 LocalDevVPN 指引，隧道连不上时自动停止。",
+          "downloadURL": "https://github.com/huami1314/GestaltX/releases/download/v1.1.1/GestaltX_1.1.1.ipa",
+          "size": 6774794,
+          "minOSVersion": "26.0"
+        },
+        {
+          "version": "1.0.7",
+          "buildNumber": "1",
+          "date": "2026-11-12T17:14:29Z",
+          "localizedDescription": "构建号 `11130112`。\n\n**修复**\n\n- 修复 iOS 27.3 无法定位设备容器的问题，壁纸与「App 启动图」恢复可用。",
+          "downloadURL": "https://github.com/huami1314/GestaltX/releases/download/v1.0.7/GestaltX_1.0.7.ipa",
+          "size": 3563948,
+          "minOSVersion": "26.0"
+        },
+        {
+          "version": "1.0.5",
+          "buildNumber": "1",
+          "date": "2026-11-11T03:45:16Z",
+          "localizedDescription": "构建号 `11111140`。\n\n**新增**\n\n- 新增西班牙语，应用现支持 9 种语言与地区设置（[#97](https://github.com/huamidev/GestaltX/pull/97)）。\n- 新增 iPhone Air 机型预设（[#92](https://github.com/huamidev/GestaltX/pull/92)）和日文 README（[#83](https://github.com/huamidev/GestaltX/pull/83)）。\n\n**调整**\n\n- 关于页面的支持系统改为 iOS / iPadOS 27.x。仍可在 26.x 上安装，\n  但会提示不支持本机 MobileGestalt 访问。\n- 更新韩语翻译（[#84](https://github.com/huamidev/GestaltX/pull/84)），修复繁体中文等语言中混入其他语言的问题（[#61](https://github.com/huamidev/GestaltX/pull/61)）。\n- 中文的 Photos Clean Up 预设统一改为“照片消除”。\n- 修正 Internal Build 名称，开启该系统全局标记前增加确认（[#60](https://github.com/huamidev/GestaltX/pull/60)）。\n\n**修复**\n\n- 访问设备时保留 App Group 原有缓存，避免影响共享同一组的其他应用（[#55](https://github.com/huamidev/GestaltX/pull/55)）。\n- 还原灵动岛时同时恢复布局和功能标记，并保留其他已暂存的外观修改（[#58](https://github.com/huamidev/GestaltX/pull/58)）。\n- 恢复原值时校验系统缓存代次和布局，区分无法取得的原值与原本不存在的字段，\n  避免反复读取旧备份历史（[#65](https://github.com/huamidev/GestaltX/pull/65)、[#66](https://github.com/huamidev/GestaltX/pull/66)）。\n- 恢复未发生变化的备份时不再重复写入设备（[#69](https://github.com/huamidev/GestaltX/pull/69)）；备份删除失败后可重试（[#70](https://github.com/huamidev/GestaltX/pull/70)），\n  本地备份替换后清除继承的设备归属状态（[#64](https://github.com/huamidev/GestaltX/pull/64)）。\n- 已核验的设备备份在导出时携带本机校验凭证（[#59](https://github.com/huamidev/GestaltX/pull/59)）；\n  分享完成或取消后清理临时导出文件（[#62](https://github.com/huamidev/GestaltX/pull/62)）。\n- 直接打开的文件会先保存再等待导入确认（[#63](https://github.com/huamidev/GestaltX/pull/63)），文件协调读取移至后台（[#75](https://github.com/huamidev/GestaltX/pull/75)）。\n  临时访问失败（[#74](https://github.com/huamidev/GestaltX/pull/74)）或单个 App Group 无法访问（[#71](https://github.com/huamidev/GestaltX/pull/71)）时，不再阻塞其他排队文件。\n- 加强共享导入的容器边界和符号链接检查，限制文件名元数据大小，\n  清理遗留文件时避开正在写入的内容（[#72](https://github.com/huamidev/GestaltX/pull/72)、[#73](https://github.com/huamidev/GestaltX/pull/73)、[#76](https://github.com/huamidev/GestaltX/pull/76)）。\n- 写入系统前拒绝设备身份字段变更（[#67](https://github.com/huamidev/GestaltX/pull/67)），校验重复的缓存描述项（[#56](https://github.com/huamidev/GestaltX/pull/56)），\n  修复未修改的 NaN 值被误判为发生变化的问题（[#68](https://github.com/huamidev/GestaltX/pull/68)）。\n\n**下载与签名**\n\n- 部分用户反馈，iOS 27 上使用 Safari 下载的文件可能不完整。\n  如果提示 IPA 损坏或无法解压，可重新下载几次；仍有问题时换用其他浏览器。\n  目前尚未确认是否由 Safari 或 iOS 本身导致。\n- 重签所用证书与描述文件须包含至少一个可用 App Group。\n  请保留分享扩展，并为主应用和扩展配置同一个 App Group。\n\n**完整变更**：[v1.0.4...v1.0.5](https://github.com/huamidev/GestaltX/compare/v1.0.4...v1.0.5)",
+          "downloadURL": "https://github.com/huami1314/GestaltX/releases/download/v1.0.5/GestaltX_1.0.5.ipa",
+          "size": 2942882,
+          "minOSVersion": "26.0"
+        },
+        {
+          "version": "1.0.4",
+          "buildNumber": "1",
+          "date": "2026-11-10T07:27:47Z",
+          "localizedDescription": "构建号 `11101436`。\n\n**新增**\n\n- **设备 → 预设**新增 WAPI 预设：可关闭 WAPI 监管标志，或恢复已记录的原值。\n  缓存中的布尔值从设备自身的 MobileGestalt 镜像解析，而不是硬编码槽位（#30）。\n- 为 WAPI 标志记录每台设备的原值。该值在编辑、App 重启、日志迁移后仍然保留，\n  并与其他缓存选项一起恢复（#30）。\n- 新增显示预设：高亮度始终显示、AOD 翻页组件及其条目数量、HDR 照片显示、\n  壁纸视差控制，以及实验性的 PWM 和 DisplayPort 能力标记。\n- 新增设备预设：车祸检测 SOS、音频混音、FaceTime 空间音频。\n- 新增智能预设：端侧 Siri、音频智能、个人翻译、照片 Clean Up、手写合成、\n  常听 Hey Siri。这些仍然只是能力标记，实际是否运行仍取决于硬件和地区。\n- 新增韩语本地化，应用现支持 8 种语言（#24）。\n- CI 现在会自动构建 ad-hoc 签名 IPA 并上传为 artifact；\n  tag 和 Release 运行还会附加到对应 Release。\n\n**变更**\n\n- 附加选项和 WAPI 行现在直接显示在 **设备 → 预设** 中。\n  已移除 About 版本号上的 10 连点隐藏解锁。\n- 当前文档存在暂存修改时，打开和恢复操作会被禁用。请先保存或放弃修改，\n  避免静默丢失更改（#37）。\n- 版本号更新为 1.0.4（`CURRENT_PROJECT_VERSION` 11101436）。\n  README 版本徽章和构建日期已同步更新。\n- 所有新增的用户可见字符串均已本地化为 8 种语言\n  （英语、简体中文、繁体中文（台湾）、繁体中文（香港）、越南语、俄语、\n  波斯语、韩语）（#30、#38）。\n\n**修复**\n\n- 设备访问现在会在所有已签名的 App Group 之间回退，而不是只信任第一个。\n  修复了使用包含多个 App Group 的证书签名时出现的\n  `MobileGestalt access was denied` 错误（#47）。\n- 字段编辑会保留完整的 64 位整数，包括大于 `Int64.max` 的无符号值。\n  回读比较不再把 `UInt64.max` 与 `-1` 混为一谈（#31）。\n- 打开字段但不修改直接应用时，不再重新解析显示文本，从而保留亚毫秒级\n  `Date` 精度，以及数组和字典中的嵌套值（#34）。\n- 应用机型名称或灵动岛布局预设时，畸形的 `ArtworkTraits` 值不再被替换或丢失。\n  UI 会提示需要先在 MG Control 中修复该字段（#38）。\n- 设备备份恢复会在任何写入前拒绝不同的 `CacheUUID`、`CacheVersion` 或\n  `CacheData` 长度，不再恢复不兼容的缓存布局（#32）。\n- 保存的备份在复用前会校验记录的大小和 SHA-256 摘要。\n  没有摘要的旧备份仍然可以读取（#33）。\n- 共享 plist 导入会拒绝 FIFO、socket、目录和符号链接，不再阻塞在特殊文件上，\n  同时仍然接受普通文件（#35）。\n- File Provider 导入会协调读取，占位文件会被物化，并发修改不会破坏读取结果\n  （#39）。\n- 取消分享扩展时会恢复卡住的 provider continuation，并取消底层 `Progress`，\n  不再让扩展挂起（#36）。\n- 拒绝或确认一个共享 plist 后，后续排队导入不再等待下一次前台事件。\n  无效条目会被跳过，队列按顺序继续（#40）。\n- 备份恢复会在创建恢复备份或日志记录前校验保存的布局，\n  被拒绝的恢复不会产生副作用（#32）。\n\n**安全**\n\n- 备份完整性使用持久化的 SHA-256 摘要。同尺寸替换为另一个有效 plist 会被检测到\n  （#33）。\n- 收件箱扫描和导入使用 `O_NOFOLLOW` 打开文件，并要求是普通文件描述符，\n  防止命名管道和符号链接攻击（#35）。\n\n**完整变更**：[v1.0.3...v1.0.4](https://github.com/huamidev/GestaltX/compare/v1.0.3...v1.0.4)\n\n[1.0.6]: https://github.com/huamidev/GestaltX/releases/tag/v1.0.6\n[1.0.5]: https://github.com/huamidev/GestaltX/releases/tag/v1.0.5\n[1.0.4]: https://github.com/huamidev/GestaltX/releases/tag/v1.0.4",
+          "downloadURL": "https://github.com/huami1314/GestaltX/releases/download/v1.0.4/GestaltX_1.0.4.ipa",
+          "size": 2865180,
+          "minOSVersion": "26.0"
+        },
+        {
+          "version": "1.0.3",
+          "buildNumber": "1",
+          "date": "2026-11-09T16:23:40Z",
+          "localizedDescription": "GestaltX 1.0.3\n• 新增分享导入：在“文件”或其他 App 中分享 plist 到 GestaltX，核验后弹窗确认导入。\n• 加强设备归属校验，拒绝不匹配或无法核验的文件；本机导出的文件可携带设备校验凭证。\n• 优化 MG 控制，支持新增、修改、重命名和删除键值。\n• 支持恢复已核验的本机 plist，恢复前自动备份，完成后请重启设备。\n\n重签时请保留分享扩展，并为主应用和扩展配置同一个 App Group。\n\nGestaltX 1.0.3\n• Added share import: share a plist to GestaltX from Files or another app, then confirm the import after verification.\n• Strengthened device ownership checks. Mismatched or unverifiable files are rejected; exports can include a device-bound verification proof.\n• Improved MG Control with support for adding, editing, renaming, and deleting keys and values.\n• Added restoration of verified device plists, with an automatic backup before restoring. Restart your device afterward.\n\nWhen re-signing, keep the share extension and configure the same App Group for both the app and extension.",
+          "downloadURL": "https://github.com/huami1314/GestaltX/releases/download/v1.0.3/GestaltX_1.0.3.ipa",
+          "size": 2744822,
+          "minOSVersion": "26.0"
+        },
+        {
+          "version": "1.0.2",
+          "buildNumber": "1",
+          "date": "2026-11-09T10:06:31Z",
+          "localizedDescription": "GestaltX 1.0.2\n\n• 修复预设停用逻辑：原本不存在的字段会被删除，原本存在的字段恢复原值和类型，不再统一写入 0。\n• 首次没有备份时自动创建备份，并保留修改前的字段状态，重新打开 App 后仍可还原。\n• 每个预设新增“还原”按钮，支持单独还原该项，保留其他尚未应用的修改。\n• 新增“移除新增字段”，用于清理确认是后来添加的字段。\n• 调整 NeoSpring 的加载与触发时机，修正回到前台时提前关闭注销页面的问题。\n\nGestaltX 1.0.2\n\n• Fixed preset disabling: originally absent fields are removed; existing fields regain their original values and types instead of being set to 0.\n• Added automatic initial backups and persistent original-value records.\n• Added a Revert button to each preset, preserving unrelated pending changes.\n• Added Remove Added Fields for fields you know were added later.\n• Adjusted NeoSpring loading and startup timing, and fixed premature dismissal when returning to the app.\n\nSupports iOS / iPadOS 27.x. Signing requires at least one usable App Group.",
+          "downloadURL": "https://github.com/huami1314/GestaltX/releases/download/v1.0.2/GestaltX_1.0.2.ipa",
+          "size": 2489231,
+          "minOSVersion": "26.0"
+        },
+        {
+          "version": "1.0.1",
+          "buildNumber": "1",
+          "date": "2026-11-09T05:28:40Z",
+          "localizedDescription": "GestaltX 1.0.1\n\n• 新增独立的“地区代码”选项，支持美国、中国大陆、香港、台湾、日本和英国。\n• 单独修改地区代码时，保留原有销售地区后缀。\n• 修复地区代码与销售地区的组合设置，现在可以同时应用。\n• 通常只需修改地区代码即可尝试启用 AI，无需更改销售地区。\n\n* 之前修改过销售地区的用户，可以先恢复设备原本的销售地区。例如原本为国行 CH/A，可将销售地区选回“中国大陆”并应用，再按需修改地区代码。应用后请重启设备。\n\n支持 iOS / iPadOS 27.x；iOS / iPadOS 26.x 不支持本机 MobileGestalt 访问。AI 可用性及验机结果因设备与系统而异。\n\n———\n\nGestaltX 1.0.1\n\n• Added a separate Region Code option with presets for the United States, mainland China, Hong Kong, Taiwan, Japan and the United Kingdom.\n• Changing Region Code alone preserves the existing sales-region suffix.\n• Fixed combined settings: Region Code and Sales Region can now be applied together.\n• Usually, changing Region Code is enough to try enabling AI; changing Sales Region is unnecessary.\n\n* If you previously changed Sales Region, restore your device’s original sales region first. For example, if your device originally had the CH/A suffix, select China (Mainland) under Sales Region and apply it, then adjust Region Code as needed. Restart your device after applying changes.\n\nSupports iOS / iPadOS 27.x. On-device MobileGestalt access is unsupported on iOS / iPadOS 26.x. AI availability and verification results vary by device and OS.",
+          "downloadURL": "https://github.com/huami1314/GestaltX/releases/download/v1.0.1/GestaltX_1.0.1.ipa",
+          "size": 2459454,
+          "minOSVersion": "26.0"
+        }
+      ]
+    },
+    {
+      "beta": false,
+      "name": "WCLab",
+      "bundleIdentifier": "com.huami.wclab",
+      "developerName": "huamidev (huami1314)",
+      "subtitle": "微信实验室 · 灰度实验开关 · 备份还原（iPhone）",
+      "localizedDescription": "在 iPhone 上直接开关微信灰度实验（液态玻璃、首页搜索、双击未读、半屏相册等），不注入、不重签微信，也不需要越狱。\n\n支持远程实验清单、灰度配置导入、键值查看编辑、自动备份、热更新、多开与多账号；提供 hotd0g（默认）与 worse_query 两条逃逸通道。\n\n**注意**：写入前请彻底退出微信；依赖 iCloud 云盘与沙盒逃逸，操作前建议先备份。",
+      "iconURL": "https://raw.githubusercontent.com/huami1314/WCLab/main/Sources/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+      "tintColor": "#07C160",
+      "category": "utilities",
+      "version": "2.0.5",
+      "versionDate": "2026-12-16T08:43:18Z",
+      "versionDescription": "- 修复：显式声明非空 `UILaunchScreen` 与 `UIApplicationSceneManifest`，防止部分签名工具重签后偶发全面屏上下黑边问题",
+      "downloadURL": "https://github.com/huami1314/WCLab/releases/download/v2.0.5/WCLab_2.0.5.ipa",
+      "size": 1152643,
+      "versions": [
+        {
+          "version": "2.0.5",
+          "buildNumber": "1",
+          "date": "2026-12-16T08:43:18Z",
+          "localizedDescription": "- 修复：显式声明非空 `UILaunchScreen` 与 `UIApplicationSceneManifest`，防止部分签名工具重签后偶发全面屏上下黑边问题",
+          "downloadURL": "https://github.com/huami1314/WCLab/releases/download/v2.0.5/WCLab_2.0.5.ipa",
+          "size": 1152643,
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "2.0.4",
+          "buildNumber": "1",
+          "date": "2026-12-16T08:33:55Z",
+          "localizedDescription": "- 新增：关于 → 沙盒里支持粘贴外部沙盒 Token（兼容 Facet / blobswap 激活助手），导入后自动持久化并在启动时生效，任意 Bundle ID 侧载均可直接读写微信容器\n- 新增：内置实验特性表更新（通话中进资料页、多人视频水平分屏、来电悬浮卡长昵称换行、收藏多选发送 / 实况图、备注页语音输入等）",
+          "downloadURL": "https://github.com/huami1314/WCLab/releases/download/v2.0.4/WCLab_2.0.4.ipa",
+          "size": 1152477,
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "2.0.3",
+          "buildNumber": "1",
+          "date": "2026-12-12T08:55:43Z",
+          "localizedDescription": "- 修复：微信容器检测顺序回到 2.0——先 LaunchServices / SpringBoardServices / LS 数据库，三条都找不到才去申请容器树逃逸兜底；27.0.1 上 0.23 秒完成，不再卡「检测中」\n- 修复：逃逸探测加了硬预算（2.5 秒）与失败后退避，任何情况下都不会把环境检测挂住",
+          "downloadURL": "https://github.com/huami1314/WCLab/releases/download/v2.0.3/WCLab_2.0.3.ipa",
+          "size": 1138249,
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "2.0.2",
+          "buildNumber": "1",
+          "date": "2026-12-12T08:43:15Z",
+          "localizedDescription": "- 修复：巨魔版（iOS 17）装好后界面点不动——检测环境时不再去连 siriactionsd，巨魔本来就有直接权限\n- 修复：2.0.1 在 iOS 27.0.1 上一直停在「检测中」——逃逸探测的总耗时收敛（连接失败不再每次死等 5 秒，失败即退避），不会再把检测挂住\n- 优化：`/private/var/mobile/Library` 改走 File Provider 的 `fid=<inode>`（fsgetpath 扫 inode 16），不再用 Photos 穿越（那会在第 5 层掐断连接）",
+          "downloadURL": "https://github.com/huami1314/WCLab/releases/download/v2.0.2/WCLab_2.0.2.ipa",
+          "size": 1136932,
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "2.0.1",
+          "buildNumber": "1",
+          "date": "2026-12-12T08:17:18Z",
+          "localizedDescription": "- 修复：iOS 27.3 RC 上找不到微信容器——连接前先等 siriactionsd 起来（4099 自动重试），枚举前先拿到整棵容器树，并按微信自己的特征目录（Library/WechatPrivate、Documents/mmdatastorage）认容器",
+          "downloadURL": "https://github.com/huami1314/WCLab/releases/download/v2.0.1/WCLab_2.0.1.ipa",
+          "size": 1136433,
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "2.0",
+          "buildNumber": "1",
+          "date": "2026-12-12T07:46:04Z",
+          "localizedDescription": "- 新增：hotd0g 利用链，**无需 App Group**，自签名 / 没有 Group 的证书也能读写微信容器\n- 调整：侧载支持范围按上游 hotd0g 的说明为 **iOS 15.0 – 27.3 RC**\n- 新增：关于页「利用链」切换（hotd0g / worse_query），默认 hotd0g，另一条自动兜底\n- 新增：英 / 繁 / 简 / 越 四种语言的 README\n- 优化：首次启动引导页改成和 GestaltX 一致的版式\n- 新增：GitHub star 提示（启动 5 秒后、每次安装只弹一次）\n- 修复：不再内置任何 App Group 名字，候选只取自签名里真实存在的 Group\n- 修复：hotd0g 伪造的 File Provider 标识必须带空 domain 段，否则会解析成自己的容器、假装成功",
+          "downloadURL": "https://github.com/huami1314/WCLab/releases/download/v2.0/WCLab_2.0.ipa",
+          "size": 1133788,
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "1.0.4",
+          "buildNumber": "1",
+          "date": "2026-12-07T12:02:59Z",
+          "localizedDescription": "- 新增：聊天彩蛋，修改已有彩蛋和新建彩蛋的关键词、有效期、掉落图片（支持动图）、数量和动画样式，可一键还原官方配置\n- 优化：换启动图时可以从相册或「文件」选图\n- 修复：iOS 26 上导出格式等选择框指向页面顶部，没有指向点的按钮",
+          "downloadURL": "https://github.com/huami1314/WCLab/releases/download/v1.0.4/WCLab_1.0.4.ipa",
+          "size": 993354,
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "1.0.3",
+          "buildNumber": "1",
+          "date": "2026-12-06T16:31:06Z",
+          "localizedDescription": "- 新增：首页加号菜单排序，拖动调整顺序，可以隐藏不用的项，也可以加入我的二维码、我的收藏、朋友圈、我的相册、支付、表情商店、写笔记、群发助手、面对面建群、雷达加朋友、摇一摇、附近的人、游戏\n- 新增：巨魔版 .tipa，直接读写微信容器、不受系统版本限制，最低 iOS 16\n- 新增：通知铃声替换，列出微信铃声，可试听、换成自选音频、一键还原\n- 新增：启动图替换，预览当前启动图，可换成自选图片、一键还原\n- 新增：首次启动的安装与兼容引导，按安装方式说明支持哪些系统",
+          "downloadURL": "https://github.com/huami1314/WCLab/releases/download/v1.0.3/WCLab_1.0.3.ipa",
+          "size": 835208,
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "1.0.2",
+          "buildNumber": "1",
+          "date": "2026-12-06T10:03:28Z",
+          "localizedDescription": "- 修复：重装或更新过微信后定位不到账号",
+          "downloadURL": "https://github.com/huami1314/WCLab/releases/download/v1.0.2/WCLab_1.0.2.ipa",
+          "size": 575001,
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "1.0.0",
+          "buildNumber": "1",
+          "date": "2026-12-06T09:04:53Z",
+          "localizedDescription": "WCLab v1.0.0",
+          "downloadURL": "https://github.com/huami1314/WCLab/releases/download/v1.0.0/WCLab_1.0.0.ipa",
+          "size": 561265,
+          "minOSVersion": "16.0"
+        }
+      ]
+    },
+    {
+      "beta": false,
+      "name": "RedGlass",
+      "bundleIdentifier": "dev.redglass.switch",
+      "developerName": "anothermio-pixel",
+      "subtitle": "小红书液态玻璃 · 实验配置开关（iPhone）",
+      "localizedDescription": "为官方小红书开启液态玻璃（Liquid Glass）界面的独立工具，基于小红书 9.58 / 9580842 配置分析。\n\n通过调整小红书本地实验配置，尝试启用首页、底栏、消息、个人页、小程序、直播页等已有的玻璃路径，并提供备份、恢复与只读核对；不修改小红书安装包，不注入代码。\n\n**注意**：仅适配直板 iPhone；小红书其他版本仅供实验；配置写入成功不代表界面已正确适配，应用前请先备份，异常时用首次备份恢复。",
+      "iconURL": "https://raw.githubusercontent.com/anothermio-pixel/RedGlassSwitch-build-116/main/native/RedGlassSwitch/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+      "tintColor": "#FF2442",
+      "category": "utilities",
+      "version": "1.1.6",
+      "versionDate": "2026-12-13T03:56:45Z",
+      "versionDescription": "新增27.3rc的支持。",
+      "downloadURL": "https://github.com/anothermio-pixel/RedGlassSwitch-build-116/releases/download/v1.1.6/RedGlassSwitch-1.1.6-unsigned.ipa",
+      "size": 2026570,
+      "versions": [
+        {
+          "version": "1.1.6",
+          "buildNumber": "1",
+          "date": "2026-12-13T03:56:45Z",
+          "localizedDescription": "新增27.3rc的支持。",
+          "downloadURL": "https://github.com/anothermio-pixel/RedGlassSwitch-build-116/releases/download/v1.1.6/RedGlassSwitch-1.1.6-unsigned.ipa",
+          "size": 2026570,
+          "minOSVersion": "26.0"
+        },
+        {
+          "version": "1.1.4",
+          "buildNumber": "1",
+          "date": "2026-12-13T05:51:05Z",
+          "localizedDescription": "自动构建的 unsigned IPA，请用 AltStore / SideStore 重新签名并保留 App Groups 后安装。",
+          "downloadURL": "https://github.com/anothermio-pixel/RedGlassSwitch-build-116/releases/download/v1.1.4/RedGlassSwitch-1.1.4-unsigned.ipa",
+          "size": 2026469,
+          "minOSVersion": "26.0"
+        }
+      ]
+    },
+    {
+      "beta": false,
+      "name": "DSH Go",
+      "bundleIdentifier": "io.github.ccch1mneyyy.dshgo",
+      "developerName": "ccch1mneyyy",
+      "subtitle": "DeepSeek Harness · 本机 Agent · 远程控制（iPhone / iPad）",
+      "localizedDescription": "把 DeepSeek Harness / Claude Code / Codex 等 Agent 装进口袋的客户端，支持 iPhone 与 iPad（iOS 15.0+）。\n\n可在本机运行 Agent，也可以远程控制电脑上的会话；内置终端、技能、浏览器、Siri 快捷指令与手机操控等能力。\n\n**注意**：上游只提供未签名 IPA（约 160–170 MB），需自行重签；包体较大，安装前请留足空间。",
+      "iconURL": "https://raw.githubusercontent.com/ccch1mneyyy/dsh-Go/main/app/ios/Runner/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
+      "tintColor": "#4D6BFE",
+      "category": "developer",
+      "version": "2.3.0",
+      "versionDate": "2026-12-22T17:28:23Z",
+      "versionDescription": "**手机与平板安装：**\n- Android（推荐）：[`dsh-go-2.3.0-arm64.apk`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.3.0/dsh-go-2.3.0-arm64.apk)（279.3 MiB）\n- iOS 未签名包（自签安装）：[`dsh-go-2.3.0-ios-unsigned.ipa`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.3.0/dsh-go-2.3.0-ios-unsigned.ipa)（164.0 MiB）\n- 鸿蒙 HarmonyOS 未签名包（自签安装）：[`dsh-go-2.3.0-ohos-unsigned.hap`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.3.0/dsh-go-2.3.0-ohos-unsigned.hap)（159.8 MiB）\n\n**桌面端安装（Windows / macOS / Linux 三端齐发）：**\n- Windows x64 一键安装包（推荐，支持自动更新）：[`dsh-go-windows-x64-2.3.0-setup.exe`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.3.0/dsh-go-windows-x64-2.3.0-setup.exe)（72.0 MiB）· 便携版：[`dsh-go-windows-x64-2.3.0.zip`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.3.0/dsh-go-windows-x64-2.3.0.zip)（103.6 MiB）\n- macOS（macOS 13+，支持应用内 `.dmg` 更新）：Apple 芯片 [`dsh-go-macos-arm64-2.3.0.dmg`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.3.0/dsh-go-macos-arm64-2.3.0.dmg)（97.1 MiB）· Intel [`dsh-go-macos-x64-2.3.0.dmg`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.3.0/dsh-go-macos-x64-2.3.0.dmg)（102.9 MiB）\n- Linux x64（Ubuntu 22.04+）：[`dsh-go-linux-x64-2.3.0.AppImage`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.3.0/dsh-go-linux-x64-2.3.0.AppImage)（98.4 MiB）· 压缩包 [`dsh-go-linux-x64-2.3.0.tar.gz`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.3.0/dsh-go-linux-x64-2.3.0.tar.gz)（107.3 MiB）\n\n`update.json` 和 `SHA256SUMS` 供自动更新与校验使用，无需手动下载。GitHub 自动生成的 Source code 是源码包，不是安装包。\n\n---\n\n**Mobile & Tablet:**\n- Android (recommended): [`dsh-go-2.3.0-arm64.apk`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.3.0/dsh-go-2.3.0-arm64.apk) (279.3 MiB)\n- iOS unsigned IPA (sideload): [`dsh-go-2.3.0-ios-unsigned.ipa`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.3.0/dsh-go-2.3.0-ios-unsigned.ipa) (164.0 MiB)\n- HarmonyOS unsigned HAP (sideload): [`dsh-go-2.3.0-ohos-unsigned.hap`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.3.0/dsh-go-2.3.0-ohos-unsigned.hap) (159.8 MiB)\n\n**Desktop Trio (Windows / macOS / Linux):**\n- Windows x64 one-click installer (recommended, auto-updates): [`dsh-go-windows-x64-2.3.0-setup.exe`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.3.0/dsh-go-windows-x64-2.3.0-setup.exe) (72.0 MiB) · portable zip: [`dsh-go-windows-x64-2.3.0.zip`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.3.0/dsh-go-windows-x64-2.3.0.zip) (103.6 MiB)\n- macOS (macOS 13+, in-app `.dmg` updates): Apple Silicon [`dsh-go-macos-arm64-2.3.0.dmg`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.3.0/dsh-go-macos-arm64-2.3.0.dmg) (97.1 MiB) · Intel [`dsh-go-macos-x64-2.3.0.dmg`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.3.0/dsh-go-macos-x64-2.3.0.dmg) (102.9 MiB)\n- Linux x64 (Ubuntu 22.04+): [`dsh-go-linux-x64-2.3.0.AppImage`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.3.0/dsh-go-linux-x64-2.3.0.AppImage) (98.4 MiB) · tarball [`dsh-go-linux-x64-2.3.0.tar.gz`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.3.0/dsh-go-linux-x64-2.3.0.tar.gz) (107.3 MiB)\n\n`update.json` and `SHA256SUMS` support automatic updates and verification. You do not need to download them manually. GitHub's Source code archives are not installers.\n\n⭐ 喜欢 DSH Go 的话，[给仓库点个 Star](https://github.com/ccch1mneyyy/dsh-go) 支持一下 · Like DSH Go? [Star the repository](https://github.com/ccch1mneyyy/dsh-go) — it really helps.\n\n**中文**\n\n欢迎来到 **DSH Go `2.3.0`**！本次版本迎来两大里程碑：Android 端全新实验功能 **Skydive 实验室**正式合入主线，让你能直接与 ChatGPT 实时共享屏幕、开口对话、看它在屏幕上落笔圈画并替你操控手机；与此同时，**macOS（Apple 芯片 / Intel）与 Linux x64 桌面端**正式加入，与 Windows 一起实现桌面三端齐发；蜂巢（Agent Hive）与伙伴小屋也迎来 Super Agent 总控台与 WebDSH / 官方 DSH Desktop 互通升级。\n\n如果 DSH Go 帮到了你，欢迎去 [GitHub 给仓库点一颗 Star](https://github.com/ccch1mneyyy/dsh-go) 支持一下！\n\n**新功能**\n\n- **重磅实验功能：Skydive 实验室（Android 实时看屏、语音对话、画屏批注与控屏执行）。**\n  - **边看、边说、边操作**：在 Android 端开启 Skydive 并登录支持 Skydive 的 ChatGPT 订阅账号（凭据加密存于本机）后，写下任务或直…",
+      "downloadURL": "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v2.3.0/dsh-go-2.3.0-ios-unsigned.ipa",
+      "size": 171934776,
+      "versions": [
+        {
+          "version": "2.3.0",
+          "buildNumber": "1",
+          "date": "2026-12-22T17:28:23Z",
+          "localizedDescription": "**手机与平板安装：**\n- Android（推荐）：[`dsh-go-2.3.0-arm64.apk`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.3.0/dsh-go-2.3.0-arm64.apk)（279.3 MiB）\n- iOS 未签名包（自签安装）：[`dsh-go-2.3.0-ios-unsigned.ipa`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.3.0/dsh-go-2.3.0-ios-unsigned.ipa)（164.0 MiB）\n- 鸿蒙 HarmonyOS 未签名包（自签安装）：[`dsh-go-2.3.0-ohos-unsigned.hap`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.3.0/dsh-go-2.3.0-ohos-unsigned.hap)（159.8 MiB）\n\n**桌面端安装（Windows / macOS / Linux 三端齐发）：**\n- Windows x64 一键安装包（推荐，支持自动更新）：[`dsh-go-windows-x64-2.3.0-setup.exe`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.3.0/dsh-go-windows-x64-2.3.0-setup.exe)（72.0 MiB）· 便携版：[`dsh-go-windows-x64-2.3.0.zip`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.3.0/dsh-go-windows-x64-2.3.0.zip)（103.6 MiB）\n- macOS（macOS 13+，支持应用内 `.dmg` 更新）：Apple 芯片 [`dsh-go-macos-arm64-2.3.0.dmg`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.3.0/dsh-go-macos-arm64-2.3.0.dmg)（97.1 MiB）· Intel [`dsh-go-macos-x64-2.3.0.dmg`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.3.0/dsh-go-macos-x64-2.3.0.dmg)（102.9 MiB）\n- Linux x64（Ubuntu 22.04+）：[`dsh-go-linux-x64-2.3.0.AppImage`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.3.0/dsh-go-linux-x64-2.3.0.AppImage)（98.4 MiB）· 压缩包 [`dsh-go-linux-x64-2.3.0.tar.gz`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.3.0/dsh-go-linux-x64-2.3.0.tar.gz)（107.3 MiB）\n\n`update.json` 和 `SHA256SUMS` 供自动更新与校验使用，无需手动下载。GitHub 自动生成的 Source code 是源码包，不是安装包。\n\n---\n\n**Mobile & Tablet:**\n- Android (recommended): [`dsh-go-2.3.0-arm64.apk`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.3.0/dsh-go-2.3.0-arm64.apk) (279.3 MiB)\n- iOS unsigned IPA (sideload): [`dsh-go-2.3.0-ios-unsigned.ipa`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.3.0/dsh-go-2.3.0-ios-unsigned.ipa) (164.0 MiB)\n- HarmonyOS unsigned HAP (sideload): [`dsh-go-2.3.0-ohos-unsigned.hap`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.3.0/dsh-go-2.3.0-ohos-unsigned.hap) (159.8 MiB)\n\n**Desktop Trio (Windows / macOS / Linux):**\n- Windows x64 one-click installer (recommended, auto-updates): [`dsh-go-windows-x64-2.3.0-setup.exe`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.3.0/dsh-go-windows-x64-2.3.0-setup.exe) (72.0 MiB) · portable zip: [`dsh-go-windows-x64-2.3.0.zip`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.3.0/dsh-go-windows-x64-2.3.0.zip) (103.6 MiB)\n- macOS (macOS 13+, in-app `.dmg` updates): Apple Silicon [`dsh-go-macos-arm64-2.3.0.dmg`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.3.0/dsh-go-macos-arm64-2.3.0.dmg) (97.1 MiB) · Intel [`dsh-go-macos-x64-2.3.0.dmg`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.3.0/dsh-go-macos-x64-2.3.0.dmg) (102.9 MiB)\n- Linux x64 (Ubuntu 22.04+): [`dsh-go-linux-x64-2.3.0.AppImage`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.3.0/dsh-go-linux-x64-2.3.0.AppImage) (98.4 MiB) · tarball [`dsh-go-linux-x64-2.3.0.tar.gz`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.3.0/dsh-go-linux-x64-2.3.0.tar.gz) (107.3 MiB)\n\n`update.json` and `SHA256SUMS` support automatic updates and verification. You do not need to download them manually. GitHub's Source code archives are not installers.\n\n⭐ 喜欢 DSH Go 的话，[给仓库点个 Star](https://github.com/ccch1mneyyy/dsh-go) 支持一下 · Like DSH Go? [Star the repository](https://github.com/ccch1mneyyy/dsh-go) — it really helps.\n\n**中文**\n\n欢迎来到 **DSH Go `2.3.0`**！本次版本迎来两大里程碑：Android 端全新实验功能 **Skydive 实验室**正式合入主线，让你能直接与 ChatGPT 实时共享屏幕、开口对话、看它在屏幕上落笔圈画并替你操控手机；与此同时，**macOS（Apple 芯片 / Intel）与 Linux x64 桌面端**正式加入，与 Windows 一起实现桌面三端齐发；蜂巢（Agent Hive）与伙伴小屋也迎来 Super Agent 总控台与 WebDSH / 官方 DSH Desktop 互通升级。\n\n如果 DSH Go 帮到了你，欢迎去 [GitHub 给仓库点一颗 Star](https://github.com/ccch1mneyyy/dsh-go) 支持一下！\n\n**新功能**\n\n- **重磅实验功能：Skydive 实验室（Android 实时看屏、语音对话、画屏批注与控屏执行）。**\n  - **边看、边说、边操作**：在 Android 端开启 Skydive 并登录支持 Skydive 的 ChatGPT 订阅账号（凭据加密存于本机）后，写下任务或直…",
+          "downloadURL": "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v2.3.0/dsh-go-2.3.0-ios-unsigned.ipa",
+          "size": 171934776,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "2.2.0",
+          "buildNumber": "1",
+          "date": "2026-12-20T14:20:57Z",
+          "localizedDescription": "**手机安装：只需下载 [`dsh-go-2.2.0-arm64.apk`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.2.0/dsh-go-2.2.0-arm64.apk)。**\n\n**Windows 桌面端一键安装包（推荐）：下载 [`dsh-go-windows-x64-2.2.0-setup.exe`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.2.0/dsh-go-windows-x64-2.2.0-setup.exe)**（67.0 MiB，支持一键安装与自动更新）；免安装便携版：[`dsh-go-windows-x64-2.2.0.zip`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.2.0/dsh-go-windows-x64-2.2.0.zip)（98.6 MiB）。\n\n**Linux x64 桌面端一键运行包（推荐，单文件 AppImage）：下载 [`dsh-go-linux-x64-2.2.0.AppImage`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.2.0/dsh-go-linux-x64-2.2.0.AppImage)**（97.9 MiB，内置 Node 22.24.0 与托盘/密钥运行库，免 `libfuse2`，`chmod +x` 后直接双击运行；SHA-256：`640d6c7f1da5ea474c9aa98eed53bf597d62515741049e9cf9862fae8a865acd`）；便携压缩包：[`dsh-go-linux-x64-2.2.0.tar.gz`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.2.0/dsh-go-linux-x64-2.2.0.tar.gz)（106.4 MiB）。\n\n`update.json` 和 `SHA256SUMS` 供自动更新与校验使用，无需手动下载。GitHub 自动生成的 Source code 是源码包，不是安装包。\n\n**Install on your phone: download [`dsh-go-2.2.0-arm64.apk`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.2.0/dsh-go-2.2.0-arm64.apk).**\n\n**Windows Desktop one-click installer (recommended): download [`dsh-go-windows-x64-2.2.0-setup.exe`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.2.0/dsh-go-windows-x64-2.2.0-setup.exe)** (67.0 MiB, includes one-click install and in-app auto-updates); portable archive: [`dsh-go-windows-x64-2.2.0.zip`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.2.0/dsh-go-windows-x64-2.2.0.zip) (98.6 MiB).\n\n**Linux x64 Desktop one-click AppImage (recommended): download [`dsh-go-linux-x64-2.2.0.AppImage`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.2.0/dsh-go-linux-x64-2.2.0.AppImage)** (97.9 MiB, single runnable file with Node 22.24.0 & tray/secret libs bundled, no `libfuse2` required; `chmod +x` and run directly; SHA-256: `640d6c7f1da5ea474c9aa98eed53bf597d62515741049e9cf9862fae8a865acd`); portable archive: [`dsh-go-linux-x64-2.2.0.tar.gz`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.2.0/dsh-go-linux-x64-2.2.0.tar.gz) (106.4 MiB).\n\n`update.json` and `SHA256SUMS` support automatic updates and verification. You do not need to download them manually. GitHub's Source code archives are not installers.\n\n⭐ 喜欢 DSH Go 的话，[给仓库点个 Star](https://github.com/ccch1mneyyy/dsh-go) 支持一下 · Like DSH Go? [Star the repository](https://github.com/ccch1mneyyy/dsh-go) — it really helps.\n\n**中文**\n\n这是 `2.1.2` 之后的一次重量级跨网协同与插件生态升级：为蜂巢带来零依赖自建盲中继、WebRTC P2P 直连升级、无需安装 DSH 的内置 DSH Remote 接入以及桌面端 SSH 蜂巢；原生插件协议升级至 **NA v1.5**，全面打通全接缝本体 UI 插槽、外部 Agent 对话页原生 UI 平权、离线轻沙箱画布与声明式主题包；并打通手机操控与插件 MCP 的多后端共享。\n\n如果 DSH Go 帮到了你，欢迎去 [GitHub 给仓库点一颗 Star](https://github.com/ccch1mneyyy/dsh-go) 支持一下！\n\n**新功能**\n\n- **跨网自建中继与 P2P 直连、内置 DSH Remote 接入与桌面端 SSH 蜂巢。**\n  - **免登录自建盲中继与 P2P 升级**：新增零依赖加密盲中继服务（`services/gateway-relay`，支持 Node 22 / Docker 与 Cloudflare Workers Durable Objects），端到端 Noise IK 加密透传、中继节点不可见明文，配对链接支持携带中继地址（`&r=`）并支持配对后随时修改；跨网连通后自动在加密通道内升级为 WebRTC P2P 直连降低延迟（鸿蒙端保持纯中继路径）。\n  - **桌面端内置 DSH Remote（免装 DSH）**：桌面独立 `agent-host` 原生集成 `ds-harness-remote` v1 接入，支持邮箱密码 + 2FA、OAuth 扫码、8 位配对码及自建服务端，无需在电脑预装 DSH 即可跨网使用外部 Agent 并参与多主机并发蜂巢。\n  - **同公钥统一路由与多源蜂巢**：手机端按主机身份公钥自动合并局域网配对电脑与同机 DSH Remote 主机，自动按「局域网 → 自建中继 / P2P → DSH Remote」智能回退；单码统一扫描、支持离线主机移除与局域网/跨网可见范围标识。\n  - **桌面端与移动端 SSH 蜂巢**：桌面端新增 SSH 主机卡片，双端均支持将 SSH 主机（含「仅外部 Agent、不装 DSH」模式）一键接入蜂巢（开启前强制 TOFU 主机指纹确认），并补齐移动端配对电脑的中继与 SSH 编辑入口。\n- **NA v1.5 插件自由度拓展与外部 Agent 原生 UI 平权。**\n  - **全接缝本体 UI 插槽**：新增设置中心分组、对话顶栏、空态起始卡、快捷面板、侧边抽屉、终端工具条、概览卡及文件 / 产物 / Diff 上下文入口；所有接缝带来源插件徽标并支持在设置中自由显隐与置顶。\n  - **外部 Agent 对话页全平权**：Claude Code、Codex 与各类 ACP 智能体对话页现可同等使用原生插件插槽、自定义 `/` 斜杠指令、`@` 提及、零 WebView 声明式围栏卡片与常驻 Dock。\n  - **新交互效果、钩子、存储与画布/主题包**：新增 `attach` / 带参 `open` / `prompt` 效果、生命周期钩子、可选发送前钩子（默认关闭、超时自动放行并带市场风险标识）、插件私有 KV 存储与桌面端文件能力；支持声明式主题包（全仓 WCAG 4.5:1 对比度兜底）与离线本地轻沙箱画布（无 WebView 平台自动回退至原生面板，并与网页版插槽自动去重）。\n- **多后端 MCP 共享与插件门控的 Android 底层能力基建。**\n  - **多后端 MCP 共享**：打…",
+          "downloadURL": "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v2.2.0/dsh-go-2.2.0-ios-unsigned.ipa",
+          "size": 171337977,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "2.1.2",
+          "buildNumber": "1",
+          "date": "2026-12-19T00:58:31Z",
+          "localizedDescription": "**手机安装：只需下载 [`dsh-go-2.1.2-arm64.apk`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.1.2/dsh-go-2.1.2-arm64.apk)。**\n\n**Windows 桌面端一键安装包（推荐）：下载 [`dsh-go-windows-x64-2.1.2-setup.exe`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.1.2/dsh-go-windows-x64-2.1.2-setup.exe)**（66.4 MiB，含四步安装向导、应用内自动更新与全新水晶成员轮盘）；免安装便携版：[`dsh-go-windows-x64-2.1.2.zip`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.1.2/dsh-go-windows-x64-2.1.2.zip)（97.9 MiB）。\n\n`update.json` 和 `SHA256SUMS` 供自动更新与校验使用，无需手动下载。GitHub 自动生成的 Source code 是源码包，不是安装包。\n\n**Install on your phone: download [`dsh-go-2.1.2-arm64.apk`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.1.2/dsh-go-2.1.2-arm64.apk).**\n\n**Windows Desktop one-click installer (recommended): download [`dsh-go-windows-x64-2.1.2-setup.exe`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.1.2/dsh-go-windows-x64-2.1.2-setup.exe)** (66.4 MiB, includes the 4-step setup wizard, in-app auto-updater, and v2 crystal member dial); portable archive: [`dsh-go-windows-x64-2.1.2.zip`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.1.2/dsh-go-windows-x64-2.1.2.zip) (97.9 MiB).\n\n`update.json` and `SHA256SUMS` support automatic updates and verification. You do not need to download them manually. GitHub's Source code archives are not installers.\n\n⭐ 喜欢 DSH Go 的话，[给仓库点个 Star](https://github.com/ccch1mneyyy/dsh-go) 支持一下 · Like DSH Go? [Star the repository](https://github.com/ccch1mneyyy/dsh-go) — it really helps.\n\n**中文**\n\n这是 `2.1.1` 之后的一次体验精修与底层解耦更新：为 Windows 桌面端补齐一键安装器、四步首启向导与应用内自更新，彻底将 Agent 扫描与连接控制面从 `dsh web` 解耦，带来手机与桌面双端一致的默认启动项与蜂巢群管改名能力，并全新升级了单环水晶成员轮盘。\n\n如果 DSH Go 帮到了你，欢迎去 [GitHub 给仓库点一颗 Star](https://github.com/ccch1mneyyy/dsh-go) 支持一下！\n\n**新功能**\n\n- **Windows 桌面端一键安装器、首启向导与应用内自更新（`dsh-go-windows-x64-2.1.2-setup.exe` / 便携 `.zip`）。**\n  - 新增 Inno Setup 一键安装包（支持免管理员静默覆盖升级与自动更新校验），同时继续提供解压即用的便携版压缩包。\n  - 首启提供 4 步图形化引导向导（本机 Agent 扫描、偏好设置、手机配对与就绪），并接入桌面端侧栏与托盘应用内更新检查和一键安装重启。\n- **双端默认启动项与按需拉起 DSH。**\n  - 手机端与桌面端现均可在「设置 → Agent」中为每台主机单独指定默认启动引擎（跟随上次 / DSH / Antigravity / Codex / Claude / 自定义 ACP），冷启动首帧直达目标引擎且临时切聊不覆盖默认项。\n  - 桌面端默认启动外部 Agent 时不再强制拉起 `dsh web`，SSH 远程主机新增「仅使用外部 Agent（不装 DSH）」模式，启动与切换更轻快。\n- **蜂巢（Agent Hive）群管升级与全新 v2 单环水晶成员轮盘。**\n  - 双端补齐蜂巢解散房间、移出成员与成员自定义改名能力（不中断当前会话、跨设备 CRDT 同步，完整支持中文昵称与多词 `@提及`）。\n  - 全新升级单环水晶弯月成员轮盘 + 底侧一体化正排焦点名片：浅色模式消除右上角暗角，支持桌面右键秒开、停驻悬停高亮、向左下拖拽零延迟拉出、滚轮切人与 `Esc` 独立收起，并将模糊与图标动画隔离至纯合成层。\n\n**修复**\n\n- **桌面端退出与生命周期根治。** 退出时立即隐藏窗口并优雅清理本机托管 `agent-host` 与 `dsh web`（不再残留后台 `node.exe`），同步修复 Windows Win32 析构顺序导致的偶发崩溃（`0xc0000005`/`0xc000041d`）；升级或卸载安装器前自动精确停机。\n- **解耦 `dsh web` 绑定与打包构建号透传。** 解除首次向导扫描、UI 状态与远程 SSH 路径对 `dsh web` 的强绑定；修复桌面构建脚本未透传 `DSH_APP_VERSION` 导致升级后本机 `~/.dsh-go/host` 跳过热更新的问题；修复宽屏嵌套 `Overlay` 下轮盘偏移与侧栏拖动热区。\n\n**English**\n\nThis release follows `2.1.1` with major Desktop ergonomics, DSH decoupling, Hive management upgrades, and a redesigned radial member picker: a one-click Windows installer with a 4-step setup wizard and in-app auto-updater, per-host default startup agents across mobile and desktop, Hive room/member management with live custom renaming, and a crisp v2 single-ring Liquid Glass member dial.\n\nIf DSH Go helps your workflow, please consider [giving the repository a Star on GitHub](https://github.com/ccch1mneyyy/dsh-go)!\n\n**New Features**\n\n- **Windows Desktop one-click installer, setup wizard & in-app auto-updater (`dsh-go-windows-x64-2.1.2-setup.exe` / portable `.zip`).**\n  - Ships an Inno Setup one-click installer alongside the portable zip, supporting non-admin upgrades and SHA-256 verified in-app updates from the sidebar and system tray.\n  - Adds a 4-step onboarding wizard covering local Agent discovery, preferences, and phone pairing.\n- **Cross-platform default startup agent & lazy DSH startup.**\n  - Both mobile and desktop now let you choose a per-host default startup engine under Settings → Agents (Follow last used, DSH, Antigravity, Codex, Claude, or custom ACP), preloaded before first frame without temporary chat sw…",
+          "downloadURL": "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v2.1.2/dsh-go-2.1.2-ios-unsigned.ipa",
+          "size": 170557456,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "2.1.1",
+          "buildNumber": "1",
+          "date": "2026-12-18T16:02:48Z",
+          "localizedDescription": "**手机安装：只需下载 [`dsh-go-2.1.1-arm64.apk`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.1.1/dsh-go-2.1.1-arm64.apk)。**\n\n**Windows 桌面端一键安装包（推荐）：下载 [`dsh-go-windows-x64-2.1.1-setup.exe`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.1.1/dsh-go-windows-x64-2.1.1-setup.exe)**（66.4 MiB，含全新四步安装向导、应用内自动更新与 PR #3955 侧栏拖动修复）；免安装便携版：[`dsh-go-windows-x64-2.1.1.zip`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.1.1/dsh-go-windows-x64-2.1.1.zip)（97.8 MiB）。\n\n`update.json` 和 `SHA256SUMS` 供自动更新与校验使用，无需手动下载。GitHub 自动生成的 Source code 是源码包，不是安装包。\n\n**Install on your phone: download [`dsh-go-2.1.1-arm64.apk`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.1.1/dsh-go-2.1.1-arm64.apk).**\n\n**Windows Desktop one-click installer (recommended): download [`dsh-go-windows-x64-2.1.1-setup.exe`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.1.1/dsh-go-windows-x64-2.1.1-setup.exe)** (66.4 MiB, includes the new 4-step setup wizard, in-app auto-updater, and PR #3955 sidebar resize fix); portable archive: [`dsh-go-windows-x64-2.1.1.zip`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.1.1/dsh-go-windows-x64-2.1.1.zip) (97.8 MiB).\n\n`update.json` and `SHA256SUMS` support automatic updates and verification. You do not need to download them manually. GitHub's Source code archives are not installers.\n\n⭐ 喜欢 DSH Go 的话，[给仓库点个 Star](https://github.com/ccch1mneyyy/dsh-go) 支持一下 · Like DSH Go? [Star the repository](https://github.com/ccch1mneyyy/dsh-go) — it really helps.\n\n**中文**\n\n这是 `2.1.0` 之后的一次功能增强与全端稳定性更新：把自定义模型渠道与本地协议互转网关带给全部 Agent 后端，新增日/俄/西/韩四语界面与六语 README，大幅升级 Windows 桌面端剪贴板粘贴、文件拖拽上传与本机/WSL Agent CLI 扫描体验，并集中修复蜂巢协作、托管主机、远程 SSH 及 Android / iOS / 鸿蒙三端的多项核心稳定性问题。\n\n如果 DSH Go 帮到了你，欢迎去 [GitHub 给仓库点一颗 Star](https://github.com/ccch1mneyyy/dsh-go) 支持一下！\n\n**新功能**\n\n- **多 Agent 自定义模型渠道与本地协议互转网关。**\n  - 自定义模型渠道现已覆盖全部 Agent 后端（DSH、Claude Code、Codex 与各类 ACP 智能体），支持独立 OAuth 状态探测与对话中随时切换模型渠道。\n  - 内置本地回环多协议互转网关，自动在 OpenAI / Anthropic 等协议间桥接转换，降低不同 Agent 引擎接入同一模型渠道的配置门槛。\n- **内置日语、俄语、西班牙语与韩语多语言适配。**\n  - App 内置语言扩展至 6 种（中文、英文、日语、俄语、西班牙语、韩语），同步为非中英鲸屿卡片页脚补齐防溢出缩放保护；仓库文档新增六语 README（默认英文）并配齐多 Agent、蜂巢与 Live2D 伙伴小屋实机展示图。\n- **Windows 桌面端体验持续增强（`dsh-go-windows-x64-2.1.1.zip`）。**\n  - **剪贴板粘贴与文件拖拽上传**：聊天输入框支持直接粘贴剪贴板图片/附件以及直接拖入本地文件发送，同时完善截断 DIB 位图处理与拖拽回调稳定性。\n  - **本机与 WSL Agent CLI 扫描引擎升级**：支持实时 PATH 解析、冷启动安全的 WSL 扫描、渐进式后台刷新（SWR）与自定义 CLI 路径覆盖，检测更准、刷新更轻快。\n  - **原生插件插槽与桌面全功能入口对齐**：补齐原生插槽挂载点、`ui.json` 隐藏项控制与桌面端全功能入口。\n\n**修复**\n\n- **蜂巢多 Agent 协作与跨设备节点完善。** 支持蜂巢房间席位移除与重新绑定、删除会话后死句柄自动自愈、离线同步的单调墓碑删群以及基于 SSH `agent-host` 的跨设备蜂巢节点接入；同步加固通道背压、中继 ACK、房间事务、安装锁与 ACP 生命周期处理。\n- **桌面端、托管主机与会话同步修复。** 修复托管 `dsh web` 启停生命周期与双实例探测，SSH 远程引导支持只读复用存活的 `agent-host` `dsh web` 实例；补齐外部桌面会话工作区同步与通知轮询并避免抢占活跃对话轮次；修复桌面端 DeepSeek 账号登录、本机地址规范化、Windows ANGLE 软件渲染回落与中断对话误报引擎重启文案。\n- **远程 SSH 凭据脱敏与手动回退。** 已保存的 SSH 私钥、口令、密码与附着令牌不再明文回填到编辑框，改以已保存状态展示并支持留空保留、替换或显式清除；自动检测 Agent 失败时直观展示具体原因并提供手动路径与自定义 ACP 回退入口。\n- **Android / iOS / 鸿蒙三端稳定性修复。**\n  - **Android**：区分主动停止与 LMK 外部误杀，即使包装器以退出码 0 退出也能按退避策略自动恢复；重构后台虚拟屏释放流程，先清理专属虚拟屏上的任务再销毁虚拟屏，修复主屏抢焦与销毁卡死问题。\n  - **iOS**：修复语音通话 TTS 与异常崩溃问题。\n  - **鸿蒙**：修复鸿蒙 small-icu 环境下 `Intl.Segmenter` 闪退问题，并同步更新 OHOS/iOS 引擎组合删除钩子校验。\n\n**English**\n\nThis release follows `2.1.0` with major workflow upgrades and cross-platform stability fixes: custom Model Channels with a local loopback protocol-translation gateway for all Agent backends, 4 new built-in UI languages (Japanese, Russian, Spanish, Korean) with six-language READMEs, clipboard paste & drag-and-drop uploads plus upgraded local/WSL CLI discovery on Windows Desktop, and targeted stability fixes across Agent Hive, managed hosts, SSH remotes, Android, iOS, and HarmonyOS.\n\nIf DSH Go helps your workflow, please consider [giving the repository a Star on GitHub](https://github.com/ccch1mneyyy/dsh-go)!\n\n**New Features**\n\n- **Custom Model Channels & local protocol-translation gateway across all Agents.**\n  - Custom Model Channels now work across every Agent backend (DSH, Claude Code, Codex, and ACP ag…",
+          "downloadURL": "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v2.1.1/dsh-go-2.1.1-ios-unsigned.ipa",
+          "size": 170492291,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "2.1.0",
+          "buildNumber": "1",
+          "date": "2026-12-17T08:08:35Z",
+          "localizedDescription": "**手机安装：只需下载 [`dsh-go-2.1.0-arm64.apk`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.1.0/dsh-go-2.1.0-arm64.apk)。**\n\n`update.json` 和 `SHA256SUMS` 供自动更新与校验使用，无需手动下载。GitHub 自动生成的 Source code 是源码包，不是安装包。\n\n**Install on your phone: download [`dsh-go-2.1.0-arm64.apk`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.1.0/dsh-go-2.1.0-arm64.apk).**\n\n`update.json` and `SHA256SUMS` support automatic updates and verification. You do not need to download them manually. GitHub's Source code archives are not installers.\n\n⭐ 喜欢 DSH Go 的话，[给仓库点个 Star](https://github.com/ccch1mneyyy/dsh-go) 支持一下 · Like DSH Go? [Star the repository](https://github.com/ccch1mneyyy/dsh-go) — it really helps.\n\n**中文**\n\n欢迎来到 **DSH Go `2.1.0`**！本次版本带来两大重磅里程碑：**蜂巢 / 蜂群多 Agent 协作模式（Agent Hive）**与 **Windows 桌面端客户端**。\n\n**什么是蜂巢 / 蜂群模式？** 在 `2.0.0` 打通多 Agent 后端的基础上，`2.1.0` 让不同引擎的 Agent 不再各自为战：无论是 **DSH**、**Claude Code**、**Codex** 还是各类 **ACP 智能体**，在蜂巢里彼此地位平等、没有固定中心总管——它们可以在同一台主机上，也可以**跨手机与多台电脑**直接互相提问、留言，甚至被你拉进同一个群里组成「蜂群」协同攻坚，而你在手机或电脑上能实时看到全过程、随时插话或拍板。\n\n如果 DSH Go 帮到了你，欢迎去 [GitHub 给仓库点一颗 Star](https://github.com/ccch1mneyyy/dsh-go) 支持一下！\n\n**新功能**\n\n- **蜂巢 / 蜂群（Agent Hive）多 Agent 协同工作流。**\n  - **一键拉群与两种协作方式**：随时挑选多位同机或跨设备的 Agent 拉一个群，说明你想做成的目标，支持两种模式——**「分工做」**（由指定开头成员拆解任务到群看板，其余空闲 Agent 自动认领、推进步骤并登记产出文件，全部做完后自动复核整体结果）与**「各想各的」**（成员互不可见各自独立作答，全部答完后自动汇总合成结论）。\n  - **独立复核与自由互问**：单聊里可以随时点**「叫别的 Agent 看看」**，请另一个 Agent 独立审一遍刚完成的改动并带回意见；群内支持 `@成员` 定向叫醒、结构化 Peer 消息气泡与图片/文件附件共享。\n  - **分席位权限与集中审批（「等你决定」）**：开群时可为每位成员单独设定权限模式（**每次询问 / 自动编辑 / 计划 / 只读 / 全部放行**），进群后随时调整；各成员触发的操作审批与提问集中汇总到「等你决定」，支持一键全部允许本次、本房间放行或说明原因拒绝。\n  - **跨设备蜂群互通与全局视图**：打开「和其他设备互通」后，手机作为加密流中继把多台电脑上的 Agent 拉进同一座蜂巢，某台设备短暂离线回来仍可接续推进；配套蜂巢地图、房间对话、看板、动态时间轴以及伙伴联动感知，连接老版主机时自动平滑回退既有会话路径。\n- **全新 Windows 桌面端客户端（`dsh-go-windows-x64-2.1.0.zip`）。**\n  - **开箱即用的原生桌面体验**：内置 Node 22 与 VC++ 运行库，解压即用；提供首启引导（自动扫描本机可用 Agent 并引导连接手机）、侧栏 Agent 引擎切换、自定义窗口控制与收进系统托盘后台保活、桌面音效提示、右键快捷菜单与快捷键（`Ctrl+K` 搜索、`Ctrl+/` 快捷键表）以及桌面端玻璃材质渲染性能专项优化。\n  - **加密局域网直连网关与手机配对**：内置基于 Noise IK 协议的桌面加密网关与局域网发现，支持一键提权添加 Windows 防火墙专用网络放行规则；手机版 DSH Go 在远程页扫码即可安全配对电脑，直接在跨设备蜂巢中调用电脑端 Agent。\n\n**修复**\n\n- **状态宠物 AOT 稳定性修复**：修复 Dart AOT 编译下 `petPendingProvider` 在特定路径可能触发空指针解引用的问题。\n- **多后端通道与跨端细节打磨**：修复远端 `AgentChannel` 连接老版无 Hive Feed 主机时的 `attach`/`detach` 竞态问题，完善主机切换面板、远程电脑配对分组与跨端布局表现。\n\n**English**\n\nWelcome to **DSH Go `2.1.0`**! This release introduces two major milestones: **Agent Hive (swarm-style multi-agent collaboration)** and the **Windows Desktop app**.\n\n**What is Agent Hive?** Building on `2.0.0`'s multi-backend foundation, `2.1.0` lets **DSH**, **Claude Code**, **Codex**, and **ACP agents** work together as peers with no single boss agent — on the same computer or **across your phone and multiple computers**. Agents can ask each other questions, leave notes, or join a shared room to tackle a goal as a coordinated swarm while you follow every step, steer the conversation, and stay in control of approvals.\n\nIf DSH Go helps your workflow, please consider [giving the repository a Star on GitHub](https://github.com/ccch1mneyyy/dsh-go)!\n\n**New Features**\n\n- **Agent Hive (swarm multi-agent collaboration).**\n  - **Group rooms with two collaboration modes:** Pull any mix of local or cross-device agents into one room, describe the goal, and choose **Split work** (designated starter(s) break work onto a shared task board while idle peers claim tasks, report progress, record produced files, and trigger a final review once all tasks finish) or **Think independently** (each agent answers without seeing the others, then the starter synthesizes one final answer).\n  - **Independent second opinion & structured peer messaging:** From any chat, ask another agent to independently review what was just done and bring back feedback; rooms support `@member` wake-ups, structured peer message bubbles, and shared images/files.\n  - **Per-seat permissions & centralized approvals:** Set each room member's permission mode independently (**Ask every time / Auto-edit / Plan / Read-onl…",
+          "downloadURL": "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v2.1.0/dsh-go-2.1.0-ios-unsigned.ipa",
+          "size": 167368416,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "2.0.0",
+          "buildNumber": "1",
+          "date": "2026-12-15T20:36:54Z",
+          "localizedDescription": "**手机安装：只需下载 [`dsh-go-2.0.0-arm64.apk`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.0.0/dsh-go-2.0.0-arm64.apk)。**\n\n`update.json` 和 `SHA256SUMS` 供自动更新与校验使用，无需手动下载。GitHub 自动生成的 Source code 是源码包，不是安装包。\n\n**Install on your phone: download [`dsh-go-2.0.0-arm64.apk`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.0.0/dsh-go-2.0.0-arm64.apk).**\n\n`update.json` and `SHA256SUMS` support automatic updates and verification. You do not need to download them manually. GitHub's Source code archives are not installers.\n\n⭐ 喜欢 DSH Go 的话，[给仓库点个 Star](https://github.com/ccch1mneyyy/dsh-go) 支持一下 · Like DSH Go? [Star the repository](https://github.com/ccch1mneyyy/dsh-go) — it really helps.\n\n**中文**\n\n欢迎来到 **DSH Go `2.0.0`**！这是自项目诞生以来最具里程碑意义的一次大版本跨越：DSH Go 正式从「手机上的 DSH」进化为**随身多 Agent 控制台**——一套统一、丝滑的原生交互，同时驾驭 **DSH**、**Claude Code**、**Codex** 与各类 **ACP 智能体**，甚至无需在电脑预装 DSH 即可通过 SSH 一键部署后台独立主机；与此同时，内置引擎升级至 **DSH `0.3.0-rc.2`**，全平台灵动岛与通知体系、悬浮桌宠交互、第二轮全栈续航温控以及马达分级触感均迎来全面焕新。\n\n如果 DSH Go 帮到了你，欢迎去 [GitHub 给仓库点一颗 Star](https://github.com/ccch1mneyyy/dsh-go) 支持一下，每一颗 Star 都是我们继续打磨的动力！\n\n**新功能**\n\n- **多 Agent 后端原生切换（Claude Code / Codex / ACP 全接入）。**\n  - **按主机自由选引擎**：主机面板新增「Agent 引擎」分组，除原生 **DSH** 外，现支持直接切换驱动 **Claude Code**、**Codex**，以及 **Antigravity、Gemini、OpenCode、Qwen、Goose、Pi** 等 **ACP 智能体**，并支持接入你自己的**自定义 ACP Agent**。\n  - **检测、安装与账号登录全在 App 里完成**：引擎列表中直观展示各后端的安装与登录状态，缺依赖或未登录时可直接从面板触发安装与登录（含 Pi 账号登录与自定义端点配置），无需再切去终端手动折腾。\n  - **模型渠道与共享 API Key**：全新「模型渠道」支持一次填入地址与 API Key，自动向服务拉取可用模型列表，并共享分发给主机上所有支持的 Agent 引擎，告别逐个后端重复填 Key 的繁琐。\n  - **一脉相承的深度对话与完整会话操控**：外部 Agent 对话完整复用 DSH 原生的工具分组、折叠轮次、脚注、改动卡片、审批卡、提问卡与活动条，并在此基础上原生提供：**模型选择、权限模式、推理强度（Effort）、斜杠命令（未开聊前即可预览选用）、计划审阅（Plan Review）、子代理谱系树与代理间消息、后台任务、目标（Goals）、MCP 开关、上下文压缩（Compact）、会话重命名、用量与额度限速查询、运行中插话或排队发送，以及「换个 Agent 接着做」无缝交接**。\n  - **独立主机终端与后台保活**：在非 DSH 对话中也能直接按工作目录打开主机终端；侧边栏随所选引擎自动列出对应后端的历史对话，切出 App 后会话继续在主机端持续运行不中断。\n- **电脑端独立 Agent 主机一键部署（不装 DSH 也能用）。**\n  - 手机通过 SSH 连上任意电脑后，可直接在 App 内一键安装并后台拉起独立 Agent 主机，无需先在电脑配置 DSH 环境，并支持按电脑独立开关。\n  - **服务级稳定守护**：已安装的独立主机支持**开机自启**、**异常崩溃自动拉起**以及**空闲时自动更新（新版拉起失败自动回滚上一版本）**，长期挂机省心可靠。\n- **内置引擎升级至 DSH `0.3.0-rc.2`。**\n  - 全面升级内置 DSH 运行时至 `0.3.0-rc.2`（Android 运行时升至 `r17`），同步更新官方插件槽位目录及 Android / iOS / 鸿蒙三端兼容基线，完整承接最新内核生态。\n- **全平台灵动岛与会话完成/失败通知体系。**\n  - 统一 **iOS ActivityKit 灵动岛**、**Android 16 实时更新**、**小米 HyperOS 焦点通知** 与 **App 内横幅** 的全生命周期体验：多会话并发状态更精准，等待审批实时突出提醒，锁屏隐私策略保持一致。\n  - 细分会话「完成」与「失败」提醒通道并杜绝重复响铃，通知设置页新增状态诊断、权限引导与**「发送测试通知」**按钮，一测便知当前系统通知是否就绪。\n- **悬浮桌宠体验全面进阶。**\n  - **结果提醒更醒目**：桌宠悬浮在 App 外时，任务完成或出错的气泡现在自带弹性回弹与二次轻顶提示，配合通知级完成/出错音效与清晰震动（完成两下、出错三下），且气泡至少停留 15 秒，不再轻易错过（完整遵守系统静音/勿扰与 App 内声音触感开关）。\n  - **鲜活待机、点按唤醒与贴边探头**：变淡状态下动画不再冻结（像素宠物照播待机小动作、伙伴维持柔和帧率），点按/拖拽/长按悬浮窗都能把她叫醒，切出 App 后延长至 5 分钟未碰才入睡；新增**「闲着时变淡」**开关，空闲 30 秒时像素宠物与伙伴均会自动缩进贴边一半探头张望。\n- **自定义 MCP 高级设置全面原生化。**\n  - 无论是主机自带、手动新增还是导入的 MCP 服务器，现在全部可在 App 原生界面配置**工具加载方式、启动/调用/关闭超时、断线重连策略**以及 OAuth 服务器超时项；清空重连子项时精准回退默认值，真正告别切网页改配置。\n\n**优化**\n\n- **第二轮全栈性能、温控与续航专项优化。**\n  - 精细收紧息屏唤醒锁持有范围（仅在安装、启动、活跃对话、手机任务与下载期持有），消除空闲常驻耗电与 120 Hz 锁频开销。\n  - 大幅降低本机直连与远程连接的无效空轮询频率，隐藏状态下的 WebView 与 3D 舞台自动暂停渲染，同步压低酒馆大角色卡的堆内存驻留——手机发热、掉帧、续航与冷启动速度全面跃升。\n- **按马达档位定制触感与动效仪式感。**\n  - **智能分档马达触感**：自动识别线性马达与转子马达，线性马达尽享输出轻震、工具流转与滑块每格清脆刻度；转子马达保留干净利落的点按、开关与完成单震，不再糊成一片嗡嗡声。同时为常用控件、底部弹窗下拉过关闭线与下拉刷新越线补齐精准越限触感。\n  - **边缘渐隐与完成打勾体验**：加载百分比、热力图计数等滚动数字与横向滚动标签条新增边缘柔和渐隐与微动态模糊；环境准备、更新校验、插件/模型/工坊下载安装、DeepSeek 导入与分享保存完成打勾时，同步奉上清脆的「完成」音效与先轻后重完成震动。\n  - **更顺手的聊天输入框**：合并语音与发送键，为 `+` 键环绕实时**上下文占用环**（展开面板直观查看已用容量）；宽屏/横屏编辑多行草稿时自动铺满整行宽度、功能键自动排至下方，输入长指令更舒展。\n\n**修复**\n\n- **远程主机与多后端兼容加固。** Windows 远程主机托管启动全面改走 Git Bash，彻底规避命令行转义异常；旧版 Claude Code 兼容借用 MCP 服务，且单个后端启动失败不再影响整台主机运行；鸿蒙远程后台保活补齐 `submode` 并默认开启。\n- **日常对话与伴生细节修复。** 新建对话不再被失效的默认预设卡住，请求失败时可展开查看原始错误信息；切换模型后即时清理旧的伴生辅助能力缓存；读取不到自定义渠道时给出更准确的提示；strict 模式下新建记忆不再因空字符串可选参数失败。\n\n再次感谢大家一路以来的反馈与陪伴！如果你喜欢 `2.0.0` 带来的新体验，别忘了去 [GitHub 点一颗 Star](https://github.com/ccch1mneyyy/dsh-go) 或分享给身边的朋友～\n\n**English**\n\nWelcome to **DSH Go `2.0.0`** — our biggest milestone release yet! DSH Go evolves from a mobile DSH client into a **unified mobile multi-ag…",
+          "downloadURL": "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v2.0.0/dsh-go-2.0.0-ios-unsigned.ipa",
+          "size": 166595323,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "1.9.2",
+          "buildNumber": "1",
+          "date": "2026-12-13T19:56:03Z",
+          "localizedDescription": "**手机安装：只需下载 [`dsh-go-1.9.2-arm64.apk`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v1.9.2/dsh-go-1.9.2-arm64.apk)。**\n\n`update.json` 和 `SHA256SUMS` 供自动更新与校验使用，无需手动下载。GitHub 自动生成的 Source code 是源码包，不是安装包。\n\n**Install on your phone: download [`dsh-go-1.9.2-arm64.apk`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v1.9.2/dsh-go-1.9.2-arm64.apk).**\n\n`update.json` and `SHA256SUMS` support automatic updates and verification. You do not need to download them manually. GitHub's Source code archives are not installers.\n\n⭐ 喜欢 DSH Go 的话，[给仓库点个 Star](https://github.com/ccch1mneyyy/dsh-go) 支持一下 · Like DSH Go? [Star the repository](https://github.com/ccch1mneyyy/dsh-go) — it really helps.\n\n**中文**\n\n这是 `1.9.1` 之后的修复版：远程连接切换网络后能自己恢复；升级后因残留锁起不来的剩余几种情况也能自动处理；MCP 服务器和连接器账号的设置全部搬进了 App。如果 DSH Go 帮到了你，欢迎去 [GitHub 给仓库点一颗 Star](https://github.com/ccch1mneyyy/dsh-go) 支持一下！\n\n**新功能**\n\n- **MCP 和连接器全部在 App 里设置。** 主机设置里的 MCP 服务器现在也能在 插件 → 连接器与 MCP 里直接添加和编辑，包括**工具加载方式、各项超时、断线重连**和已有 OAuth 服务器的选项；飞书、钉钉等官方连接器和自定义 OAuth 服务器的**账号**可以在各自的页面里直接连接、取消或退出，不再跳转网页版。\n\n**修复**\n\n- **切换网络后远程连接自动恢复。** 远程连接用着时把 Wi-Fi 切到移动数据，断开后不会再停住不动，会自己退避重连并恢复对话同步。\n- **升级后引擎卡在残留锁上的剩余情况。** 手机重启后进程号被别的程序复用、以及 DSH `0.2.2` 留下的旧格式锁，现在都能被识别并接管，本机引擎不会再一直等到超时；安全模式里「恢复上次可用配置」也能读懂新的锁记录。\n\n**English**\n\nA fix release following `1.9.1`: remote connections now recover on their own after a network switch, the remaining stale-lock cases that kept the engine from starting after an upgrade are handled automatically, and MCP server and connector account settings now live entirely in the app. If DSH Go helps you, please consider [giving the repository a Star on GitHub](https://github.com/ccch1mneyyy/dsh-go)!\n\n**New Features**\n\n- **MCP and connectors, fully in the app.** MCP servers from the host settings can now be added and edited in **Plugins → Connectors & MCP**, including **tool loading, timeouts, reconnection**, and options for existing OAuth servers. **Accounts** for official connectors such as Feishu and DingTalk, and for custom OAuth servers, can be connected, cancelled, or signed out right on their own pages, with no trip to the web UI.\n\n**Fixes**\n\n- **Remote connections recover after a network switch.** Switching from Wi-Fi to mobile data during a remote session no longer leaves the connection stuck; it backs off, reconnects, and resumes syncing.\n- **Remaining stale-lock cases after upgrading.** Locks whose process ID was reused after a phone restart, and old-format locks left by DSH `0.2.2`, are now recognized and taken over, so the local engine no longer waits until it times out; **Restore last working configuration** in safe mode also understands the new lock record.",
+          "downloadURL": "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v1.9.2/dsh-go-1.9.2-ios-unsigned.ipa",
+          "size": 159356049,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "1.9.1",
+          "buildNumber": "1",
+          "date": "2026-12-13T18:09:58Z",
+          "localizedDescription": "**手机安装：只需下载 [`dsh-go-1.9.1-arm64.apk`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v1.9.1/dsh-go-1.9.1-arm64.apk)。**\n\n`update.json` 和 `SHA256SUMS` 供自动更新与校验使用，无需手动下载。GitHub 自动生成的 Source code 是源码包，不是安装包。\n\n**Install on your phone: download [`dsh-go-1.9.1-arm64.apk`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v1.9.1/dsh-go-1.9.1-arm64.apk).**\n\n`update.json` and `SHA256SUMS` support automatic updates and verification. You do not need to download them manually. GitHub's Source code archives are not installers.\n\n⭐ 喜欢 DSH Go 的话，[给仓库点个 Star](https://github.com/ccch1mneyyy/dsh-go) 支持一下 · Like DSH Go? [Star the repository](https://github.com/ccch1mneyyy/dsh-go) — it really helps.\n\n**中文**\n\n这是 `1.9.0` 之后的快速增强与稳定版本：在 App 原生界面补齐了自定义 MCP 服务器管理与 7 大官方连接器支持，并全面加固了升级至 DSH `0.3.0-rc.1` 后的配置迁移、安全恢复与手机操控体验。如果 DSH Go 帮到了你，欢迎去 [GitHub 给仓库点一颗 Star](https://github.com/ccch1mneyyy/dsh-go) 支持一下！\n\n**新功能**\n\n- **原生管理自定义 MCP 服务器与 7 大官方连接器。** 插件 → 连接器与 MCP 页面现已支持直接在 App 内**添加、编辑、开关、删除自定义 MCP 服务器**，并支持一键从 **Codex / Claude Code** 导入配置（首次使用自动开启连接器插件包）；同步原生接入**飞书、企业微信、钉钉、腾讯会议、Notion、腾讯文档、Linear** 7 款官方连接器的安装、开关与插件详情页；远程模式同步放行连接器与插件包安装接口。\n- **补齐 DSH 0.3 引擎与界面设置。** 引擎与界面设置新增 **人设前后缀、个性化推荐卡片、折叠回复、并发上传数** 等 DSH 0.3 选项；网页版跳转可直接定位至插件页的连接器标签。\n- **三端新增「停用第三方插件并重启」一键恢复。** Android、iOS 与鸿蒙的安全模式与引擎启动异常卡片新增一键停用第三方插件并重启恢复（自动保护核心内置插件），排障更省心。\n\n**稳定性与升级体验优化**\n\n- **升级配置平滑迁移与启动顺畅度提升。** 升级至 DSH `0.3.0-rc.1` 时自动迁移历史废弃配置键，并在运行时自动接管已过期的残留写入锁，跨版本升级或异常退出后引擎重启更顺畅。\n- **手机操控与后台屏自愈优化。** 进程意外退出留下未完成手机任务时不再拦截后续操控，仅在 **设置 → 手机操控** 顶部清晰提示上次中断的时间、工具与动作并支持一键确认清除；后台屏清理遇异常时在下次调用自动重试回收旧屏并平滑恢复，不重放旧动作。\n\n**English**\n\nA fast feature and stability update following `1.9.0`, bringing full native management for custom MCP servers and 7 official connectors alongside smoother DSH `0.3.0-rc.1` upgrade migration, one-tap safe recovery, and phone control resilience. If DSH Go helps you, please consider [giving the repository a Star on GitHub](https://github.com/ccch1mneyyy/dsh-go)!\n\n**New Features**\n\n- **Native custom MCP servers & 7 official connectors.** Manage **custom MCP servers** directly in **Plugins → Connectors & MCP** (add, edit, toggle, delete, or import from **Codex / Claude Code**, with automatic connector bundle activation on first use), plus native install, toggle, and plugin detail views for **Feishu, WeCom, DingTalk, Tencent Meeting, Notion, Tencent Docs, and Linear**; DSH Remote now also routes connector and bundle install endpoints.\n- **More DSH 0.3 settings.** Added DSH 0.3 options including **persona prefix/suffix, personalized recommendation cards, collapsible replies, and concurrent upload count**; web deep links can now land directly on the Connectors tab.\n- **One-tap \"Disable third-party plugins and restart\" across all platforms.** Android, iOS, and HarmonyOS safe-mode and startup recovery cards now offer one-tap recovery that disables third-party plugins while preserving core bundles.\n\n**Stability & Upgrade Improvements**\n\n- **Smoother upgrades to DSH `0.3.0-rc.1`.** Automatically migrates deprecated pre-0.3 config keys on startup and safely takes over expired stale writer locks, keeping upgrades and post-crash restarts reliable.\n- **Self-healing phone control & background displays.** Interrupted phone tasks from an earlier process no longer block new runs—they show as a clear dismissible notice (with timestamp, tool, and action) at the top of **Settings → Phone control**; failed background-display cleanups now retry and recover automatically on the next request without replaying prior actions.",
+          "downloadURL": "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v1.9.1/dsh-go-1.9.1-ios-unsigned.ipa",
+          "size": 163956642,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "1.9.0",
+          "buildNumber": "1",
+          "date": "2026-12-13T13:04:37Z",
+          "localizedDescription": "**手机安装：只需下载 [`dsh-go-1.9.0-arm64.apk`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v1.9.0/dsh-go-1.9.0-arm64.apk)。**\n\n`update.json` 和 `SHA256SUMS` 供自动更新与校验使用，无需手动下载。GitHub 自动生成的 Source code 是源码包，不是安装包。\n\n**Install on your phone: download [`dsh-go-1.9.0-arm64.apk`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v1.9.0/dsh-go-1.9.0-arm64.apk).**\n\n`update.json` and `SHA256SUMS` support automatic updates and verification. You do not need to download them manually. GitHub's Source code archives are not installers.\n\n⭐ 喜欢 DSH Go 的话，[给仓库点个 Star](https://github.com/ccch1mneyyy/dsh-go) 支持一下 · Like DSH Go? [Star the repository](https://github.com/ccch1mneyyy/dsh-go) — it really helps.\n\n**中文**\n\n这是一次重磅大版本升级：DSH Go 正式全面适配 **DSH `0.3.0-rc.1`** 引擎，带来时间线与时间脉络、连接器与 MCP、远程执行主机、可视化交互卡片与 HTML 小应用、全屏编辑与按住说话、自定义对话字号以及「来过的日子」年度热力图等数十项新功能与深度体验打磨。如果 DSH Go 帮到了你，欢迎去 [GitHub 给仓库点一颗 Star](https://github.com/ccch1mneyyy/dsh-go) 支持一下，让更多人发现它！\n\n**新功能**\n\n- **内置引擎全面升级至 DSH `0.3.0-rc.1`。** Android、iOS 与鸿蒙三端引擎均升级至 **DSH `0.3.0-rc.1`**（Android 运行时同步升级 Node.js `24.22.3` 与 Termux proot `5.1.107.105`），完整支持 0.3 协议与 150 项官方插槽目录，同时保持对 `0.2.x` 旧版远程主机的向下兼容；生图生视频插件同步升级至 `@ccch1mneyyy/dsh-media@0.3.3`，鸿蒙本机命令行工具（`sort`、`head`、`tail`、`rg`、`git`、`wc` 等）兼容度进一步提升。\n- **时间线与「时间脉络」过程干预。** 在 DSH 0.3.0 主机上运行多步任务时，输入框上方常驻**时间线**进度条。点开可在**任务**与**时间脉络**两栏自由切换：将阶段报告、任务演进与讨论按时间轴归簇呈现（支持按类型筛选、钻取任务详情与报告详情、查看层级/进度/权重/工作时长与工具调用次数）；支持直接对单个任务或整个计划点**暂停 / 恢复**、调整**优先级**，或在任务与报告上发送**留言**，DSH 会在安全节点读取并回应。\n- **连接器与 MCP、按对话开关团队与远程执行主机。**\n  - **连接器与 MCP**：插件页新增集中入口，统一查看飞书、钉钉、Notion 等官方连接器登录账号与主机 MCP 服务器状态（工具数、授权与凭据状态），支持一键**测试连接**与**重启**。\n  - **按对话开关团队模式**：智能体团队页支持针对当前对话单独**开启**或**关闭团队模式**，关闭后完整保留已有队友与任务板。\n  - **执行在（执行主机）**：对话中可直接指定工具与文件读写运行在本机还是已保存的 SSH 远程电脑及目标目录，打通跨机协同。\n  - **从 DeepSeek 导入对话、重启后恢复与已登录设备**：工作区菜单支持直接从主机已登录的 DeepSeek 账号导出并导入历史对话（或导入官方导出 ZIP）；主机重启后顶部横幅一键**重启后恢复**中断的对话；远程主机页可查看并远程踢出**已登录的设备**；账号与主机重要提醒顶部卡片直达。\n- **可视化回复、交互卡片与 HTML 小应用。** 聊天回复全面支持边写边出的交互卡片：可当场拖动重算的**计算器**、**函数图**、**小测验**、**表单**、支持 Android 后台到点提醒的**计时器**、**待办清单**，以及直接在聊天里运行的 **HTML 小应用**；同步新增多种图表类型，图表与表格支持点击全屏放大、长按存图/分享/复制数据；AI 输出完整 ```` ```html ```` 代码块时可直接内嵌预览，页面报错支持一键让 AI 修复。\n- **全屏编辑、按住说话、自定义对话字号与年度热力图。** 长按加号松手即可展开全屏编辑，保留原有输入栏简洁布局；新增**按住说话**与草稿选区语音听写；外观设置支持自定义 **8–32** 对话字号；抽屉「来过的日子」新增**「过去一年的对话」热力图**，一眼回顾全年相伴足迹。\n\n**性能与体验优化**\n\n- **远程连接多网关对齐与长会话体验提升。** 全面对齐 DSH Remote 多网关路由、会话控制、上下文压缩、远程语音设置与媒体传输；酒馆生成长回复时补偿倒序列表高度、稳稳保持当前阅读位置不再自动拉回底部；修复失败回合支持直接点击继续/重试，文件搜索遇不可读目录清晰提示「结果不全」。\n- **伙伴小屋、门廊与视觉细节全面打磨。** 伙伴小屋在记忆前进时保持完整会话不丢上下文；悬浮伙伴遵循像素宠物外观；门廊进一步增强推理模型起草名片与串门的兼容性，优化抗系统时间跳变、信箱等待与多端稳定性；修复 Android 折叠胶囊灰块与右侧按钮阴影硬边，优化提问卡草稿、工作区搜索与鲸屿触感；同步更新中英与鸿蒙内置使用说明。\n\n**English**\n\nThis major release upgrades DSH Go across all platforms to **DSH `0.3.0-rc.1`**, bringing Timeline & Activity Stream controls, Connectors & MCP management, remote execution hosts, streaming interactive cards and in-chat HTML mini-apps, full-screen composer editing, push-to-talk dictation, custom chat font sizing, and a past-year conversation heatmap. If DSH Go helps you, please consider [giving the repository a Star on GitHub](https://github.com/ccch1mneyyy/dsh-go) so more people can discover it!\n\n**New Features**\n\n- **Bundled engine upgraded to DSH `0.3.0-rc.1`.** Android, iOS, and HarmonyOS all move to **DSH `0.3.0-rc.1`** (with Android updating to Node.js `24.22.3` and Termux proot `5.1.107.105`), adopting the 0.3 protocol and 150-entry official slot catalog while staying compatible with `0.2.x` remote hosts. Media generation updates to `@ccch1mneyyy/dsh-media@0.3.3`, and HarmonyOS built-in shell commands (`sort`, `head`/`tail`, `rg`, `git`, `wc`, and more) gain broader compatibility.\n- **Timeline & Activity Stream controls.** Multi-step runs on DSH 0.3.0 hosts display a live **Timeline** bar above the composer. Switch between **Tasks** and the chronological **Activity Stream** (clustering periodic reports, task revisions, and notes with type filters and drill-down task/report detail pages), **Pause** or **Resume** individual tasks or the whole plan at…",
+          "downloadURL": "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v1.9.0/dsh-go-1.9.0-ios-unsigned.ipa",
+          "size": 163855681,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "1.8.2",
+          "buildNumber": "1",
+          "date": "2026-12-10T17:53:03Z",
+          "localizedDescription": "**手机安装：只需下载 [`dsh-go-1.8.2-arm64.apk`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v1.8.2/dsh-go-1.8.2-arm64.apk)。**\n\n`update.json`、`SHA256SUMS` 和增量包 `*.dshdelta` 供自动更新与校验使用，无需手动下载。GitHub 自动生成的 Source code 是源码包，不是安装包。\n\n**Install on your phone: download [`dsh-go-1.8.2-arm64.apk`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v1.8.2/dsh-go-1.8.2-arm64.apk).**\n\n`update.json`, `SHA256SUMS` and the `*.dshdelta` patches support automatic updates and verification. You do not need to download them manually. GitHub's Source code archives are not installers.\n\n⭐ 喜欢 DSH Go 的话，[给仓库点个 Star](https://github.com/ccch1mneyyy/dsh-go) 支持一下 · Like DSH Go? [Star the repository](https://github.com/ccch1mneyyy/dsh-go) — it really helps.\n\n**中文**\n\n这一版迎来重磅升级：伙伴串门现在支持跨手机真实对聊并写进各自记忆，还带来「精简模式」、纸面鲸屿分享卡片、双源插件市场与双列创意工坊改版、对话轨迹直跳轮次、轻点消息查看时间以及官方渠道安全提示。如果 DSH Go 帮到了你，欢迎去 [GitHub 给仓库点一颗 Star](https://github.com/ccch1mneyyy/dsh-go) 支持一下，让更多人发现它！\n\n**新功能**\n\n- **伙伴门廊真实对聊与串门记忆。** 派她出门串门时，两位伙伴现在会在各自手机上用各自的模型你来我往聊满 4 句（打招呼 → 邻居回话 → 再聊一句 → 邻居送别），消息通过加密盲信箱异步传递，双方手机无需同时在线；若对方版本较旧、关闭了亲自接待、开启深潜模式或超过一天未回话，本机仍会优雅收尾并送达兼容旧版的明信片。门廊「正在串门」实时逐句浮现对话与当前轮次状态（等待对方回话 / 正在想下一句），串门结束后双方伙伴还会用各自口吻把这次串门记进记忆里（邻居的话以引用区分，手动删掉的记忆不会重新回来）。门廊设置同步新增**「她自己接待客人」**（默认开启）与**「串门时可以聊起你们的事」**（默认关闭，开启后会挑一件最近的小事并在脱敏隐私后聊起）。\n- **精简模式：按需收起用不上的功能。** 首次运行选好本机或远程主机后，新增「要精简一点吗？」引导：可保持完整体验不变，也可勾选收起暂时用不上的功能（伙伴小屋、酒馆、桌宠、鲸屿卡片、社区），随时都能在 **设置 → 界面 → 精简模式** 中单项开启或恢复（老用户升级后默认保持原有界面不变）。收起后对应入口会从侧栏、模式面板、设置首页、全部功能与新对话小技巧中隐去；收起伙伴小屋时同步停掉主动提醒与前台门廊同步，聊天与记忆完好保留，放回即无缝续接。\n- **纸面鲸屿卡片与更精致的 3D 盒庭界面。** 鲸屿分享卡片全新重绘为 3:4 纸面海报：双线边框与四角星标、衬线体小屋名与光影地平线、透明底立体盒庭剪影、每座主题小屋专属短句、带仓库二维码的齿孔邮票，以及底部 `@handle | 日期 | 相伴天数` 落款；内置 6 种主题纸色，分享面板中可自由切换。3D 盒庭界面同步精修为统一衬线标题、单行底部控件（机位预设与三款手绘光影图标）、浅色 Star 按钮与更柔和的加载过渡，截卡后自动恢复实时画面的泛光分辨率。\n- **双源插件市场与创意工坊双列改版。** 插件市场升级为互不阻塞的 **DSH Go 市场** 与 **社区目录** 双视图，覆盖 10 大分类、18 个多选标签并收录 113 款插件；新增安装量统计、点赞、多维度排序（默认 / 热门 / 最多安装 / 最多赞 / 最新）以及无需登录即可匿名参与的「大家怎么看」口碑短签，详情页清晰展示原生适配能力与风险标注。创意工坊焕新为双列视觉网格，支持分类排序、创作者里程碑徽章、**主题包免落盘全 App 实时预览**（退出自动还原、满意一键安装）以及离线也可导出的**桌搭分享码**。\n- **对话轨迹直跳聊天轮次与点消息看时间。** 对话详情的「轨迹」升级为轮次目录：每张轮次卡片显示开始时间，已结束轮次默认折叠、仅展开进行中的一轮；点卡片可直接跳回聊天里那一轮（支持自动加载更早历史并以落点高亮提示），点击右侧箭头区域可独立展开或收起步骤。聊天中轻点任意消息即可在下方展开它的发送时间（AI 回复同步显示模型名），再点收起，且不影响双击选词、长按选字与链接/按钮点击。\n- **官方下载渠道与防投毒提示页。** 首次启动与升级后新增「认准官方下载渠道」安全提示页，明确列出唯一官方 GitHub 仓库（`github.com/ccch1mneyyy/dsh-go`）、官方网站（`go.chimneys.ai`）与作者本人主页，提醒防范盗版站点与篡改安装包。\n\n**体验优化与稳定加固**\n\n- **伙伴门廊体验升级与全面加固。** 同一枚结契码在 30 分钟有效期内现在可连续接待多位好友，并实时列出通过该码结邻的对象；邻居达到 6 位及以上时自动出现搜索栏，支持在详情卡片或长按列表项一键置顶常用邻居。任意一方重装 App 后，保存过的邻居只需重扫新结契码即可无缝修复结契；安全存储丢失后的身份与手账恢复更加可靠。同步增强第三方模型对包裹式与思考前缀 JSON 回复的解析及异常字符重试，对方繁忙或限流时清晰提示，切换伙伴或取消串门时立即中止在途请求，并修复纯数字 GitHub 用户名生成首张名片受阻、名片草稿保存失败卡态等细节问题，进一步减少无谓扫描。\n- **市场缓存、工坊投稿与使用说明完善。** 插件市场自动修复异常 304 缓存并串行化落盘，刷新仅作用于当前视图；工坊未完成投稿支持撤回，下载链接刷新失败的反馈更明确；用户使用说明（含鸿蒙版与内置指南技能）同步更新并独立整理伙伴小屋、门廊与鲸屿章节。\n\n**English**\n\nThis release introduces real cross-phone companion conversations with shared visit memories, alongside Slim Mode, redesigned paper-style Whale Island share cards, a dual-source Plugin Market and 2-column Creative Workshop, turn-jumping from Session Trajectory, tap-to-view message timestamps, and an official-channels safety notice. If DSH Go helps you, please consider [giving the repository a Star on GitHub](https://github.com/ccch1mneyyy/dsh-go) so more people can discover it!\n\n**New Features**\n\n- **Real cross-phone Porch conversations & visit memories.** When she visits a neighbor, each phone now writes its own companion's lines using its own model across a four-line exchange (greeting → reply → follow-up → farewell) over encrypted async mail, so both phones don't need to be online at once; if the neighbor is on an older version, has hosting off, is hidden, or doesn't reply within a day, her own phone completes the visit and still delivers a compatible postcard. The Porch shows live progress as each line arrives (\"Waiting for … to reply\", \"… is thinking what to say\"), and when a visit ends each companion remembers it in her own voice with the neighbor's words kept as quotes (deleted m…",
+          "downloadURL": "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v1.8.2/dsh-go-1.8.2-ios-unsigned.ipa",
+          "size": 139341970,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "1.8.1",
+          "buildNumber": "1",
+          "date": "2026-12-10T01:14:53Z",
+          "localizedDescription": "**手机安装：只需下载 [`dsh-go-1.8.1-arm64.apk`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v1.8.1/dsh-go-1.8.1-arm64.apk)。**\n\n`update.json`、`SHA256SUMS` 和增量包 `*.dshdelta` 供自动更新与校验使用，无需手动下载。GitHub 自动生成的 Source code 是源码包，不是安装包。\n\n**Install on your phone: download [`dsh-go-1.8.1-arm64.apk`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v1.8.1/dsh-go-1.8.1-arm64.apk).**\n\n`update.json`, `SHA256SUMS` and the `*.dshdelta` patches support automatic updates and verification. You do not need to download them manually. GitHub's Source code archives are not installers.\n\n⭐ 喜欢 DSH Go 的话，[给仓库点个 Star](https://github.com/ccch1mneyyy/dsh-go) 支持一下 · Like DSH Go? [Star the repository](https://github.com/ccch1mneyyy/dsh-go) — it really helps.\n\n**中文**\n\n1.8.0 的修复版：只配了第三方模型也能用门廊和酒馆了，动态壁纸和伙伴小屋的显示也顺手理顺。如果 DSH Go 帮到了你，欢迎去 [GitHub 给仓库点一颗 Star](https://github.com/ccch1mneyyy/dsh-go)。\n\n**修复**\n\n- **门廊串门不再只认 DeepSeek 官方 Key。** 替她草拟外出名片、派她串门和回访，现在都跟着「她的模型」走：完整模式下用她这个会话绑定的模型，本机引擎里配的第三方服务商也可以；没有会话时才用手机上的 DeepSeek Key。连不上本机引擎时提示离线，不再误报「先在设置里配好模型」。\n- **酒馆直接用 App 里配好的第三方模型。** 酒馆还在 DeepSeek 官方渠道、又没填 Key 时，会把本机引擎里已经配好的 OpenAI 兼容服务商（连同手机上存的 Key 和请求头）加成酒馆渠道并切换过去，不用再配一遍；远程主机上的服务商不会自动接入。没有可用的服务商时，提示改为「还没配模型」，可以选填 DeepSeek Key，也可以添加任意渠道。\n- **动态壁纸下底栏不再有接缝。** 视频壁纸时，聊天底栏上方那条一像素的暗线去掉了，底栏和壁纸自然过渡。\n- **伙伴小屋「她的模型」不再竖排。** 模型名很长时不再把标题挤成一列一个字，名字单行显示、放不下就省略；「厂商/模型」格式里重复的厂商前缀会去掉（`deepseek/deepseek-v4.1-flash` 显示为 `V4.1 Flash`）。\n- **门廊细节加固。** 取消了的名片草稿不再继续请求模型；出门前和手动串门时，会重新核对名片是否已撤回、单个邻居的每日上限；`www.` 链接只在词首识别；信箱确认后少做无谓的重扫。\n\n**English**\n\nA fix release for 1.8.0: the Porch and the Tavern now work with only a third-party model set up, and the video wallpaper and companion room read cleanly. If DSH Go helps you, please consider [giving the repository a Star on GitHub](https://github.com/ccch1mneyyy/dsh-go).\n\n**Fixes**\n\n- **Porch visits no longer need a DeepSeek key.** Drafting her card, sending her visiting and return visits now follow \"Her model\": in Full mode, the model bound to her conversation, third-party providers on the on-device engine included; only without a conversation does it use the phone's DeepSeek key. An engine that can't be reached now reads as offline instead of \"set up a model first\".\n- **The Tavern uses third-party models already set up in the app.** On the built-in DeepSeek channel with no key, the Tavern adds an OpenAI-compatible provider set up on the on-device engine (with the key the phone keeps, and its headers) as a channel and switches to it, so nothing is set up twice; a remote host's providers are not taken automatically. With none available, the banner says no model is set up yet and offers a DeepSeek key or any channel.\n- **No seam above the bar on video wallpapers.** The one-pixel dark line above the chat bar is gone; the bar blends into the wallpaper.\n- **\"Her model\" no longer stacks vertically.** A long model name keeps to one line and is shortened when it doesn't fit, instead of squeezing the title one character per line; a `vendor/model` name drops the vendor when the model's own name repeats it (`deepseek/deepseek-v4.1-flash` shows as `V4.1 Flash`).\n- **Porch hardening.** A cancelled card draft no longer goes on to ask the model; outings and manual visits recheck a withdrawn card and per-neighbor daily caps; `www.` is recognized as a link only at the start of a word; mailbox acknowledgements skip needless rescans.",
+          "downloadURL": "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v1.8.1/dsh-go-1.8.1-ios-unsigned.ipa",
+          "size": 138661208,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "1.8.0",
+          "buildNumber": "1",
+          "date": "2026-12-09T17:41:43Z",
+          "localizedDescription": "**手机安装：只需下载 [`dsh-go-1.8.0-arm64.apk`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v1.8.0/dsh-go-1.8.0-arm64.apk)。**\n\n`update.json` 和 `SHA256SUMS` 供自动更新与校验使用，无需手动下载。GitHub 自动生成的 Source code 是源码包，不是安装包。\n\n**Install on your phone: download [`dsh-go-1.8.0-arm64.apk`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v1.8.0/dsh-go-1.8.0-arm64.apk).**\n\n`update.json` and `SHA256SUMS` support automatic updates and verification. You do not need to download them manually. GitHub's Source code archives are not installers.\n\n⭐ 喜欢 DSH Go 的话，[给仓库点个 Star](https://github.com/ccch1mneyyy/dsh-go) 支持一下 · Like DSH Go? [Star the repository](https://github.com/ccch1mneyyy/dsh-go) — it really helps.\n\n**中文**\n\n这是一次分量很足的大版本更新，带来伙伴「门廊」、3D 鲸屿藏品、小屋全记录玻璃球、Ubuntu 目录共享以及一轮覆盖超长对话、酒馆、高刷续航与界面质感的深度优化。如果 DSH Go 帮到了你，欢迎去 [GitHub 给仓库点一颗 Star](https://github.com/ccch1mneyyy/dsh-go) 支持一下，让更多人发现它！\n\n**新功能**\n\n- **伙伴「门廊」：邻里、串门与明信片。** 伙伴小屋新增第 5 个页签「门廊」，可以按她的名字与设定替她起草「外出名片」（只读人设，不碰聊天与记忆），每一项都支持点哪里改哪里，Star 持有者还会自动带上编号鲸屿印记。通过一次性「结契码」（二维码、口令或 `dshgo://` 链接）即可和朋友结为邻居；选一份伴手礼和一句留言就能派她出门串门，外出期间名牌会实时显示去向，回来后双方都会收到一张明信片，可以翻看它俩的对话、收进手账本、派她回访，或是只读逛逛 TA 的鲸屿。支持调节自主出门频率、单邻每日上限以及一键「深潜模式」隐身；跨设备信件全程采用本地 X25519 + Ed25519 签名与 Noise IK 盲信箱密封，外发文本自动遮蔽手机号、邮箱、链接与本地路径。\n- **鲸屿 3D 盒庭藏品与视觉重做。** 新增离线程序化 3D 鲸屿盒庭藏品与全球顺号发号，每位收藏者都能拥有独一无二的编号岛屿，并可一键导出分享海报（固定总览正面机位，不受系统字号放大变形）。同步重做小屋暮色底色、读图渐变与加载态，修复窗外体积光穿墙与加载期遮挡状态栏的问题；关于页新增 3D 像素观星者铭牌。\n- **伙伴小屋视图记忆与全记录可调玻璃球。** 再次进入伙伴小屋会自动恢复上次选中的视图（舞台 / 半屏记录 / 全屏记录），不用每次反复切换。在全屏记录顶部新增居中「玻璃球」悬浮视窗，框住她的上半身与状态：双击玻璃球回到舞台、下拉切回半屏记录；**长按玻璃球**可单指拖动、双指缩放自定义构图（按不同模型分别记住位置，随时一键复位），展开记录时来源、笔记、地图与工作对话链接均可直接点开，静置时自动降帧省电。\n- **Android Ubuntu 目录共享（SAF）与根目录维护模式。** 在 **设置 → 引擎 → Ubuntu 目录共享** 中，支持通过 Android 存储访问框架（SAF）将 `/root/workspace` 开放给 MT 管理器、Material Files 等外部文件管理器，引擎运行期间即可并发读写，关闭开关后授权立即收回。同时提供「Ubuntu 根目录（维护模式）」，开启后自动停机并锁定启动入口，方便用外部文件管理器直接检修或替换 rootfs 里的配置与系统库，用完关闭即可一键恢复启动。\n- **抽屉「来过的日子」日历与高频效率功能。** 侧边栏顶部新增「来过 N 天」与月度泡泡日历「来过的日子」（带弹性数字滚动与项目 GitHub Star 计数），记录每一次相遇；「网页界面」入口整合进「模式」切换菜单，侧边栏更清爽。聊天中选中任意文字段落可直接点「引用」回复；Android 手机操控支持从 Markdown 导入技能脚本试跑；既有伙伴会话支持一键重绑并平滑接管旧版绑定。\n\n**性能与体验优化**\n\n- **超长对话、冷启动与 120 Hz 高刷续航全面提速。** 重构超长对话（200+ 轮 / 600+ 工具调用）的列表行缓存、消息版本索引与 Markdown 局部缓存，流式输出和回翻历史大幅减少卡顿与重算；引入高刷智能回落机制，无交互时自动过滤空闲光标与桌宠帧让高刷屏顺滑省电，并自动暂停隐藏 WebView、复用液态玻璃滤镜路径、降低浮窗 Live2D 空闲读回频次，在保持原有画质的同时明显降低发热与耗电；并行初始化配置与密钥库、优化 Android 开屏等待与音效缓存、引擎模块按需懒加载并缓存 DNS 解析，冷启动与日常响应更轻快。\n- **酒馆与远程连接深度优化（35+ 项改进）。** 世界书扫描加入 bigram 预筛与按轮缓存，未读楼层按视口裁剪并延迟拷贝变量，跳过未变更画布的重复序列化与正则扫描，长剧情卡滑动和切换更跟手；远程会话控制合并为共享订阅中心，断连重连更稳；集中修复画布与视觉小说阅读位置保持、预设与全局正则异步保存、MVU 启动与续写顺序、快捷回复与音频面板控制以及脚本事件归属问题。\n- **聊天渐进模糊、自定义壁纸材质融合与全新动效细节。** 聊天顶 / 底栏（含新对话空态）改用 Impeller 连续着色器与羽化对齐，滚动时彻底消除消息边缘的模糊硬分界线；修复伙伴小屋底栏切换时液态滑块失效的问题；开启自定义壁纸时自动柔化卡片、行内代码、表格表头、提问输入框与工具/审批井表面，自然透出壁纸色调并保持清晰对比度；在 **设置 → 性能 → 动效细节** 新增可自由开关的克制动效，包括文字扫光、长按发送键弹簧展开玻璃工具栏、可选文字乱序解码（默认关闭）以及回底未读数字滚动与手绘打钩反馈；升级运行时安装页呼吸进度光环，并在升级或重置时隐藏首次引导步骤条。\n- **伙伴记忆、用量统计与多端稳定性加固。** 支持损坏记忆日志逐行恢复，在存储紧张、系统校时、编辑屏幕话术或流式生成中途停止（Gemini / OpenAI / Anthropic）时完整保留记忆与用量记录；优化 `tawcroot` 启动回退与缓存清理、ChatGPT 令牌刷新恢复、手机操控后台收尾清理，以及鸿蒙端本地附件持久化与桌面小组件状态同步。\n\n喜欢 1.8.0 的新功能和优化的话，别忘了去 [GitHub 点颗 Star](https://github.com/ccch1mneyyy/dsh-go) 或安利给身边的朋友，你的每一次支持都是我们持续打磨 DSH Go 的动力！\n\n**English**\n\nThis is a major release packing nearly 200 updates — introducing the Companion Porch, 3D Whale Island collectibles, the adjustable full-log glass ball, Android Ubuntu SAF directory sharing, and a deep round of full-stack performance and visual polish. If DSH Go helps you out, please consider [giving the repository a Star on GitHub](https://github.com/ccch1mneyyy/dsh-go) — it really helps more people discover the project!\n\n**New**\n\n- **Companion Porch: neighbors, visits, and postcards.** Adds the Porch tab to the companion room. Draft an outfit card from her name and persona (never touching your chats or memories) and edit any field in place, with numbered Whale Island stamps for Star holders. Pair with friends using one-time codes, QR codes, or `dshgo://` links, then send her visiting with a small gift and note. Both homes receive a postcard contain…",
+          "downloadURL": "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v1.8.0/dsh-go-1.8.0-ios-unsigned.ipa",
+          "size": 138657614,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "1.7.0",
+          "buildNumber": "1",
+          "date": "2026-12-05T17:22:01Z",
+          "localizedDescription": "**手机安装：只需下载 [`dsh-go-1.7.0-arm64.apk`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v1.7.0/dsh-go-1.7.0-arm64.apk)。**\n\n`update.json` 和 `SHA256SUMS` 供自动更新与校验使用，无需手动下载。GitHub 自动生成的 Source code 是源码包，不是安装包。\n\n**Install on your phone: download [`dsh-go-1.7.0-arm64.apk`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v1.7.0/dsh-go-1.7.0-arm64.apk).**\n\n`update.json` and `SHA256SUMS` support automatic updates and verification. You do not need to download them manually. GitHub's Source code archives are not installers.\n\n⭐ 喜欢 DSH Go 的话，[给仓库点个 Star](https://github.com/ccch1mneyyy/dsh-go) 支持一下 · Like DSH Go? [Star the repository](https://github.com/ccch1mneyyy/dsh-go) — it really helps.\n\n**中文**\n\n**新功能**\n\n- **手机操控快车道与技能脚本回放。** 新增可选的手机操控快车道与本地执行计划：成功跑通的任务流程会自动整理成带参数的技能脚本，可在技能页查看、编辑并直接回放；支持把 OCR 识别到的文字区域作为可点目标，在等待页面时本地自动关闭已记住的弹窗，并记住各应用已验证的页面特征。\n- **语音通话后台与锁屏保持。** Android、iOS、鸿蒙三端均支持在语音通话期间切到后台或锁屏后继续保持通话、字幕恢复与远程流式连接。\n- **伙伴小屋重塑与看屏陪伴升级。** 重塑伙伴小屋界面与动效，支持自定义外观背景；可在小屋内直接悬浮展开聊天并切换模型；细化看屏陪伴控制项，看屏吐槽会留存在对话里并进入长期记忆，便于后续接着聊。\n- **对话消息原地切换版本。** 对话中重新生成或编辑重发消息时，可直接在原位置切换不同版本，不用重开分支。\n- **内联读图预览与富文件预览。** 工具读取图片时，对话流支持内联预览，折叠工具组与回合摘要右侧显示微缩图条；文件预览现已支持直接渲染网页与 SVG、播放音视频以及浏览 ZIP 压缩包目录。\n- **自定义主题工作室升级。** 新增 4 种背景渐变模式、交叉/波浪纹理、浮起表面预设、渐变用户气泡、玻璃助手卡片、渐隐分割线和气泡最大宽度，编辑器加入撤销、模板、随机配色与和谐调色，并打磨全部 5 套内置主题的明暗对比度。\n- **独立内测包与更新通道（DSH Run）。** 新增可与正式版并存的独立内测版构建（包名后缀 `.run`）与专属更新通道，后续内测版可直接在应用内接收内测更新。\n\n**改进与修复**\n\n- **域名迁移至 `chimneys.ai`。** 官网、分享页、创意工坊与自有下载更新源统一切换至 `go.chimneys.ai` 与 `dl.chimneys.ai`，同时保留旧版插件深链兼容。\n- **动态壁纸、界面动效与触感。** 修复动态壁纸预览黑屏、起播延迟和无缝循环；提纯深色玻璃材质、消缝高频动效并统一按压手感；界面音效改为跟随媒体音量，线性马达改用机型原生点按，并修复晚到停止后残留排队震动。\n- **手机操控交互与稳定性。** 收窄确认弹窗触发范围（搜索提交等不再重复确认，仅在真实发送、支付或删除前询问，任务授权空闲保留 30 分钟）；修复 Android 17 后台虚拟屏启动、后台任务复用与 OCR 敏感区域局部遮罩；内置 PRoot 升级至 `5.1.107.104`。\n- **看屏记忆与悬浮聊天。** 视觉读屏失败时自动回落纯文本；修复悬浮聊天回复在看屏吐槽上反复循环、锁屏期间保持安静以及精确遗忘逻辑。\n- **稳健性细节。** 修复消息草稿写前恢复、损坏备份清单拒收、SSH 凭据读取失败保护、托管分享请求超时中止以及跨夏令时日期标签偏差。\n\n**验证情况**\n\n这版改动已通过 CI 全量自动化测试（Flutter 分片、Dart 包、Android JVM 单测、运行时与记忆回放、iOS 模拟器引擎冒烟与归档校验、鸿蒙 ArkTS 编译检查），尚未在所有机型上逐项实机验收；手机操控快车道、各厂商系统下的后台语音保活、iOS / 鸿蒙侧载安装以及新域名应用内覆盖升级以实机为准。\n\n**English**\n\n**New**\n\n- **Phone-control fast lane and scripted skill replay.** Added an opt-in fast lane and typed local execution plans: successful phone tasks compile into parameterized skill scripts that you can inspect, edit and replay from the Skills page. Recognized OCR text regions can be tapped directly, remembered per-app pop-ups close locally during waits, and verified page features are reused per app.\n- **Background and lock-screen voice calls.** Android, iOS and HarmonyOS now keep active voice calls running in the background and with the screen locked, including subtitle recovery and remote streaming keep-alive.\n- **Redesigned companion room and screen-watching upgrades.** Refreshed the companion room UI and animations with customizable backgrounds, added in-room overlay chat with model switching, polished screen-watching controls, and turned screen remarks into lasting chat context and shared memories.\n- **In-place message version switching.** Regenerated or edited-and-resent messages can now be switched right in place without forking the thread.\n- **Inline image-read previews and rich file preview.** Tool image reads now preview inline in the chat stream with thumbnail strips on collapsed tool groups and turn summaries. File preview now renders web pages and SVG, plays audio and video, and lists ZIP archives.\n- **Expanded Theme Studio.** Added four backdrop gradient modes, cross/waves patterns, elevated surface presets, gradient user bubbles, glass assistant cards, fade dividers, configurable bubble width, plus undo, templates, randomizer and harmonize tools, along with refined light/dark contrast across all five built-in presets.\n- **Standalone preview track (`DSH Run`).** Added a side-by-side preview build (`.run` package ID) with its own dedicated in-app update feed so test builds can self-update independently of stable releases.\n\n**Improvements & Fixes**\n\n- **Migrated domains to `chim…",
+          "downloadURL": "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v1.7.0/dsh-go-1.7.0-ios-unsigned.ipa",
+          "size": 137297465,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "1.6.0",
+          "buildNumber": "1",
+          "date": "2026-11-30T17:00:12Z",
+          "localizedDescription": "**手机安装：只需下载 [`dsh-go-1.6.0-arm64.apk`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v1.6.0/dsh-go-1.6.0-arm64.apk)。**\n\n`update.json`、`SHA256SUMS` 和增量包 `*.dshdelta` 供自动更新与校验使用，无需手动下载。GitHub 自动生成的 Source code 是源码包，不是安装包。\n\n**Install on your phone: download [`dsh-go-1.6.0-arm64.apk`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v1.6.0/dsh-go-1.6.0-arm64.apk).**\n\n`update.json`, `SHA256SUMS` and the `*.dshdelta` patches support automatic updates and verification. You do not need to download them manually. GitHub's Source code archives are not installers.\n\n⭐ 喜欢 DSH Go 的话，[给仓库点个 Star](https://github.com/ccch1mneyyy/dsh-go) 支持一下 · Like DSH Go? [Star the repository](https://github.com/ccch1mneyyy/dsh-go) — it really helps.\n\n**中文**\n\nDSH Go 公测满一个月啦！这一个月发了 20 多个版本，谢谢每一位用它、给它提意见的朋友。这是满月纪念版。\n\n**新功能**\n\n- **满月纪念。** 更新后会弹一次感谢和求 Star 的小卡片（只弹一次，12 月 14 日后不再出现）。如果 DSH Go 帮到了你，欢迎去 GitHub 点一颗 Star，让更多人发现它。\n- **声音与触感。** 震动和界面音效重新做了一遍：发送、回复完成、等你确认、提问、出错、开关、长按、删除各有自己的震动节奏和提示音，回复输出时有轻微的纹理震动。Android 线性马达和 iPhone 的 Taptic 都用上了，跟随系统的触摸反馈和静音设置。设置 → 界面 → 声音与触感 可以分别关掉。\n- **小鲸鱼启动动画。** 默认启动画面换成一段约 4 秒的小动画：鲸尾跳进水里，座头鲸跃出、喷出水珠，最后 DSH Go 从水面冒出来。轻点屏幕随时跳过；开了「减少动画」时只显示静止图标。\n- **视频壁纸，启动视频带声音。** 可以选 30 MB 以内的 MP4 当壁纸（鸿蒙暂不支持），循环播放、默认静音，App 在后台时暂停；开了减少动效、轻量模式或关掉「播放视频」时只显示第一帧。自定义启动视频有声音的话可以打开「播放声音」，手机静音或振动时不响。\n- **从本地导入插件。** Android 上可以直接选一个 `npm pack` 打出来的 `.tgz` 插件包安装。\n\n**修复**\n\n- **侧栏 PR 行认对分支。** 查遍 upstream、origin 和推送远端，开着的 PR 优先；同名分支上的旧 PR 不再挂上来。状态换成小图标，检查默认只列没通过的。\n- **鸿蒙。** 修复图像编解码库的构建配方。\n\n**验证情况**\n\n这版改动大多只经过自动测试和编译检查，尚未逐项在真机上验证；震动和音效在不同手机上的手感、启动动画与各家系统启动画面的交接都还没在真机上逐一看过。\n\n**English**\n\nDSH Go's public beta is one month old! Twenty-some releases in a month — thank you to everyone who used it and told us what to fix. This is the one-month release.\n\n**New**\n\n- **One month of DSH Go.** After updating, a small card says thanks and asks for a Star, once (it no longer comes after December 14). If DSH Go has helped you, a Star on GitHub helps more people find it.\n- **Sound and haptics.** Vibration and interface sounds, redone: sending, a finished reply, waiting for your approval, a question, an error, switches, long presses and deletes each have their own rhythm and sound, and replies get a light texture while they stream. Android linear motors and the iPhone's Taptic Engine are used, following the system's touch feedback and silent settings. Each can be turned off in Settings → Interface → Sound and haptics.\n- **A little whale at launch.** The default launch screen is now a short animation (about 4 seconds): the whale tail dives, a humpback leaps out and blows a droplet, and DSH Go rises from the water. Tap to skip; with reduced motion it is just the still icon.\n- **Video wallpapers, launch videos with sound.** An MP4 of up to 30 MB can be the wallpaper (not yet on HarmonyOS): it loops, starts muted and pauses while the app is in the background; with reduced motion, Lightweight mode or Play video off, only its first frame shows. A custom launch video with sound can play it with Play sound, never when the phone is silent or on vibrate.\n- **Plugins from local files.** On Android, a plugin packed with `npm pack` (`.tgz`) can be picked and installed directly.\n\n**Fixes**\n\n- **The side panel's PR row finds the right pull request.** It looks through upstream, origin and the push remote, prefers open ones, and no longer shows an old pull request of a reused branch name. Its states are small icons now, and checks list only the failing ones by default.\n- **HarmonyOS.** Fixed the build recipe of the image codec library.\n\n**Testing**\n\nMost of this version has only been checked by automated tests and builds and has not each been verified on a real device; how the haptics and sounds feel on different phones, and the hand-off from each system's launch screen to the animation, have not been looked at on real devices.",
+          "downloadURL": "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v1.6.0/dsh-go-1.6.0-ios-unsigned.ipa",
+          "size": 136827035,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "1.5.0",
+          "buildNumber": "1",
+          "date": "2026-11-29T19:30:15Z",
+          "localizedDescription": "**手机安装：只需下载 [`dsh-go-1.5.0-arm64.apk`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v1.5.0/dsh-go-1.5.0-arm64.apk)。**\n\n`update.json`、`SHA256SUMS` 和增量包 `*.dshdelta` 供自动更新与校验使用，无需手动下载。GitHub 自动生成的 Source code 是源码包，不是安装包。\n\n**Install on your phone: download [`dsh-go-1.5.0-arm64.apk`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v1.5.0/dsh-go-1.5.0-arm64.apk).**\n\n`update.json`, `SHA256SUMS` and the `*.dshdelta` patches support automatic updates and verification. You do not need to download them manually. GitHub's Source code archives are not installers.\n\n⭐ 喜欢 DSH Go 的话，[给仓库点个 Star](https://github.com/ccch1mneyyy/dsh-go) 支持一下 · Like DSH Go? [Star the repository](https://github.com/ccch1mneyyy/dsh-go) — it really helps.\n\n**中文**\n\n**新功能**\n\n- **右侧栏信息页重做。** 打开对话时，右侧栏「信息」最上面是能看、能改的基本信息：标题（点它重命名）、用时、步骤、改动文件、`tokens/秒` 和上下文占用，每个数字点进对话详情对应的页签；接着是工作区、模型、思考深度、权限、计划模式、Agent 预设、主机和 DSH 版本，模型、思考深度、权限和计划模式可以直接改。下面按需出现进度、后台任务和子代理。对话详情有后台任务时多一个「后台」页签，顶栏状态行也会写出还在跑的后台任务数。\n- **追踪工作区的 PR。** 工作区是 GitHub 仓库、当前分支有 PR 时，信息页多一行 PR：编号、CI 通过几项和评审结论，圆点标出 CI 状态；点开能在 GitHub 打开；开着的 PR 还列出每项检查（最多 100 项）、评审和能否合并。侧栏开着时自动刷新，每轮结束后马上再查。公开仓库不用登录；私有仓库可以在这一行登录 GitHub（需要 repo 权限，令牌只存在这台设备上，只发给 GitHub）。\n- **小屋里看聊天记录。** 记录可以半屏或全屏展开，她不离场（全屏时缩进左上角的圆窗）。完整模式下她的回复按聊天页的样式显示 Markdown、图片和交互组件，回合留下的文件在小屋里直接打开；可以按图片和文件、看屏吐槽筛选，也能搜索。\n- **看屏吐槽说完整。** App 外看屏陪伴时，悬浮气泡显示完整的吐槽，点开就是她说这句的那段对话，能接着回她。\n- **插件市场风险提示。** 第一次进插件市场时先说明第三方插件的风险，确认后再进入。\n\n**改进**\n\n- **跨屏选字。** 长按选中文字后可以上下滚动，把手柄拖到屏幕边缘会继续滚动，长段落能一次选完；选区和手柄换成玻璃质感。\n- **内存和存储。** 内存紧张时释放机器人头像的静帧缓存，离开图片预览后放掉整图解码；首次安装和更新引擎时，运行时里整页的零不再占磁盘空间；朗读少一份整句拷贝。\n\n**修复**\n\n- **立即发送。** 排队消息点「立即发送」会等主机真正空闲再发，不再出现旧任务停了、新消息却一直挂着。\n- **权限面板。** 本机非安全模式下，新对话的权限默认值显示正确，「设回工作区权限」的按钮也回来了。\n- **桌宠设置。** 冷启动后保留自定义的宠物大小和位置。\n- **看屏吐槽的记录。** 吐槽记在她说话时的那段对话里；悬浮聊天框的历史晚到时，不会冲掉你刚发的话。\n\n**验证情况**\n\n这版改动大多只经过自动测试和编译检查，尚未逐项在真机上验证。PR 状态的 GitHub 查询用真实接口核对过（检查、合并状态与 `gh` 一致）；在手机上从工作区读分支到侧栏显示这一段还没在真机上走过。\n\n**English**\n\n**New**\n\n- **The side panel's Info, redone.** With a conversation open, Info leads with the basics you can see and change: the title (tap to rename), time, steps, changed files, `tokens/sec` and context use, each figure opening its tab of chat details; then workspace, model, thinking depth, permissions, plan mode, agent preset, host and DSH version, where model, thinking depth, permissions and plan mode can be changed right there. Progress, background jobs and subagents follow when there are any. Chat details gain a Background tab when jobs exist, and the header's status line counts the jobs still running.\n- **Pull requests of the workspace.** When the workspace is a GitHub repository and its branch has a pull request, Info shows a PR row: its number, how many checks passed and the review, with a dot for CI. Tap it for Open on GitHub; an open one also lists each check (up to 100), the review and whether it can merge. It refreshes while the panel is open and right after each turn. Public repositories need no sign-in; for a private one, sign in to GitHub from that row (it asks for the repo scope; the token stays on the device and only goes to GitHub).\n- **Chat history in the companion room.** The history opens half or full screen while she stays on stage (in a round window at the top left when full). In full mode her replies render Markdown, images and interactive components as in chats, files a turn left open right there, and the history can be filtered to images and files or her screen comments, and searched.\n- **Whole screen comments.** When she watches the screen outside the app, the floating bubble shows the whole comment, and tapping it opens the conversation she said it in, so you can answer.\n- **A risk notice before the plugin market.** The first visit explains the risks of third-party plugins and goes on once you confirm.\n\n**Improvements**\n\n- **Selecting across screens.** After a long press, the selection survives scrolling, and dragging a handle to the edge keeps scrolling, so long passages can be selected in one go; the selection and its handles now lo…",
+          "downloadURL": "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v1.5.0/dsh-go-1.5.0-ios-unsigned.ipa",
+          "size": 134404222,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "1.4.1",
+          "buildNumber": "1",
+          "date": "2026-11-27T04:37:38Z",
+          "localizedDescription": "**手机安装：只需下载 [`dsh-go-1.4.1-arm64.apk`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v1.4.1/dsh-go-1.4.1-arm64.apk)。**\n\n`update.json`、`SHA256SUMS` 和增量包 `*.dshdelta` 供自动更新与校验使用，无需手动下载。GitHub 自动生成的 Source code 是源码包，不是安装包。\n\n**Install on your phone: download [`dsh-go-1.4.1-arm64.apk`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v1.4.1/dsh-go-1.4.1-arm64.apk).**\n\n`update.json`, `SHA256SUMS` and the `*.dshdelta` patches support automatic updates and verification. You do not need to download them manually. GitHub's Source code archives are not installers.\n\n⭐ 喜欢 DSH Go 的话，[给仓库点个 Star](https://github.com/ccch1mneyyy/dsh-go) 支持一下 · Like DSH Go? [Star the repository](https://github.com/ccch1mneyyy/dsh-go) — it really helps.\n\n**中文**\n\n**改进**\n\n- **对话显示解码速度。** 每轮结束的脚注、用量弹层和对话详情新增 `tokens/秒`（输出 token ÷ 解码时长，与单步详情同一口径）；子代理数量按会话谱系统计。\n- **远程主机后台连接。** 连上远程主机后由独立的前台服务维持连接：切到后台或息屏不再受 App 自设时限，也不会顺带启动本机引擎。后台运行页新增「远程连接保活」，可选静音音频和保护性后台定位（默认关闭，定位只用大致位置，不保存也不发送坐标）。\n- **状态显示更清楚。** 远程主机时顶栏把「主机连接」和「会话同步」分开显示，中继连接直接显示实际线路。\n\n**修复**\n\n- **DS Bot 走中继。** 中继上通过 `dsBot/call`、`dsBot/feed` 访问 DS Bot（需要远端 Host 插件包含 ds-harness-remote#605）；只对可以安全重放的读操作重试，操作不会被执行两次。\n- **更新检查。** 多个官方源并行比较，选出版本最新的一个，旧的内测源不会再挡住 GitHub 正式版；打开 App 和从后台返回都会检查（成功检查后 24 小时内不重复）；检查失败时，已下载的安装包仍可校验并安装。\n- **OpenAI 订阅渠道支持图片。** ChatGPT 订阅渠道按官方声明的模型能力接收图片，可以直接发图。\n- **创意工坊投稿。** 可以投稿主题包，也可以直接选择 ZIP；投稿完成后回到「我的投稿」并看到这一条。\n- **tawcroot 启动。** 显式的 `/dev/shm` 绑定优先，不再被进程内的共享内存模拟覆盖。\n- **鸿蒙。** 修复真机图像打包、Inspector 与生命周期同步。\n\n**验证情况**\n\n这版改动大多只经过自动测试和编译检查；1.4.1 的测试包在一台 vivo X200 Pro（Android 16）上装过并启动。远程主机后台保活、DS Bot 中继、OpenAI 订阅图片和更新检查需要相应的主机或账号，尚未逐项在真机上验证。\n\n**English**\n\n**Improvements**\n\n- **Decoding speed in chats.** The end-of-turn footnote, the usage sheet and the conversation details now show `tokens/sec` (output tokens ÷ decoding time, the same measure as the step details), and the subagent count comes from the conversation lineage.\n- **Remote hosts in the background.** Once connected, a dedicated foreground service keeps the remote link alive: leaving the app or turning the screen off no longer runs into a self-imposed limit, and the local engine is not started. The background page gains remote connection protection — silent audio and protective background location, both off by default; location is coarse only and is never stored or sent.\n- **Clearer status.** With a remote host, the header shows the host link and the conversation sync state separately, and relay connections show the actual route.\n\n**Fixes**\n\n- **DS Bot over the relay.** DS Bot is reached through `dsBot/call` and `dsBot/feed` on relay hosts (the remote host plugin must include ds-harness-remote#605); only reads that are safe to replay are retried, so an action is never executed twice.\n- **Update checks.** Official sources are compared in parallel and the newest release wins, so a stale beta feed can no longer hide the GitHub release; checks run at launch and on returning to the app (at most once per 24 hours after a successful check); when a check fails, an already downloaded package can still be verified and installed.\n- **Images with an OpenAI subscription.** Models on the ChatGPT subscription channel now take images according to their declared capabilities.\n- **Workshop submissions.** Theme packs can be submitted, or a ZIP picked directly; a finished submission lands back in My uploads with the new entry.\n- **tawcroot launch.** Explicit `/dev/shm` binds take precedence instead of being shadowed by per-process shared-memory emulation.\n- **HarmonyOS.** Fixed on-device image packaging, the Inspector and lifecycle sync.\n\n**Testing**\n\nMost of this version has only been checked by automated tests and builds; the 1.4.1 test build was installed and started on a vivo X200 Pro (Android 16). Remote background protection, DS Bot over the relay, images on the OpenAI subscription and update checks need the matching host or account and have not each been verified on a real device.",
+          "downloadURL": "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v1.4.1/dsh-go-1.4.1-ios-unsigned.ipa",
+          "size": 129673089,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "1.4.0",
+          "buildNumber": "1",
+          "date": "2026-11-25T14:53:25Z",
+          "localizedDescription": "**下载 · Downloads**\n\n- [Android arm64 APK](https://github.com/ccch1mneyyy/dsh-Go/releases/download/v1.4.0/dsh-go-1.4.0-arm64.apk)\n- [iOS IPA](https://github.com/ccch1mneyyy/dsh-Go/releases/download/v1.4.0/dsh-go-1.4.0-ios-unsigned.ipa) · 未签名 / Unsigned\n- [鸿蒙 HarmonyOS HAP](https://github.com/ccch1mneyyy/dsh-Go/releases/download/v1.4.0/dsh-go-1.4.0-ohos-unsigned.hap) · 未签名旁加载包 / Unsigned sideload build\n\n**中文**\n\n**新功能**\n\n- **伙伴小屋有了完整模式。** 伙伴可以在自己的 DSH 会话里工作，小屋里能直接看进度、打电话或打开她的主会话。也可以养多个伙伴，或在 Android 上把伙伴设为系统默认助理。\n- **Android 手机操控有了悬浮岛和手机技能。** 操作进度能显示在屏幕顶部或支持的系统灵动岛里。完成任务后，可以把做法保存成手机技能，下次直接调用。\n- **OpenAI 官方渠道。** 支持的 Android 本机引擎可以用 ChatGPT 账号授权订阅，选用该账号可用的模型。\n- **酒馆和外观。** 补充了 SillyTavern 1.19 预设与 SPreset 支持。创意工坊的主题包可以改更多界面细节，壁纸也支持动图。\n- **iOS 实时活动。** 可以在锁屏和灵动岛查看进度。\n\n**修复与改进**\n\n- 修复远程主机网页版偶尔打不开、部分连接断开后无法恢复的问题。\n- 修复终端键盘无法重新唤起、复制粘贴异常，以及部分 vivo 手机上手机操控无法读回结果的问题。\n- 减轻长对话和流式回复时的卡顿，修复通话字幕偶尔截断表情的问题。\n\n**English**\n\n**New features**\n\n- **Full mode in the companion room.** Your companion can work in her own DSH session. See progress, call her or open her main session from the room. You can keep multiple companions or set your companion as Android’s default assistant.\n- **Floating island and phone skills on Android.** See phone control progress at the top of the screen or in the system island on supported phones. After a task, you can save the steps as a phone skill and use it again later.\n- **Official OpenAI channel.** On supported local Android engines, sign in with a ChatGPT account to authorize your subscription and use the models available to it.\n- **Tavern and appearance.** Expanded SillyTavern 1.19 preset and SPreset support. Workshop themes can customize more of the interface, and wallpapers can be animated.\n- **iOS Live Activities.** See progress on the Lock Screen and Dynamic Island.\n\n**Fixes and improvements**\n\n- Fixed cases where a remote host’s web app failed to open or a dropped connection failed to recover.\n- Fixed reopening the terminal keyboard, copying and pasting, and reading phone control results back on some vivo phones.\n- Reduced stutter in long chats and streaming replies. Fixed call captions occasionally cutting off emoji.",
+          "downloadURL": "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v1.4.0/dsh-go-1.4.0-ios-unsigned.ipa",
+          "size": 129653636,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "1.3.0",
+          "buildNumber": "1",
+          "date": "2026-11-20T20:04:40Z",
+          "localizedDescription": "**手机安装：只需下载 [`dsh-go-1.3.0-arm64.apk`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v1.3.0/dsh-go-1.3.0-arm64.apk)。**\n\n`update.json` 和 `SHA256SUMS` 供自动更新与校验使用，无需手动下载。GitHub 自动生成的 Source code 是源码包，不是安装包。\n\n**Install on your phone: download [`dsh-go-1.3.0-arm64.apk`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v1.3.0/dsh-go-1.3.0-arm64.apk).**\n\n`update.json` and `SHA256SUMS` support automatic updates and verification. You do not need to download them manually. GitHub's Source code archives are not installers.\n\n**中文**\n\n- **顶栏一键语音通话。** 首页右上角、新对话按钮旁边多了通话按钮，新对话里也能直接打。\n- **长按就能选字。** 长按回复或自己发的消息直接选中按到的词，拖两端改范围；选区上有复制、引用、分享、朗读、全选，「更多」里是原来的消息菜单。自己发的消息也能引用了。朗读选中的文字时，里面的密码、密钥不会念出来。\n- **远程主机：对话备份和网页版。** 远程主机页可以把主机上的对话加密备份到手机，再恢复到原来的或另一台主机（每次恢复新建对话，不覆盖；附件和工作区源码不迁移）。主机支持时，还能在 App 里直接打开主机的 DSH 网页版，不用把登录凭据交给浏览器；服务繁忙时会提示「人太多了，请稍后重试」。\n- **后台保护（需要自己打开）。** 设置里新增后台运行保护，默认关闭。打开后本机长任务切到后台更不容易被系统杀掉，被系统收回时如实显示，不会假装还在运行。iOS 可以选静音音频或后台定位来保活，都要自己授权，不保存也不上传位置。\n- **酒馆。**\n  - 支持酒馆助手脚本库：全局、预设、角色卡里的脚本都能运行。预设的脚本能拿到 SillyTavern 的事件和当前预设，像小猫之神这类预设的菜单现在能出来；脚本面板在画布里显示，开关会写回预设。\n  - 大卡明显不卡了：重卡导入、卡库列表、长历史显示快了数倍，卡库占用减少约三分之二。前端卡只渲染屏幕上看得见的消息，写回复时少了很多多余重建。新增「省电渲染」开关（酒馆设置 › 显示，默认关）：关掉卡片网页里的毛玻璃，循环动画只播一遍。\n  - 上下文满了一次裁掉一截，而不是每条都裁，模型的缓存能持续命中，更快也更省钱（默认开）。\n  - 前端卡的开场白不再显示成一堆代码；深色模式下卡片颜色和网页文字看得清；酒馆界面统一了间距、样式和文案，加了克制的动效。\n- **伙伴小屋更清晰。** 小屋按屏幕本身的像素密度渲染（之前最多按 2 倍），卡顿时临时降低的清晰度流畅后会自己升回来。\n- **新桌宠「小粉鱼」。** 第三只内置宠物，带 18 种状态动画和 3 段待机小动作；切换动作时淡入淡出。\n- **分享长图。** 分享成图片时保留完整正文，生成一张长图，不再截掉后半段。\n- **本机引擎默认用 tawcroot 启动**（Android 10 及以上）：启动更快；起不来会自动退回原来的兼容启动（PRoot），不弹故障卡。之前手动关过的保持原样。卓易通上 PRoot 启动失败时，故障卡上会出现「用 tawcroot 启动」。\n- **修复。** 升级到 1.1.0 后本机新建对话失败；本机用久了会话列表超过 8 MB 就整个加载失败；配了多台 DNS 时第一台拒绝就联网失败；插件配置里 API Key 填不进去；Android 10 用 Shizuku 授权后手机操控报「身份改变」；HyperOS / Android 16 一直 60 Hz（刷新率设置现在也作用到画面本身）；APK 已下好但空间只够一份时误报空间不足；同一路径的图片被覆盖后，旧消息里显示成新图；模型列表接口返回 404 时现在会提示可以手动添加模型；模型选择里过长的名字显示不全；伙伴自动想起记忆时误把子代理配置当成对话内容；桌宠、悬浮窗菜单、伙伴小组件和网页岛的几处显示问题。\n- **验证情况。** 这一版的新功能大部分只经过自动测试和编译检查，tawcroot 默认启动、后台保护、远程备份和网页版都没有在各种真机上完整走过。iOS 安装包等 CI 编完会补到这个版本下；鸿蒙 HAP 这一版仍不提供。遇到问题请导出诊断并开 issue。\n\n**English**\n\n- **One-tap voice call in the top bar.** A call button sits next to New chat in the top right, and works from a new chat too.\n- **Long-press to select text.** Long-press a reply or your own message to select the word under your finger, then drag the handles. The selection bar has Copy, Quote, Share, Read aloud and Select all; More opens the usual message menu. Your own messages can be quoted too. Reading a selection aloud skips any passwords or keys in it.\n- **Remote hosts: chat backup and the web app.** The remote host page can back up the host's chats to the phone, encrypted, and restore them to the same or another host (each restore makes a new chat and overwrites nothing; attachments and workspace source are not moved). When the host supports it, you can open its DSH web app inside the app without handing your credentials to a browser; when the service is busy it says so and asks you to try later.\n- **Background protection (opt-in).** Settings has a new background protection option, off by default. When on, long local tasks are less likely to be killed in the background, and when the system takes the time back the app says so instead of pretending the engine is still running. On iOS you can choose silent audio or background location to keep it alive; both need your permission, and location is never stored or sent.\n- **Tavern.**\n  - Tavern Helper script library: scripts from global settings, presets and character cards all run. Preset scripts get SillyTavern's event source and the current preset, so menus from presets such as Meowssiah now show up; the script panel shows in the canvas and its switches are written back to the preset.\n  - Large cards no longer stutter: importing heavy cards, the card library list and long histories are several times faster, and the card library takes about a third of the space. Frontend cards only render the messages on screen, and writing a reply triggers far fewer rebu…",
+          "downloadURL": "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v1.3.0/dsh-go-1.3.0-ios-unsigned.ipa",
+          "size": 126020561,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "1.2.0",
+          "buildNumber": "1",
+          "date": "2026-11-18T07:32:51Z",
+          "localizedDescription": "**手机安装：只需下载 [`dsh-go-1.2.0-arm64.apk`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v1.2.0/dsh-go-1.2.0-arm64.apk)。**\n\n`update.json` 和 `SHA256SUMS` 供自动更新与校验使用，无需手动下载。GitHub 自动生成的 Source code 是源码包，不是安装包。\n\n**Install on your phone: download [`dsh-go-1.2.0-arm64.apk`](https://github.com/ccch1mneyyy/dsh-go/releases/download/v1.2.0/dsh-go-1.2.0-arm64.apk).**\n\n`update.json` and `SHA256SUMS` support automatic updates and verification. You do not need to download them manually. GitHub's Source code archives are not installers.\n\n**中文**\n\n- **iOS 版（测试）。** 这一版起提供未签名的 iOS 安装包 `dsh-go-1.2.0-ios-unsigned.ipa`，需要用爱思助手、AltStore 等工具自己签名后安装。用免费 Apple ID 签名时 Bundle ID 会被改掉，部分能力（如 Siri、分享扩展、后台）可能用不了。iOS 版只在少数真机上试过，问题请开 issue。\n- **鸿蒙版合入主线。** 鸿蒙版的代码已经和安卓、iOS 共用一套，这一版暂时不提供 HAP 安装包，签名就绪后再补到这个版本下。\n- **酒馆。** 酒馆助手的接口补齐，支持原生 MVU 变量；能把 DeepSeek 网页里聊不下去的对话导入酒馆接着聊；导入大卡和长聊天时明显不卡了。\n- **让 AI 做一只宠物。** 宠物页新增「让 AI 做一只宠物」：带上自己的素材（GIF、逐帧图、Aseprite 导出或单张图），AI 会把它转成宠物包；转换时保留中文动画名，网页模式也能用。\n- **按你问过的话搜索会话。** 会话搜索能搜到你自己问过的话和回复摘要，句子中间的中文词也能搜到。\n- **手机操控确认改成三档**：允许一次、本轮允许、取消；设置里可以列一份「始终允许」的 App。停止只作用于当前这一轮，下一轮自动恢复。免确认模式下截图和点击不再弹卡。\n- **长回复更流畅。** 长回复分块显示，流式输出时只重排最后一块。\n- 其他改进：选 English 时 App 写给引擎的 AGENTS.md 也用英文；伙伴包的大小上限放宽，投稿失败会说清原因；桌面小组件的默认文字跟随 App 语言；跳过的版本换了更新源后也算跳过。\n- **修复。** 安卓引擎在某些情况下重启被锁死；DeepSeek 的拒绝回复和无名错误被当成网络错误；生成图片时网关返回空链接导致图片丢失；首次 DNS 失败占用当天的生成额度；回合结束但没有答复时没有任何提示；Windows 主机的盘符路径和链接打不开、长文件名存不到手机；换启动画面或壁纸时旧文件被提前删掉；快速切换主机后最近会话停在上一个；未发出的草稿丢失；读屏无法点击详情页签和主题选项。\n- **验证情况。** iOS 版和鸿蒙版都只在 CI 里编译并跑过模拟器测试，真机只做过零星试用；安卓版的新改动大部分只经过自动测试。遇到问题请导出诊断并开 issue。\n\n**English**\n\n- **iOS (testing).** Starting with this version there is an unsigned iOS package, `dsh-go-1.2.0-ios-unsigned.ipa`, which you sign yourself with a tool such as AltStore before installing. Signing with a free Apple ID changes the bundle ID, and some features (such as Siri, the share extension and background work) may not be available. The iOS version has only been tried on a few real devices; please open an issue if something goes wrong.\n- **HarmonyOS joins the main line.** The HarmonyOS code now shares one code base with Android and iOS. This version doesn't ship a HAP yet; it will be added to this release once signing is ready.\n- **Tavern.** The Tavern Helper interfaces are complete, with native MVU variables; conversations that ran out of room on the DeepSeek website can be imported into Tavern and continued; importing large cards and long chats no longer stutters.\n- **Have the AI make a pet.** The pets page has a new Have the AI make a pet entry: bring your own art (GIFs, frame sequences, Aseprite exports or a single image) and the AI turns it into a pet pack; Chinese animation names are kept, and it works in web mode too.\n- **Search chats by what you asked.** Chat search finds your own questions and reply summaries, including Chinese words in the middle of a sentence.\n- **Phone control confirmation has three choices**: allow once, allow for this turn, or cancel, and Settings can keep a list of always-allowed apps. Stop only applies to the current turn; the next turn starts fresh. Screenshots and taps no longer show a card when confirmation is off.\n- **Smoother long replies.** Long replies are rendered in blocks, and while streaming only the last block is laid out again.\n- Other improvements: with English selected, the AGENTS.md the app writes for the engine is in English too; companion pack size limits are looser and failed submissions say why; the home screen widget's default text follows the app language; a skipped version stays skipped after switching update source.\n- **Fixes.** The Android engine getting stuck on restart in some cases; DeepSeek refusals and unnamed errors being reported as network errors; images lost when the gateway returned an empty link; a first DNS failure using up the day's generation budget; no notice when a turn ended without an answer; drive-letter paths and links from Windows hosts not opening, and long file names not saving to the phone; the old file being deleted too ear…",
+          "downloadURL": "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v1.2.0/dsh-go-1.2.0-ios-unsigned.ipa",
+          "size": 123474162,
+          "minOSVersion": "15.0"
+        }
+      ]
+    },
+    {
+      "beta": false,
+      "name": "Orca iOS",
+      "bundleIdentifier": "org.orca-ios.orcaslicer",
+      "developerName": "Toemeler",
+      "subtitle": "OrcaSlicer iPad 移植 · 3D 打印切片（仅 iPad）",
+      "localizedDescription": "OrcaSlicer 的原生 iPad 移植版，用于在 iPad 上完成 3D 打印切片与局域网发送任务。\n\n上游 CI 持续产出未签名安装包（约 140 MB），本源直接转发官方 Releases 产物，安装时由 SideStore / AltStore / LiveContainer 重新签名。\n\n**注意**：仅支持 iPad（iPadOS 17.0+），不支持 iPhone。",
+      "iconURL": "https://raw.githubusercontent.com/SoftFever/OrcaSlicer/main/resources/images/OrcaSlicer_192px.png",
+      "tintColor": "#0A84FF",
+      "category": "utilities",
+      "version": "7",
+      "versionDate": "2026-08-04T17:53:09Z",
+      "versionDescription": "Unsigned iPad/iPhone IPA for testing the native Bambu LAN backend — with FTPS upload + print.\n\nPut the printer in **LAN Only** mode, then enter its IP, the 8-character access code and the serial number, and press Connect. Buttons: push-all status, get version, home, jog X/Y/Z, extrude/retract, unload, nozzle/bed temperature, part and aux fans, chamber light, print speed, pause/resume/stop, raw gcode, raw JSON, and SSDP scan. Everything it receives is printed in the log.\n\nThe first connection triggers iOS's local-network permission prompt — allow it, or nothing will reach the printer.\n\nInstall with SideStore/AltStore (re-signs with your Apple ID) or TrollStore. See docs/SIDELOADING.md.",
+      "downloadURL": "https://github.com/Toemeler/Orca-iOS-ipa/releases/download/bambulan-test-run7/BambuLAN.ipa",
+      "size": 1894653,
+      "versions": [
+        {
+          "version": "7",
+          "buildNumber": "1",
+          "date": "2026-08-04T17:53:09Z",
+          "localizedDescription": "Unsigned iPad/iPhone IPA for testing the native Bambu LAN backend — with FTPS upload + print.\n\nPut the printer in **LAN Only** mode, then enter its IP, the 8-character access code and the serial number, and press Connect. Buttons: push-all status, get version, home, jog X/Y/Z, extrude/retract, unload, nozzle/bed temperature, part and aux fans, chamber light, print speed, pause/resume/stop, raw gcode, raw JSON, and SSDP scan. Everything it receives is printed in the log.\n\nThe first connection triggers iOS's local-network permission prompt — allow it, or nothing will reach the printer.\n\nInstall with SideStore/AltStore (re-signs with your Apple ID) or TrollStore. See docs/SIDELOADING.md.",
+          "downloadURL": "https://github.com/Toemeler/Orca-iOS-ipa/releases/download/bambulan-test-run7/BambuLAN.ipa",
+          "size": 1894653,
+          "minOSVersion": "17.0"
+        },
+        {
+          "version": "6",
+          "buildNumber": "1",
+          "date": "2026-08-04T17:47:55Z",
+          "localizedDescription": "Unsigned iPad/iPhone IPA for testing the native Bambu LAN backend — with FTPS upload + print.\n\nPut the printer in **LAN Only** mode, then enter its IP, the 8-character access code and the serial number, and press Connect. Buttons: push-all status, get version, home, jog X/Y/Z, extrude/retract, unload, nozzle/bed temperature, part and aux fans, chamber light, print speed, pause/resume/stop, raw gcode, raw JSON, and SSDP scan. Everything it receives is printed in the log.\n\nThe first connection triggers iOS's local-network permission prompt — allow it, or nothing will reach the printer.\n\nInstall with SideStore/AltStore (re-signs with your Apple ID) or TrollStore. See docs/SIDELOADING.md.",
+          "downloadURL": "https://github.com/Toemeler/Orca-iOS-ipa/releases/download/bambulan-test-run6/BambuLAN.ipa",
+          "size": 1892535,
+          "minOSVersion": "17.0"
+        },
+        {
+          "version": "5",
+          "buildNumber": "1",
+          "date": "2026-08-04T17:41:07Z",
+          "localizedDescription": "Unsigned iPad/iPhone IPA for testing the native Bambu LAN backend — with FTPS upload + print.\n\nPut the printer in **LAN Only** mode, then enter its IP, the 8-character access code and the serial number, and press Connect. Buttons: push-all status, get version, home, jog X/Y/Z, extrude/retract, unload, nozzle/bed temperature, part and aux fans, chamber light, print speed, pause/resume/stop, raw gcode, raw JSON, and SSDP scan. Everything it receives is printed in the log.\n\nThe first connection triggers iOS's local-network permission prompt — allow it, or nothing will reach the printer.\n\nInstall with SideStore/AltStore (re-signs with your Apple ID) or TrollStore. See docs/SIDELOADING.md.",
+          "downloadURL": "https://github.com/Toemeler/Orca-iOS-ipa/releases/download/bambulan-test-run5/BambuLAN.ipa",
+          "size": 2869686,
+          "minOSVersion": "17.0"
+        },
+        {
+          "version": "4",
+          "buildNumber": "1",
+          "date": "2026-08-04T17:38:52Z",
+          "localizedDescription": "Unsigned iPad/iPhone IPA for testing the native Bambu LAN backend — with FTPS upload + print.\n\nPut the printer in **LAN Only** mode, then enter its IP, the 8-character access code and the serial number, and press Connect. Buttons: push-all status, get version, home, jog X/Y/Z, extrude/retract, unload, nozzle/bed temperature, part and aux fans, chamber light, print speed, pause/resume/stop, raw gcode, raw JSON, and SSDP scan. Everything it receives is printed in the log.\n\nThe first connection triggers iOS's local-network permission prompt — allow it, or nothing will reach the printer.\n\nInstall with SideStore/AltStore (re-signs with your Apple ID) or TrollStore. See docs/SIDELOADING.md.",
+          "downloadURL": "https://github.com/Toemeler/Orca-iOS-ipa/releases/download/bambulan-test-run4/BambuLAN.ipa",
+          "size": 2869684,
+          "minOSVersion": "17.0"
+        },
+        {
+          "version": "3",
+          "buildNumber": "1",
+          "date": "2026-08-04T17:36:09Z",
+          "localizedDescription": "Unsigned iPad/iPhone IPA for testing the native Bambu LAN backend — with FTPS upload + print.\n\nPut the printer in **LAN Only** mode, then enter its IP, the 8-character access code and the serial number, and press Connect. Buttons: push-all status, get version, home, jog X/Y/Z, extrude/retract, unload, nozzle/bed temperature, part and aux fans, chamber light, print speed, pause/resume/stop, raw gcode, raw JSON, and SSDP scan. Everything it receives is printed in the log.\n\nThe first connection triggers iOS's local-network permission prompt — allow it, or nothing will reach the printer.\n\nInstall with SideStore/AltStore (re-signs with your Apple ID) or TrollStore. See docs/SIDELOADING.md.",
+          "downloadURL": "https://github.com/Toemeler/Orca-iOS-ipa/releases/download/bambulan-test-run3/BambuLAN.ipa",
+          "size": 2870588,
+          "minOSVersion": "17.0"
+        },
+        {
+          "version": "2",
+          "buildNumber": "1",
+          "date": "2026-08-04T17:34:43Z",
+          "localizedDescription": "Unsigned iPad/iPhone IPA for testing the native Bambu LAN backend — with FTPS upload + print.\n\nPut the printer in **LAN Only** mode, then enter its IP, the 8-character access code and the serial number, and press Connect. Buttons: push-all status, get version, home, jog X/Y/Z, extrude/retract, unload, nozzle/bed temperature, part and aux fans, chamber light, print speed, pause/resume/stop, raw gcode, raw JSON, and SSDP scan. Everything it receives is printed in the log.\n\nThe first connection triggers iOS's local-network permission prompt — allow it, or nothing will reach the printer.\n\nInstall with SideStore/AltStore (re-signs with your Apple ID) or TrollStore. See docs/SIDELOADING.md.",
+          "downloadURL": "https://github.com/Toemeler/Orca-iOS-ipa/releases/download/bambulan-test-run2/BambuLAN.ipa",
+          "size": 2870583,
+          "minOSVersion": "17.0"
+        },
+        {
+          "version": "1.0.206",
+          "buildNumber": "206",
+          "date": "2026-08-19T10:09:35Z",
+          "localizedDescription": "**And the rest of the rotation path must not assume either**\n\n| | |\n|---|---|\n| Build | 206 (`1.0.206`) |\n| Commit | `8739429` on `main` |\n| IPA | 146830994 bytes, sha256 `d58505fc46757fe2a292ac8022e10a061d5b772e17ef4b4e6bd64f75bd371440` |\n| Run | https://github.com/Toemeler/Orca-iOS-ipa/actions/runs/32233288271 |\n\nUnsigned — SideStore signs it on the device. Install: `sidestore://install?url=https://github.com/Toemeler/Orca-iOS-ipa/releases/download/orcaslicer-ipa-run206/OrcaSlicer-iPad.ipa`",
+          "downloadURL": "https://github.com/Toemeler/Orca-iOS-ipa/releases/download/orcaslicer-ipa-run206/OrcaSlicer-iPad.ipa",
+          "size": 146830994,
+          "minOSVersion": "17.0"
+        },
+        {
+          "version": "1.0.203",
+          "buildNumber": "203",
+          "date": "2026-08-18T21:46:10Z",
+          "localizedDescription": "**The timer must not measure text**\n\n| | |\n|---|---|\n| Build | 203 (`1.0.203`) |\n| Commit | `609223c` on `main` |\n| IPA | 146834235 bytes, sha256 `d696d44259703c0868745ac874f4b084c53d4302a70da0108241f490d55e4897` |\n| Run | https://github.com/Toemeler/Orca-iOS-ipa/actions/runs/32188644377 |\n\nUnsigned — SideStore signs it on the device. Install: `sidestore://install?url=https://github.com/Toemeler/Orca-iOS-ipa/releases/download/orcaslicer-ipa-run203/OrcaSlicer-iPad.ipa`",
+          "downloadURL": "https://github.com/Toemeler/Orca-iOS-ipa/releases/download/orcaslicer-ipa-run203/OrcaSlicer-iPad.ipa",
+          "size": 146834235,
+          "minOSVersion": "17.0"
+        },
+        {
+          "version": "1.0.202",
+          "buildNumber": "202",
+          "date": "2026-08-18T21:29:20Z",
+          "localizedDescription": "**The focus question that asked itself**\n\n| | |\n|---|---|\n| Build | 202 (`1.0.202`) |\n| Commit | `581c37a` on `main` |\n| IPA | 146833416 bytes, sha256 `615e0803c5435ffab8995d1f1bd884e7f13dabbdb99abe3a0ca4bd70c9bbef1a` |\n| Run | https://github.com/Toemeler/Orca-iOS-ipa/actions/runs/32186798187 |\n\nUnsigned — SideStore signs it on the device. Install: `sidestore://install?url=https://github.com/Toemeler/Orca-iOS-ipa/releases/download/orcaslicer-ipa-run202/OrcaSlicer-iPad.ipa`",
+          "downloadURL": "https://github.com/Toemeler/Orca-iOS-ipa/releases/download/orcaslicer-ipa-run202/OrcaSlicer-iPad.ipa",
+          "size": 146833416,
+          "minOSVersion": "17.0"
+        },
+        {
+          "version": "1.0.201",
+          "buildNumber": "201",
+          "date": "2026-08-18T19:17:47Z",
+          "localizedDescription": "**The walk was not enough, so the cycle is cut by counting**\n\n| | |\n|---|---|\n| Build | 201 (`1.0.201`) |\n| Commit | `c300a14` on `main` |\n| IPA | 146827502 bytes, sha256 `1a7defa0ba892b7df098dbadbc38e8e2da0d711baff8f6a02f5c892014453de7` |\n| Run | https://github.com/Toemeler/Orca-iOS-ipa/actions/runs/32174673884 |\n\nUnsigned — SideStore signs it on the device. Install: `sidestore://install?url=https://github.com/Toemeler/Orca-iOS-ipa/releases/download/orcaslicer-ipa-run201/OrcaSlicer-iPad.ipa`",
+          "downloadURL": "https://github.com/Toemeler/Orca-iOS-ipa/releases/download/orcaslicer-ipa-run201/OrcaSlicer-iPad.ipa",
+          "size": 146827502,
+          "minOSVersion": "17.0"
+        },
+        {
+          "version": "1.0.200",
+          "buildNumber": "200",
+          "date": "2026-08-18T18:35:42Z",
+          "localizedDescription": "**A view that asks its superclass for itself**\n\n| | |\n|---|---|\n| Build | 200 (`1.0.200`) |\n| Commit | `ee0293e` on `main` |\n| IPA | 146829947 bytes, sha256 `1441f21524eb3c70f52a9263942a564d37f9a1611ad8983b2d09c87e3384781e` |\n| Run | https://github.com/Toemeler/Orca-iOS-ipa/actions/runs/32170152438 |\n\nUnsigned — SideStore signs it on the device. Install: `sidestore://install?url=https://github.com/Toemeler/Orca-iOS-ipa/releases/download/orcaslicer-ipa-run200/OrcaSlicer-iPad.ipa`",
+          "downloadURL": "https://github.com/Toemeler/Orca-iOS-ipa/releases/download/orcaslicer-ipa-run200/OrcaSlicer-iPad.ipa",
+          "size": 146829947,
+          "minOSVersion": "17.0"
+        },
+        {
+          "version": "1.0.199",
+          "buildNumber": "199",
+          "date": "2026-08-18T16:25:42Z",
+          "localizedDescription": "**step4 ccache stats run 198**\n\n| | |\n|---|---|\n| Build | 199 (`1.0.199`) |\n| Commit | `cdc2de0` on `main` |\n| IPA | 146830619 bytes, sha256 `daba894894ce0e9cd1968af71e54a4fe43ef82def70509d93ecde757c2c920ce` |\n| Run | https://github.com/Toemeler/Orca-iOS-ipa/actions/runs/32151550941 |\n\nUnsigned — SideStore signs it on the device. Install: `sidestore://install?url=https://github.com/Toemeler/Orca-iOS-ipa/releases/download/orcaslicer-ipa-run199/OrcaSlicer-iPad.ipa`",
+          "downloadURL": "https://github.com/Toemeler/Orca-iOS-ipa/releases/download/orcaslicer-ipa-run199/OrcaSlicer-iPad.ipa",
+          "size": 146830619,
+          "minOSVersion": "17.0"
+        },
+        {
+          "version": "1.0.198",
+          "buildNumber": "198",
+          "date": "2026-08-18T11:36:20Z",
+          "localizedDescription": "**A sentence is not a reason to keep the window**\n\n| | |\n|---|---|\n| Build | 198 (`1.0.198`) |\n| Commit | `6440243` on `main` |\n| IPA | 146828223 bytes, sha256 `3d6e39dd3a043b247542213bba45b97064f71b29620bfd4913403b0031070d38` |\n| Run | https://github.com/Toemeler/Orca-iOS-ipa/actions/runs/32126464086 |\n\nUnsigned — SideStore signs it on the device. Install: `sidestore://install?url=https://github.com/Toemeler/Orca-iOS-ipa/releases/download/orcaslicer-ipa-run198/OrcaSlicer-iPad.ipa`",
+          "downloadURL": "https://github.com/Toemeler/Orca-iOS-ipa/releases/download/orcaslicer-ipa-run198/OrcaSlicer-iPad.ipa",
+          "size": 146828223,
+          "minOSVersion": "17.0"
+        },
+        {
+          "version": "1.0.197",
+          "buildNumber": "197",
+          "date": "2026-08-18T10:07:03Z",
+          "localizedDescription": "**Run 195 is green**\n\n| | |\n|---|---|\n| Build | 197 (`1.0.197`) |\n| Commit | `614ed92` on `main` |\n| IPA | 146824107 bytes, sha256 `3a61929cc7aae6c731e4e5e88c742fdfa20fe45e8349486acb10ae0da60a6141` |\n| Run | https://github.com/Toemeler/Orca-iOS-ipa/actions/runs/32123449840 |\n\nUnsigned — SideStore signs it on the device. Install: `sidestore://install?url=https://github.com/Toemeler/Orca-iOS-ipa/releases/download/orcaslicer-ipa-run197/OrcaSlicer-iPad.ipa`",
+          "downloadURL": "https://github.com/Toemeler/Orca-iOS-ipa/releases/download/orcaslicer-ipa-run197/OrcaSlicer-iPad.ipa",
+          "size": 146824107,
+          "minOSVersion": "17.0"
+        },
+        {
+          "version": "1.0.195",
+          "buildNumber": "195",
+          "date": "2026-08-18T09:45:58Z",
+          "localizedDescription": "**A multiple choice is a table, and DismissAndNotify has to be reachable**\n\n| | |\n|---|---|\n| Build | 195 (`1.0.195`) |\n| Commit | `fb80efa` on `main` |\n| IPA | 146824305 bytes, sha256 `34c3906870256ecd577fa6be3be44bca19293b9ce90aac7cdce7533c9f03c4ba` |\n| Run | https://github.com/Toemeler/Orca-iOS-ipa/actions/runs/32116415929 |\n\nUnsigned — SideStore signs it on the device. Install: `sidestore://install?url=https://github.com/Toemeler/Orca-iOS-ipa/releases/download/orcaslicer-ipa-run195/OrcaSlicer-iPad.ipa`",
+          "downloadURL": "https://github.com/Toemeler/Orca-iOS-ipa/releases/download/orcaslicer-ipa-run195/OrcaSlicer-iPad.ipa",
+          "size": 146824305,
+          "minOSVersion": "17.0"
+        },
+        {
+          "version": "1.0.192",
+          "buildNumber": "192",
+          "date": "2026-08-18T08:10:53Z",
+          "localizedDescription": "**The list took down the list that had replaced it, and leaked itself**\n\n| | |\n|---|---|\n| Build | 192 (`1.0.192`) |\n| Commit | `4df745c` on `main` |\n| IPA | 146815191 bytes, sha256 `e98f51820d0244128ecb9223da869642c17cdb142929be4b5aa33eba8dfc29a8` |\n| Run | https://github.com/Toemeler/Orca-iOS-ipa/actions/runs/32114455224 |\n\nUnsigned — SideStore signs it on the device. Install: `sidestore://install?url=https://github.com/Toemeler/Orca-iOS-ipa/releases/download/orcaslicer-ipa-run192/OrcaSlicer-iPad.ipa`",
+          "downloadURL": "https://github.com/Toemeler/Orca-iOS-ipa/releases/download/orcaslicer-ipa-run192/OrcaSlicer-iPad.ipa",
+          "size": 146815191,
+          "minOSVersion": "17.0"
+        },
+        {
+          "version": "1.0.188",
+          "buildNumber": "188",
+          "date": "2026-08-17T11:50:39Z",
+          "localizedDescription": "**A crash report that says which build wrote it**\n\n| | |\n|---|---|\n| Build | 188 (`1.0.188`) |\n| Commit | `944db4f` on `main` |\n| IPA | 146782370 bytes, sha256 `cddf31e1a61f3e4f25b947c0c52894e2affdced8e2850bb88f5bc3e464def734` |\n| Run | https://github.com/Toemeler/Orca-iOS-ipa/actions/runs/32023477934 |\n\nUnsigned — SideStore signs it on the device. Install: `sidestore://install?url=https://github.com/Toemeler/Orca-iOS-ipa/releases/download/orcaslicer-ipa-run188/OrcaSlicer-iPad.ipa`",
+          "downloadURL": "https://github.com/Toemeler/Orca-iOS-ipa/releases/download/orcaslicer-ipa-run188/OrcaSlicer-iPad.ipa",
+          "size": 146782370,
+          "minOSVersion": "17.0"
+        },
+        {
+          "version": "1.0.187",
+          "buildNumber": "187",
+          "date": "2026-08-16T19:38:32Z",
+          "localizedDescription": "**propertyList is readonly, so the key command is built in one call**\n\n| | |\n|---|---|\n| Build | 187 (`1.0.187`) |\n| Commit | `0a03a08` on `main` |\n| IPA | 146780325 bytes, sha256 `b98fb6c43e10bb8ec763da679738b9eb015554185ae2d66531f2c23aaa90c5b8` |\n| Run | https://github.com/Toemeler/Orca-iOS-ipa/actions/runs/31967598585 |\n\nUnsigned — SideStore signs it on the device. Install: `sidestore://install?url=https://github.com/Toemeler/Orca-iOS-ipa/releases/download/orcaslicer-ipa-run187/OrcaSlicer-iPad.ipa`",
+          "downloadURL": "https://github.com/Toemeler/Orca-iOS-ipa/releases/download/orcaslicer-ipa-run187/OrcaSlicer-iPad.ipa",
+          "size": 146780325,
+          "minOSVersion": "17.0"
+        },
+        {
+          "version": "1.0.186",
+          "buildNumber": "186",
+          "date": "2026-08-15T14:30:47Z",
+          "localizedDescription": "**The colours that were snapshots, and the button with nothing in it**\n\n| | |\n|---|---|\n| Build | 186 (`1.0.186`) |\n| Commit | `8700cd6` on `main` |\n| IPA | 146774523 bytes, sha256 `b8f9101d4e4b37fa107686cb4fd596e098be9989a0f2d3e1dde0fa3cb6645690` |\n| Run | https://github.com/Toemeler/Orca-iOS-ipa/actions/runs/31887710938 |\n\nUnsigned — SideStore signs it on the device. Install: `sidestore://install?url=https://github.com/Toemeler/Orca-iOS-ipa/releases/download/orcaslicer-ipa-run186/OrcaSlicer-iPad.ipa`",
+          "downloadURL": "https://github.com/Toemeler/Orca-iOS-ipa/releases/download/orcaslicer-ipa-run186/OrcaSlicer-iPad.ipa",
+          "size": 146774523,
+          "minOSVersion": "17.0"
+        },
+        {
+          "version": "1.0.185",
+          "buildNumber": "185",
+          "date": "2026-08-15T07:54:43Z",
+          "localizedDescription": "**No gradients on the section titles, and the digits follow the palette**\n\n| | |\n|---|---|\n| Build | 185 (`1.0.185`) |\n| Commit | `ff92d3e` on `main` |\n| IPA | 146775177 bytes, sha256 `fb1f7aff1b64aa1da660289c1c8bf11f950f2cb7f46a21b8b7f244861349e0fd` |\n| Run | https://github.com/Toemeler/Orca-iOS-ipa/actions/runs/31872844940 |\n\nUnsigned — SideStore signs it on the device. Install: `sidestore://install?url=https://github.com/Toemeler/Orca-iOS-ipa/releases/download/orcaslicer-ipa-run185/OrcaSlicer-iPad.ipa`",
+          "downloadURL": "https://github.com/Toemeler/Orca-iOS-ipa/releases/download/orcaslicer-ipa-run185/OrcaSlicer-iPad.ipa",
+          "size": 146775177,
+          "minOSVersion": "17.0"
+        },
+        {
+          "version": "1.0.184",
+          "buildNumber": "184",
+          "date": "2026-08-15T07:39:38Z",
+          "localizedDescription": "**The gallery took UIKit's background instead of the palette's**\n\n| | |\n|---|---|\n| Build | 184 (`1.0.184`) |\n| Commit | `cae7de8` on `main` |\n| IPA | 146773018 bytes, sha256 `88cbd7d5f16c3818766da30b7f06e15a4e652071ec9ee973060803c40da7c6bc` |\n| Run | https://github.com/Toemeler/Orca-iOS-ipa/actions/runs/31872211423 |\n\nUnsigned — SideStore signs it on the device. Install: `sidestore://install?url=https://github.com/Toemeler/Orca-iOS-ipa/releases/download/orcaslicer-ipa-run184/OrcaSlicer-iPad.ipa`",
+          "downloadURL": "https://github.com/Toemeler/Orca-iOS-ipa/releases/download/orcaslicer-ipa-run184/OrcaSlicer-iPad.ipa",
+          "size": 146773018,
+          "minOSVersion": "17.0"
+        },
+        {
+          "version": "1",
+          "buildNumber": "1",
+          "date": "2026-08-03T13:12:15Z",
+          "localizedDescription": "Unsigned IPA of the wxWidgets iPad smoke app (window + button + live OpenGL ES canvas), built for the iphoneos SDK, arm64, min iOS 17.0.\n\nInstall with SideStore/AltStore (re-signs with your Apple ID) or TrollStore. See docs/SIDELOADING.md.",
+          "downloadURL": "https://github.com/Toemeler/Orca-iOS-ipa/releases/download/smoke-ipa-run1/OrcaSmoke-iPad.ipa",
+          "size": 2162611,
+          "minOSVersion": "17.0"
+        }
+      ]
     }
   ],
   "news": [
@@ -671,6 +1319,51 @@
       "tintColor": "#1E8FC7",
       "notify": true,
       "url": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.93"
+    },
+    {
+      "title": "GestaltX 1.2.4 已发布",
+      "identifier": "gestaltx-1.2.4",
+      "caption": "点击查看更新内容",
+      "date": "2026-12-22T17:32:00Z",
+      "tintColor": "#FF9F0A",
+      "notify": true,
+      "url": "https://github.com/huami1314/GestaltX/releases/tag/v1.2.4"
+    },
+    {
+      "title": "WCLab 2.0.5 已发布",
+      "identifier": "wclab-2.0.5",
+      "caption": "点击查看更新内容",
+      "date": "2026-12-16T08:43:18Z",
+      "tintColor": "#07C160",
+      "notify": true,
+      "url": "https://github.com/huami1314/WCLab/releases/tag/v2.0.5"
+    },
+    {
+      "title": "RedGlass 1.1.6 已发布",
+      "identifier": "redglass-1.1.6",
+      "caption": "点击查看更新内容",
+      "date": "2026-12-13T03:56:45Z",
+      "tintColor": "#FF2442",
+      "notify": true,
+      "url": "https://github.com/anothermio-pixel/RedGlassSwitch-build-116/releases/tag/v1.1.6"
+    },
+    {
+      "title": "DSH Go 2.3.0 已发布",
+      "identifier": "dshgo-2.3.0",
+      "caption": "点击查看更新内容",
+      "date": "2026-12-22T17:28:23Z",
+      "tintColor": "#4D6BFE",
+      "notify": true,
+      "url": "https://github.com/ccch1mneyyy/dsh-Go/releases/tag/v2.3.0"
+    },
+    {
+      "title": "Orca iOS 7 已发布",
+      "identifier": "orca-7",
+      "caption": "点击查看更新内容",
+      "date": "2026-08-04T17:53:09Z",
+      "tintColor": "#0A84FF",
+      "notify": true,
+      "url": "https://github.com/Toemeler/Orca-iOS-ipa/releases/tag/bambulan-test-run7"
     }
   ]
 }
