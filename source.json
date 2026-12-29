@@ -194,12 +194,21 @@
       "iconURL": "https://losca-lin.github.io/facet-source/assets/wqfiles-1024.png",
       "tintColor": "#1E8FC7",
       "category": "utilities",
-      "version": "0.9.94",
-      "versionDate": "2026-12-27T15:44:10Z",
-      "versionDescription": "Folders in your photo, music and ringtone libraries can no longer be deleted. Delete from Photos leaves no thumbnail behind. Videos open without controls over them, and Check hotd0g replaces hotd0g Local Setup. The Log names each app the Cache Cleaner cleaned.",
-      "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.94/WQFiles.ipa",
-      "size": 4429123,
+      "version": "0.9.95",
+      "versionDate": "2026-12-28T20:18:21Z",
+      "versionDescription": "Favorites follow their app when it gets a new folder. The Cache Cleaner has a Minimum Size that hides small apps. Change and Open unlocks files and folders whose own permissions keep WQ Files out.",
+      "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.95/WQFiles.ipa",
+      "size": 4448155,
       "versions": [
+        {
+          "version": "0.9.95",
+          "buildNumber": "164",
+          "date": "2026-12-28T20:18:21Z",
+          "localizedDescription": "Favorites follow their app when it gets a new folder. The Cache Cleaner has a Minimum Size that hides small apps. Change and Open unlocks files and folders whose own permissions keep WQ Files out.",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.95/WQFiles.ipa",
+          "size": 4448155,
+          "minOSVersion": "15.0"
+        },
         {
           "version": "0.9.94",
           "buildNumber": "163",
@@ -1519,13 +1528,13 @@
       "url": "https://github.com/huami1314/Facet/releases/tag/v0.2.6"
     },
     {
-      "title": "WQ Files 0.9.94 已发布",
-      "identifier": "wqfiles-0.9.94",
+      "title": "WQ Files 0.9.95 已发布",
+      "identifier": "wqfiles-0.9.95",
       "caption": "点击查看更新内容",
-      "date": "2026-12-27T15:44:10Z",
+      "date": "2026-12-28T20:18:21Z",
       "tintColor": "#1E8FC7",
       "notify": true,
-      "url": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.94"
+      "url": "https://github.com/kolbicz/WQFiles/releases/tag/v0.9.95"
     },
     {
       "title": "GestaltX 1.2.4 已发布",
