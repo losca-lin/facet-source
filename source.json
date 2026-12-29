@@ -18,12 +18,21 @@
       "iconURL": "https://losca-lin.github.io/facet-source/assets/icon-1024.png",
       "tintColor": "#5B6CFF",
       "category": "utilities",
-      "version": "0.4.4",
-      "versionDate": "2026-12-29T13:35:18Z",
-      "versionDescription": "支持 iOS/iPadOS 27.0–27.2.1。\n\n**修复**\n\n- 修复 A18 / M5（iPhone 16 系列）不支持的问题。\n- 修复使用状态栏时钟秒数后导致 SpringBoard 卡顿的问题。\n\n**变更**\n\n- 应用图标修改支持批量——改完多个 App 后，在列表页统一刷新一次主屏即可。",
-      "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.4/Facet_0.4.4.ipa",
-      "size": 4107636,
+      "version": "0.4.5",
+      "versionDate": "2026-12-29T18:09:42Z",
+      "versionDescription": "支持 iOS/iPadOS 27.0–27.2.1。\n\n**新增**\n\n- 锁屏时钟字体:导入任意字体自定义锁屏时钟数字,可调大小与间距,并带实时预览。\n- 状态栏时钟:可选的实时跳秒(默认关闭)。\n\n**修复**\n\n- 修复部分 App 图标替换不生效的问题。",
+      "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.5/Facet_0.4.5.ipa",
+      "size": 4176267,
       "versions": [
+        {
+          "version": "0.4.5",
+          "buildNumber": "1",
+          "date": "2026-12-29T18:09:42Z",
+          "localizedDescription": "支持 iOS/iPadOS 27.0–27.2.1。\n\n**新增**\n\n- 锁屏时钟字体:导入任意字体自定义锁屏时钟数字,可调大小与间距,并带实时预览。\n- 状态栏时钟:可选的实时跳秒(默认关闭)。\n\n**修复**\n\n- 修复部分 App 图标替换不生效的问题。",
+          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.5/Facet_0.4.5.ipa",
+          "size": 4176267,
+          "minOSVersion": "16.0"
+        },
         {
           "version": "0.4.4",
           "buildNumber": "1",
@@ -1564,13 +1573,13 @@
   ],
   "news": [
     {
-      "title": "Facet 0.4.4 已发布",
-      "identifier": "facet-0.4.4",
+      "title": "Facet 0.4.5 已发布",
+      "identifier": "facet-0.4.5",
       "caption": "点击查看更新内容",
-      "date": "2026-12-29T13:35:18Z",
+      "date": "2026-12-29T18:09:42Z",
       "tintColor": "#5B6CFF",
       "notify": true,
-      "url": "https://github.com/huami1314/Facet/releases/tag/v0.4.4"
+      "url": "https://github.com/huami1314/Facet/releases/tag/v0.4.5"
     },
     {
       "title": "WQ Files 0.9.95 已发布",
