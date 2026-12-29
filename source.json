@@ -18,12 +18,48 @@
       "iconURL": "https://losca-lin.github.io/facet-source/assets/icon-1024.png",
       "tintColor": "#5B6CFF",
       "category": "utilities",
-      "version": "0.4.0",
-      "versionDate": "2026-12-29T05:34:22Z",
-      "versionDescription": "支持 iOS/iPadOS 27.0–27.2.1。\n\n**新增**\n\n- **真·应用图标**（工具 → 真·应用图标）：真正替换 App 的主屏图标，**浅色/深色可分别设置**——App 本身没有深色图标也能设。自动备份、一键还原。采用 iOS 26 新版分层图标的 App 会被识别并提示可能不支持。\n- **微信输入法皮肤**（工具 → 微信输入法皮肤）：自定义键盘配色、替换按键与工具栏图标，支持导入 .zip 皮肤包，浅色/深色分别配置，自动备份与一键还原。\n- **系统字体替换**：替换系统字体（适配 iOS 27）。\n- **SpringBoard 定制**：状态栏时间格式、隐藏图标名、Dock 列数、主屏网格布局、网格多任务切换、上下颠倒、UIKit 调试叠层等，以及 SpringBoard 偏好 / 隐藏设置项。",
-      "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.0/Facet_0.4.0.ipa",
-      "size": 3953348,
+      "version": "0.4.4",
+      "versionDate": "2026-12-29T13:35:18Z",
+      "versionDescription": "支持 iOS/iPadOS 27.0–27.2.1。\n\n**修复**\n\n- 修复 A18 / M5（iPhone 16 系列）不支持的问题。\n- 修复使用状态栏时钟秒数后导致 SpringBoard 卡顿的问题。\n\n**变更**\n\n- 应用图标修改支持批量——改完多个 App 后，在列表页统一刷新一次主屏即可。",
+      "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.4/Facet_0.4.4.ipa",
+      "size": 4107636,
       "versions": [
+        {
+          "version": "0.4.4",
+          "buildNumber": "1",
+          "date": "2026-12-29T13:35:18Z",
+          "localizedDescription": "支持 iOS/iPadOS 27.0–27.2.1。\n\n**修复**\n\n- 修复 A18 / M5（iPhone 16 系列）不支持的问题。\n- 修复使用状态栏时钟秒数后导致 SpringBoard 卡顿的问题。\n\n**变更**\n\n- 应用图标修改支持批量——改完多个 App 后，在列表页统一刷新一次主屏即可。",
+          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.4/Facet_0.4.4.ipa",
+          "size": 4107636,
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "0.4.3",
+          "buildNumber": "1",
+          "date": "2026-12-29T10:08:10Z",
+          "localizedDescription": "支持 iOS/iPadOS 27.0–27.2.1。\n\n**新增**\n\n- **状态栏时钟秒数**：当时间格式包含秒时，秒数现在每秒实时跳动，而不再是每分钟才更新一次。\n- **自定义路径替换（高级）**：系统字体里可替换你指定的任意系统字体路径。\n- **导入自动选目标**：导入中文字体时自动选中「中文」目标，中文字体不再在英文槽位误报「太大」。\n- **按图标颜色排序**：桌面整理新增按图标颜色排列 App 的选项。\n\n**修复**\n\n- 修复更多机型上初始化、文件访问与「应用」失败/闪退的问题，这些机型现在可以正常应用修改了。\n- 修复从其它 App 提供的文件导入字体的问题。\n- 去掉一个即使一切正常也可能弹出的签名 / Bundle ID 误报提示。\n- 若干稳定性修复。",
+          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.3/Facet_0.4.3.ipa",
+          "size": 4102909,
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "0.4.2",
+          "buildNumber": "1",
+          "date": "2026-12-29T09:46:02Z",
+          "localizedDescription": "Supports iOS/iPadOS 27.0–27.2.1.\n\n**Added**\n\n- **Status bar clock seconds**: when the time format includes seconds, the clock now ticks live every second instead of only updating each minute.\n- **Import a font by path**: in System Font, import a `.ttf` / `.ttc` / `.otf` directly from a file path, in addition to the file picker.\n- **Sort apps by icon color**: a new Home Organizer option that arranges apps into a color order.\n\n**Fixed**\n\n- Fixed initialization and \"Apply\" failures/crashes on more device models.\n- Fixed importing fonts from files other apps provide.\n- Removed an incorrect signing/Bundle ID warning that could appear even when everything was working.\n- Various stability fixes.",
+          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.2/Facet_0.4.2.ipa",
+          "size": 4098356,
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "0.4.1",
+          "buildNumber": "1",
+          "date": "2026-12-29T08:39:36Z",
+          "localizedDescription": "支持 iOS/iPadOS 27.0–27.2.1。\n\n**修复**\n\n- 修复已知问题。",
+          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.1/Facet_0.4.1.ipa",
+          "size": 3954234,
+          "minOSVersion": "16.0"
+        },
         {
           "version": "0.4.0",
           "buildNumber": "1",
@@ -1528,13 +1564,13 @@
   ],
   "news": [
     {
-      "title": "Facet 0.4.0 已发布",
-      "identifier": "facet-0.4.0",
+      "title": "Facet 0.4.4 已发布",
+      "identifier": "facet-0.4.4",
       "caption": "点击查看更新内容",
-      "date": "2026-12-29T05:34:22Z",
+      "date": "2026-12-29T13:35:18Z",
       "tintColor": "#5B6CFF",
       "notify": true,
-      "url": "https://github.com/huami1314/Facet/releases/tag/v0.4.0"
+      "url": "https://github.com/huami1314/Facet/releases/tag/v0.4.4"
     },
     {
       "title": "WQ Files 0.9.95 已发布",
