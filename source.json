@@ -18,12 +18,21 @@
       "iconURL": "https://losca-lin.github.io/facet-source/assets/icon-1024.png",
       "tintColor": "#5B6CFF",
       "category": "utilities",
-      "version": "0.4.9",
-      "versionDate": "2026-12-31T03:08:20Z",
-      "versionDescription": "支持 iOS/iPadOS 27.0–27.2.1。\n\n**修复**\n\n- 修复应用字体后部分字符重叠的问题。\n- 修复应用字体后部分字符显示为方框的问题。",
-      "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.9/Facet_0.4.9.ipa",
-      "size": 4244297,
+      "version": "0.4.12",
+      "versionDate": "2026-12-31T08:22:32Z",
+      "versionDescription": "支持 iOS/iPadOS 27.0–27.2.1。\n\n**修复**\n\n- 修复部分字体的时间冒号与旁边数字重叠的问题。\n- 修复应用字体后英文、数字、标点和日文假名左右位置略有偏移的问题。\n- 修复字面大小和行距调整对英文、数字和日文不生效的问题。\n\n**新增**\n\n- 新增中文标点间距调整。",
+      "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.12/Facet_0.4.12.ipa",
+      "size": 4251661,
       "versions": [
+        {
+          "version": "0.4.12",
+          "buildNumber": "1",
+          "date": "2026-12-31T08:22:32Z",
+          "localizedDescription": "支持 iOS/iPadOS 27.0–27.2.1。\n\n**修复**\n\n- 修复部分字体的时间冒号与旁边数字重叠的问题。\n- 修复应用字体后英文、数字、标点和日文假名左右位置略有偏移的问题。\n- 修复字面大小和行距调整对英文、数字和日文不生效的问题。\n\n**新增**\n\n- 新增中文标点间距调整。",
+          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.12/Facet_0.4.12.ipa",
+          "size": 4251661,
+          "minOSVersion": "16.0"
+        },
         {
           "version": "0.4.9",
           "buildNumber": "1",
@@ -860,12 +869,21 @@
       "iconURL": "https://raw.githubusercontent.com/huami1314/WCLab/main/Sources/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
       "tintColor": "#07C160",
       "category": "utilities",
-      "version": "2.0.5",
-      "versionDate": "2026-12-16T08:43:18Z",
-      "versionDescription": "- 修复：显式声明非空 `UILaunchScreen` 与 `UIApplicationSceneManifest`，防止部分签名工具重签后偶发全面屏上下黑边问题",
-      "downloadURL": "https://github.com/huami1314/WCLab/releases/download/v2.0.5/WCLab_2.0.5.ipa",
-      "size": 1152643,
+      "version": "2.0.6",
+      "versionDate": "2026-12-31T08:22:18Z",
+      "versionDescription": "- 新增：实验配置里的「恢复官方配置」——灰度改乱后，一键删除微信下发的实验缓存，让微信重新拉取；删除前自动备份，免打扰设置不受影响\n- 说明：操作前请先彻底退出微信；重新下发的时间由微信服务器决定，不一定立刻恢复",
+      "downloadURL": "https://github.com/huami1314/WCLab/releases/download/v2.0.6/WCLab_2.0.6.ipa",
+      "size": 1164982,
       "versions": [
+        {
+          "version": "2.0.6",
+          "buildNumber": "1",
+          "date": "2026-12-31T08:22:18Z",
+          "localizedDescription": "- 新增：实验配置里的「恢复官方配置」——灰度改乱后，一键删除微信下发的实验缓存，让微信重新拉取；删除前自动备份，免打扰设置不受影响\n- 说明：操作前请先彻底退出微信；重新下发的时间由微信服务器决定，不一定立刻恢复",
+          "downloadURL": "https://github.com/huami1314/WCLab/releases/download/v2.0.6/WCLab_2.0.6.ipa",
+          "size": 1164982,
+          "minOSVersion": "16.0"
+        },
         {
           "version": "2.0.5",
           "buildNumber": "1",
@@ -1600,13 +1618,13 @@
   ],
   "news": [
     {
-      "title": "Facet 0.4.9 已发布",
-      "identifier": "facet-0.4.9",
+      "title": "Facet 0.4.12 已发布",
+      "identifier": "facet-0.4.12",
       "caption": "点击查看更新内容",
-      "date": "2026-12-31T03:08:20Z",
+      "date": "2026-12-31T08:22:32Z",
       "tintColor": "#5B6CFF",
       "notify": true,
-      "url": "https://github.com/huami1314/Facet/releases/tag/v0.4.9"
+      "url": "https://github.com/huami1314/Facet/releases/tag/v0.4.12"
     },
     {
       "title": "WQ Files 0.9.95 已发布",
@@ -1627,13 +1645,13 @@
       "url": "https://github.com/huami1314/GestaltX/releases/tag/v1.2.4"
     },
     {
-      "title": "WCLab 2.0.5 已发布",
-      "identifier": "wclab-2.0.5",
+      "title": "WCLab 2.0.6 已发布",
+      "identifier": "wclab-2.0.6",
       "caption": "点击查看更新内容",
-      "date": "2026-12-16T08:43:18Z",
+      "date": "2026-12-31T08:22:18Z",
       "tintColor": "#07C160",
       "notify": true,
-      "url": "https://github.com/huami1314/WCLab/releases/tag/v2.0.5"
+      "url": "https://github.com/huami1314/WCLab/releases/tag/v2.0.6"
     },
     {
       "title": "RedGlass 1.1.6 已发布",
